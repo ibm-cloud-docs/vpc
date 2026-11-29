@@ -171,7 +171,7 @@ To receive detailed information about an event notification in your email, selec
 ### Webhooks
 {: #event-notifications-webhook}
 
-You can configure a webhook destination so that an incoming notification can be used programmatically by an app or service. For more information about setting up webhooks, see [Webhook destinations](/docs/event-notifications?topic=event-notifications-en-destinations-webhook).
+You can configure a webhook destination so that an incoming notification can be used programmatically by an app or service. For more information about setting up webhooks, see [webhook destinations](/docs/event-notifications?topic=event-notifications-en-destinations-webhook).
 
 ## Notification payload details
 {: #event-notifications-payload}
