@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, snapshot failure, backup job failed, backup troubleshooting, source volume busy
 
@@ -19,7 +19,7 @@ content-type: troubleshoot
 {: troubleshoot}
 {: support}
 
-{{site.data.keyword.cloud_notm}} backup snapshots fail when the source volume is busy with an operation that blocks snapshot creation. Wait for it to finish before the next backup job.
+{{site.data.keyword.vpc_short}} backup snapshots fail when the source volume is busy with an operation that blocks snapshot creation. Wait for it to finish before the next backup job.
 {: shortdesc}
 
 You receive an [event notification](/docs/vpc?topic=vpc-event-notifications-events#event-notifications-list) with the event type 'snapshots-source-volume-busy'.

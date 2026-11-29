@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, snapshot failure, backup job failed, backup troubleshooting, pending state, expired snapshot
 
@@ -19,7 +19,7 @@ content-type: troubleshoot
 {: troubleshoot}
 {: support}
 
-{{site.data.keyword.cloud_notm}} backup jobs fail to delete an expired snapshot that is in a pending state. Wait until the snapshot is stable or failed, then retry the deletion.
+{{site.data.keyword.vpc_short}} backup jobs fail to delete an expired snapshot that is in a pending state. Wait until the snapshot is stable or failed, then retry the deletion.
 {: shortdesc}
 
 You receive an [event notification](/docs/vpc?topic=vpc-event-notifications-events#event-notifications-list) with the event type 'snapshot-in-pending-state'.

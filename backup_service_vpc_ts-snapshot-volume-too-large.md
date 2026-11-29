@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, snapshot failure, backup job failed, backup troubleshooting, volume too large, 10 TB limit
 
@@ -19,7 +19,7 @@ content-type: troubleshoot
 {: troubleshoot}
 {: support}
 
-{{site.data.keyword.cloud_notm}} backup snapshots fail for Generation 1 volumes that exceed 10 TB. Snapshots aren't supported for these volumes.
+{{site.data.keyword.vpc_short}} backup snapshots fail for Generation 1 volumes that exceed 10 TB. Snapshots aren't supported for these volumes.
 {: shortdesc}
 
 You receive an [event notification](/docs/vpc?topic=vpc-event-notifications-events#event-notifications-list) with the error message 'snapshots-volume-too-large'.

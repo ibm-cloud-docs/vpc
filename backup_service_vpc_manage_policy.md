@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, update backup policy, delete backup policy, backup schedule
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Managing backup policies
 {: #backup-service-manage}
 
-Manage {{site.data.keyword.cloud_notm}} backup policies and plans by updating schedules, adding or removing tags, checking status, auditing events, and deleting unneeded policies.
+Manage {{site.data.keyword.vpc_short}} backup policies and plans by updating schedules, adding or removing tags, checking status, auditing events, and deleting unneeded policies.
 {: shortdesc}
 
 ## Managing backup policies in the console

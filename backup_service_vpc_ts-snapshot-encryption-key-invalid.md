@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, snapshot failure, backup job failed, backup troubleshooting, encryption key invalid
 
@@ -19,13 +19,13 @@ content-type: troubleshoot
 {: troubleshoot}
 {: support}
 
-{{site.data.keyword.cloud_notm}} backup snapshots can't be created when the encryption key is invalid or inaccessible. Verify the key in your key management system and update your plan.
+{{site.data.keyword.vpc_short}} backup snapshots can't be created when the encryption key is invalid or inaccessible. Verify the key in your key management system and update your plan.
 {: shortdesc}
 
 You receive an [event notification](/docs/vpc?topic=vpc-event-notifications-events#event-notifications-list) with the event type 'snapshots-encryption-key-invalid'.
 {: tsSymptoms}
 
-The backup snapshot was not be created because the provided encryption key is not valid or is inaccessible.
+The backup snapshot was not created because the provided encryption key is not valid or is inaccessible.
 {: tsCauses}
 
 Verify the encryption key in your key management system and update your backup plan with the valid key's CRN. Then, take one of the following actions based on your situation:

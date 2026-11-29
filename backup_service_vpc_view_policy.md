@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
 keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, view backup policies, list backup policies
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Viewing backup policies
 {: #backup-view-policies}
 
-List and view {{site.data.keyword.cloud_notm}} backup policies for your storage resources, including policy details and the resources whose tags match a backup policy.
+List and view {{site.data.keyword.vpc_short}} backup policies for your storage resources, including policy details and the resources whose tags match a backup policy.
 {: shortdesc}
 
 ## Viewing backup policies in the console
