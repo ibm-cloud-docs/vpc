@@ -4,7 +4,7 @@ copyright:
   years: 2022, 2026
 lastupdated: "2026-11-29"
 
-keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, update backup policy, delete backup policy, backup schedule
+keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, update backup policy, delete backup policy, backup schedule
 
 subcollection: vpc
 

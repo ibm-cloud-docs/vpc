@@ -2,9 +2,9 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
-keywords: Backup for VPC, api migration, versioned change, IBM Cloud backup, backup policies API, 2023-12-05
+keywords: Backup for VPC, api migration, versioned change, IBM Cloud VPC backup service, backup policies API, 2023-12-05
 
 subcollection: vpc
 

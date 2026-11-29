@@ -2,9 +2,9 @@
 
 copyright:
  years: 2022, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
-keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, backup snapshots, block storage volumes, file shares, data protection
+keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, backup snapshots, block storage volumes, file shares, data protection
 
 subcollection: vpc
 

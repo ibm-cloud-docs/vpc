@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-11-29"
 
-keywords: backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, event notifications, backup job failed, backup alerts
+keywords: backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, event notifications, backup job failed, backup alerts
 
 subcollection: vpc
 

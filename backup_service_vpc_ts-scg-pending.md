@@ -4,7 +4,7 @@ copyright:
   years: 2024, 2026
 lastupdated: "2026-11-29"
 
-keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud backup, snapshot consistency group, backup job failed, backup troubleshooting, pending state, expired snapshot
+keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, snapshot consistency group, backup job failed, backup troubleshooting, pending state, expired snapshot
 
 subcollection: vpc
 

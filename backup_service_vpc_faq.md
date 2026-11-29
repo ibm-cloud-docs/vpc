@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-12"
+lastupdated: "2026-11-29"
 
-keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, faqs, IBM Cloud backup, backup FAQ, backup retention, scheduled backups
+keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, faqs, IBM Cloud VPC backup service, backup FAQ, backup retention, scheduled backups
 
 subcollection: vpc
 
