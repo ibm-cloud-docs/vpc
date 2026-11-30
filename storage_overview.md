@@ -25,7 +25,7 @@ subcollection: vpc
 
 By using this service, you can create boot volumes and data volumes for your virtual server instances. Use the IBM Cloud console, CLI, API, or Terraform to create volumes, rename volumes, attach, and detach a volume, transfer volumes to a different instance, tag volumes, delete volumes, and access metrics.
 
-Pay for only the capacity that you need. You can start with a lower-capacity volume, and increase the capacity later.
+Pay for only the capacity that you need. You can create a volume with initial capacity and increase the capacity later.
 
 You can specify your own performance limits, and adjust them later if your requirements change. You can adjust IOPS up or down, for greater performance or when you want to reduce costs.
 
@@ -100,7 +100,7 @@ By using this service, you can create file shares that best meet your storage re
 
 You can choose between provider- and customer-managed encryption for your file shares, and secure your data with your own encryption keys.
 
-Pay for only the capacity that you need. You can start with a lower-capacity file share, and increase the capacity later. You can specify your own performance limits when you create a file share, and adjust them later if your requirements change.
+Pay for only the capacity that you need. You can create a file share with initial capacity and increase the capacity later. You can specify your own performance limits when you create a file share, and adjust them later if your requirements change.
 
 You can create zonal file shares with the `dp2` profile. The first-generation file shares come with a maximum storage capacity of 32 TB, a performance level of 96,000 IOPS, and maximum throughput of 1024 MBps. You can adjust IOPS up or down, for greater performance or when you want to reduce costs. You can create read-only replicas of your file shares in another zone within your VPC, or another zone in a different region if you have multiple VPCs in the same geography. The replica is updated regularly based on the replication schedule that you specify. You can schedule to replicate your data as often as every 15 minutes. You can fail over to the replica and make it active if an outage occurs at the primary site.
 
