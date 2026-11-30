@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-11-30"
 
 keywords: Backup, backup snapshot, create backups, backup service, backup plan, backup policy, restore, restore volume, restore data, restore share, IBM Cloud VPC backup service, backup schedule, retention policy
 
@@ -28,7 +28,7 @@ Create backup policies and plans for {{site.data.keyword.block_storage_is_short}
 3. **Verify authorization scope:** Make sure that your service-to-service authorizations cover all resources that need backup. If you used resource-specific IAM policies, verify that every virtual server instance whose volumes need to be backed up is included in the authorization scope.
 
 
-   To check your authorization scope, go to **Manage > Access (IAM) > Authorizations**. Review each authorization policy where the source is "IBM Cloud Backup for VPC" and the target is "Virtual Server for VPC". If you see specific resource attributes (for example, a single `instanceId`), broaden the scope or create more authorization policies to cover the required resources.
+   To check your authorization scope, go to **Manage > Access (IAM) > Authorizations**. Review each authorization policy where the source is **IBM Cloud Backup for VPC** and the target is **Virtual Server for VPC**. If you see specific resource attributes (for example, a single `instanceId`), broaden the scope or create more authorization policies to cover the required resources.
 	{: tip}
 
 You're not required to create a backup plan when you create a backup policy, but it's good practice to create at least one backup plan with your policy.
@@ -112,11 +112,11 @@ You can schedule backups in your plan on a daily, weekly, or monthly basis by us
 
    * **Fast snapshot restore** - When you enable this feature, you must specify the zone or zones where you want [fast restore](/docs/vpc?topic=vpc-snapshots-vpc-about#snapshots_vpc_fast_restore) enabled. You can also specify the maximum number of fast restore snapshots that you want to retain.
 
-     The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. Because backup plans automatically create and retain multiple snapshots based on your backup schedule and retention policy, each retained snapshot maintains its own set of active clones in each zone.
+     The fast restore feature is billed at an additional hourly rate for each zone that it is enabled, regardless of the snapshot capacity. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. Because backup plans automatically create and retain multiple snapshots based on your backup schedule and retention policy, each retained snapshot maintains its own set of active clones in each zone.
 
    * **Tagging**, specify more tags that apply to the backup when the plan runs.
       * Select the box to copy all tags from the source resource to all backups.
-      * Under **Tags for backups**, you can manually add any extra plan tags in this field. This option is not available for File share backups.
+      * Under **Tags for backups**, you can manually add any additional plan tags in this field. This option is not available for File share backups.
 
 1. If you're creating a backup plan for multi-volume backups or share backups, you can click **Create** and return to the backup policy page. If you're creating a backup plan for individual volumes, you can click **Next** to proceed to configure remote copies, which are an optional part of the plan.
    1. To create cross-regional copies of your backup, select the geography and regions where you want to have a copy. Remember, you can have only one copy per region.
@@ -573,7 +573,7 @@ Resource type        backup_policy_plan
 
 For more information about available command options, see [`ibmcloud is backup-policy-plan-create`](/docs/cli?topic=cli-vpc-reference#backup-policy-plan-create).
 
-The fast restore feature is billed at an extra rate per hour for each zone in which it is enabled. Maintaining fast restore clones is considerably more costly than keeping regular backup snapshots.
+The fast restore feature is billed at an additional rate per hour for each zone in which it is enabled. Maintaining fast restore clones is considerably more costly than keeping regular backup snapshots.
 {: note}
 
 The fast restore feature is not available for multi-volume or share backups.
@@ -1073,7 +1073,7 @@ A successful response shows that the clone policy is created.
 
 You can also set up the fast restore option when you create a backup policy and plan. Specify `clone_policy` as a subproperty of the `plans` property. For more information, see the [Create a backup policy](/docs/apis/vpc/latest#create-backup-policy) in the API reference.
 
-The fast restore feature is billed at an extra rate per hour for each zone where it is enabled. Maintaining fast restore clones is considerably more costly than keeping regular backup snapshots.
+The fast restore feature is billed at an additional rate per hour for each zone where it is enabled. Maintaining fast restore clones is considerably more costly than keeping regular backup snapshots.
 {: note}
 
 The fast restore feature is not applicable for multi-volume or share backups.

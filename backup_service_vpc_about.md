@@ -2,7 +2,7 @@
 
 copyright:
  years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-11-30"
 
 keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, backup snapshots, block storage volumes, file shares, data protection
 
@@ -39,7 +39,7 @@ You can't create a consistency group with snapshots of different generations. Wh
 Consider [migrating](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration) your first-generation volumes to the allowlisted `sdp` profile. The `sdp` profile provides better value and more flexibility than the first-generation profiles. For more information, see [{{site.data.keyword.block_storage_is_short}} profiles](/docs/vpc?topic=vpc-block-storage-profiles).
 {: preview}
 
-When you request a backup snapshot of a consistency group, the system ensures that all write operations are complete before it takes the snapshots. Then, the system generates snapshots of all the selected Block Storage volumes that are attached to the virtual server instance at the same time. Depending on the number and size of the attached volumes, plus the amount of data that is to be captured, you might observe a slight IO pause. This IO pause can range from a few milliseconds up to 4 seconds. It is recommended to run your automated backup job during off-peak hours to minimize any impact on performance.
+When you request a backup snapshot of a consistency group, the system ensures that all write operations are complete before it takes the snapshots. Then, the system generates snapshots of all the selected Block Storage volumes that are attached to the virtual server instance at the same time. Depending on the number and capacity of the attached volumes, plus the amount of data that is to be captured, you might observe a slight IO pause. This IO pause can range from a few milliseconds up to 4 seconds. It is recommended to run your automated backup job during off-peak hours to minimize any impact on performance.
 
 An individual volume or share is backed up when a user-provided [tag](#backup-service-about-tags) that is associated with a volume or share matches the tags for target resources in a backup policy. When you choose to back up all the Block Storage volumes that are attached to a virtual server instance, the user-provided tag is associated with the virtual server instance. When the scheduled backup is triggered by a backup plan, all resources with matching tags are backed up.
 
@@ -62,7 +62,7 @@ When the backup of a file share is triggered at the scheduled interval, a point-
 
 You can [restore](#backup-service-restore-concepts) data from a backup snapshot to a new, fully provisioned volume. If the backup is of a boot volume, you can use it to provision a new instance. However, when you provision an instance by restoring a boot volume from a Gen 1 bootable backup snapshot, you can expect degraded performance in the beginning. During the restoration process, the data is copied from the regional storage repository to {{site.data.keyword.block_storage_is_short}}, and thus the provisioned IOPS cannot be fully realized until that process finishes.
 
-With the fast restore feature, you can cache snapshots in a specified zone of your choosing. This way, volumes can be restored from snapshots nearly immediately and the new volumes operate with full IOPS instantly. The fast restore feature can achieve a [recovery time objective](#x3167918){: term} (RTO) quicker than restoring from a regular backup snapshot. When you opt for fast restore, your existing regional plan is adjusted, including billing. The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. The fast restore feature is supported only for individual volume backups, not for consistency group backups.
+With the fast restore feature, you can cache snapshots in a specified zone of your choosing. This way, volumes can be restored from snapshots nearly immediately and the new volumes operate with full IOPS instantly. The fast restore feature can achieve a [recovery time objective](#x3167918){: term} (RTO) quicker than restoring from a regular backup snapshot. When you opt for fast restore, your existing regional plan is adjusted, including billing. The fast restore feature is billed at an additional hourly rate for each zone that it is enabled, regardless of the snapshot capacity. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. The fast restore feature is supported only for individual volume backups, not for consistency group backups.
 
 You can also restore data from a backup snapshot of a file share. You can either create a file share or restore a single file by accessing the backup snapshot directly through the mount target. A new share that is created from a backup is fully available for read and write operations immediately.
 
@@ -208,7 +208,7 @@ When you create a remote copy of the backup snapshot for the first time, that re
 
 If your backup plan calls for the creation of a remote copy before the previous backup copy becomes stable, the Backup service initiates a full copy, not an incremental one. For a 3-TB volume, copying a snapshot to a remote region can take more than 12 hours to complete. A snapshot scheduled every 12 hours therefore triggers a full copy because the previous remote copy is not yet complete and stable.
 
-The following table shows whether you can expect the remote copy to be incremental based on the volume capacity (snapshot size) and backup frequency.
+The following table shows whether you can expect the remote copy to be incremental based on the snapshot capacity and backup frequency.
 
 | Volume capacity | Backup plan schedule | Incremental copies |
 |-----------------|----------------------|--------------------|
@@ -283,7 +283,7 @@ If you add more resources to be backed up later by applying tags to them, and yo
 ### Context-based restrictions
 {: #baas-cbr}
 
-You can enable context-based restrictions (CBR) for all block volume and file share operations. These restrictions work with traditional IAM policies, which are based on identity, to provide an extra layer of protection. For more information, see [Protecting Virtual Private Cloud (VPC) Infrastructure Services with context-based restrictions](/docs/vpc?topic=vpc-cbr).
+You can enable context-based restrictions (CBR) for all block volume and file share operations. These restrictions work with traditional IAM policies, which are based on identity, to provide an additional layer of protection. For more information, see [Protecting Virtual Private Cloud (VPC) Infrastructure Services with context-based restrictions](/docs/vpc?topic=vpc-cbr).
 
 When you create a [context-based rule](/docs/vpc?topic=vpc-cbr&interface=ui#cbr-rules), make sure that it allows private endpoints. All the inter-service connections that the Backup service needs to work are private.
 

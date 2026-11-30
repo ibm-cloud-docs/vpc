@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-11-30"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, faqs, IBM Cloud VPC backup service, backup FAQ, backup retention, scheduled backups
 
@@ -114,11 +114,11 @@ You can create shares by using backup snapshots, and you can retrieve single fil
 {: faq}
 {: #faq-baas-pricing}
 
-Yes. The cost for backups is calculated based on GB capacity that is stored per month, unless the duration is less than one month. The backup exists on the account until it reaches its retention period, or when you delete it manually, or when you reach the end of a billing cycle, whichever comes first. Creating consistency group backups does not incur extra charges other than the cost associated with the size of the member snapshots.
+Yes. The cost for backups is calculated based on GB capacity that is stored per month, unless the duration is less than one month. The backup exists on the account until it reaches its retention period, or when you delete it manually, or when you reach the end of a billing cycle, whichever comes first. Creating consistency group backups does not incur additional charges other than the cost associated with the capacity of the member snapshots.
 
 Pricing of subsequent backups can also increase or decrease when you [increase source volume capacity](/docs/vpc?topic=vpc-expanding-block-storage-volumes) or [adjust IOPS](/docs/vpc?topic=vpc-adjusting-volume-iops) by specifying a different volume profile for the source volume. For example, expanding volume capacity increases costs. However, changing a volume profile from a 5-IOPS/GB tier to a 3-IOPS/GB tier decreases the monthly and hourly rate. Billing for an updated volume is automatically updated to add the prorated difference of the new price to the current billing cycle. The new full amount is then billed in the next billing cycle.
 
-The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+The fast restore feature is billed at an additional hourly rate for each zone that it is enabled, regardless of the snapshot capacity. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 
 You can use the Cost estimator ![Cost estimator icon](../icons/calculator.svg "Cost estimator") in the console to see how the changes in the stored volume capacity affect the cost. For more information, see [Estimating your costs](/docs/account?topic=account-estimate-cost). The cost estimator only calculates standard backup storage capacity charges. It does not calculate flat-rate hourly charges for active Fast Restore clones or cross-regional remote copies.
 
