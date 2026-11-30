@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-11-30"
 
 keywords: file share, customer-managed encryption, encryption, KMS, Key Protect, Standard, Dedicated,
 
@@ -161,7 +161,7 @@ Before you can use the CLI, you must install the IBM Cloud CLI and the VPC CLI p
     ```
     {: pre}
 
-    The CLI returns the properties for "Allowed Access Protocols", "Availability Mode", "Bandwidth", and "Storage Generation" only when this environmental variable is set to "true".
+    The CLI returns the properties for `Allowed Access Protocols`, `Availability Mode`, `Bandwidth`, and `Storage Generation` only when this environment variable is set to `true`.
 
 1. Specify the `ibmcloud is share-create` command with the `--encryption-key` option to create a file share with customer-managed encryption. The `encryption_key` option must be followed by a valid CRN for the root key in the key management service. If you want to enable encryption in transit, too, specify that in the mount target JSON. The security groups that you associate with a mount target must allow inbound access for the TCP protocol on the NFS port from all servers where you want to mount the share.
 

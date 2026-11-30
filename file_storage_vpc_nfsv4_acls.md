@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-11-30"
 
 keywords: file storage, file share, NFSv4 ACL, access control lists, POSIX ACL, rfs profile, dp2 profile, permissions, ACE, access control
 
@@ -119,7 +119,7 @@ After matching, the POSIX mask (`ACL_MASK`) is applied.
 
 POSIX ACLs apply a `mask` entry that caps the maximum effective permissions of all named user and named group entries. When an NFSv4 ACL is translated to POSIX, the mask is computed from the union of permissions across all named entries.
 
-**Consequence:** If a named user is granted more permissions than the group class, the POSIX layer silently masks off the extra permissions.
+**Consequence:** If a named user is granted more permissions than the group class, the POSIX layer silently masks off the excess permissions.
 
 ### Inheritance flags are not fully representable
 {: #fs-acl-inheritance-flags}

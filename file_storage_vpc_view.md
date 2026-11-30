@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-06"
+lastupdated: "2026-11-30"
 
 keywords: file storage, file share, view share details, mount targets, view targets, view share
 
@@ -47,8 +47,9 @@ View {{site.data.keyword.filestorage_vpc_short}} shares, accessor share bindings
 {: caption="File shares list page." caption-side="bottom"}
 
 You can access the Actions menu by clicking ![Actions icon](../icons/action-menu-icon.svg "Actions"). The Actions menu has options for managing the file share, depending on its state.
-- For a zonal file share in a _stable_ state, you can choose to rename the share, edit IOPS, copy the share's CRN, create a replica, or delete the file share. **Delete** and **Create replica** actions are disabled if you set up replication to a replica file share already. For more information, see [Creating replica file shares](/docs/vpc?topic=vpc-file-storage-create-replication&interface=ui).
-- For a regional file share, the Actions menu contains Rename, Edit size and bandwidth, Copy CRN, Create Snapshot, and Delete actions.
+
+   - For a zonal file share in a _stable_ state, you can choose to rename the share, edit IOPS, copy the share's CRN, create a replica, or delete the file share. **Delete** and **Create replica** actions are disabled if you set up replication to a replica file share already. For more information, see [Creating replica file shares](/docs/vpc?topic=vpc-file-storage-create-replication&interface=ui).
+   - For a regional file share, the Actions menu contains Rename, Edit size and bandwidth, Copy CRN, Create Snapshot, and Delete actions.
 
 ### Viewing details of a file share in the console
 {: #fs-view-single-share-ui}
@@ -114,12 +115,12 @@ You can access the Actions menu by clicking ![Actions icon](../icons/action-menu
 
    - **Monitoring** - On the Monitoring tab, you can see three graphs for share usage, total bandwidth, and total IOPS. These graphs are available to you at no cost, even without an {{site.data.keyword.mon_full_notm}} instance. You can customize the date range to view data over time.
 
-     Monitoring these utilization metrics can help you to determine how much work is done by your application or workload. You can use this information to determine whether the IOPS value needs to be adjusted. Monitoring the available capacity of your share can help you identify the need for more storage before insufficient space can become a problem with writing data to the share or replication. Seeing these metrics can help you anticipate any changes in charges at the end of the billing period.
+      Monitoring these utilization metrics can help you to determine how much work is done by your application or workload. You can use this information to determine whether the IOPS value needs to be adjusted. Monitoring the available capacity of your share can help you identify the need for more storage before insufficient space can become a problem with writing data to the share or replication. Seeing these metrics can help you anticipate any changes in charges at the end of the billing period.
 
-     These metrics are not updated in real time. Data for new file shares can take up to an hour or an hour and 15 minutes to appear in the graphs in the console. Changes in usage can take from 15 to 30 minutes to be reflected in the graphs.
-     {: note}
+      These metrics are not updated in real time. Data for new file shares can take up to an hour or an hour and 15 minutes to appear in the graphs in the console. Changes in usage can take from 15 to 30 minutes to be reflected in the graphs.
+      {: note}
 
-     If you have an instance of the {{site.data.keyword.mon_full_notm}} service, click **Launch monitoring** to open the Sysdig web UI to work with the metrics dashboards there. For more information about how to set up the {{site.data.keyword.mon_full_notm}} instance, see [Monitoring metrics for File Storage for VPC](/docs/vpc?topic=vpc-fs-vpc-monitoring-sysdig).
+      If you have an instance of the {{site.data.keyword.mon_full_notm}} service, click **Launch monitoring** to open the Sysdig web UI to work with the metrics dashboards there. For more information about how to set up the {{site.data.keyword.mon_full_notm}} instance, see [Monitoring metrics for File Storage for VPC](/docs/vpc?topic=vpc-fs-vpc-monitoring-sysdig).
 
 ### Viewing all file shares for a VPC in the console
 {: #fs-view-shares-vpc}
@@ -128,8 +129,8 @@ You can see all file shares that have a mount target to a VPC by viewing the VPC
 
 1. Go to a VPC:
 
-    1. From the [file shares details page](#fs-view-single-share-ui), click the VPC link in the list of mount targets.
-    2. From the UI, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Network > VPCs**. Click the name of a VPC in the list.
+   1. From the [file shares details page](#fs-view-single-share-ui), click the VPC link in the list of mount targets.
+   2. From the UI, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Network > VPCs**. Click the name of a VPC in the list.
 
 2. On the VPC details page, scroll to **File shares in this VPC**.
 

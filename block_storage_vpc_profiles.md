@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage profiles, Block Storage for VPC, IOPS tiers, custom IOPS, storage performance
 
@@ -31,7 +31,7 @@ The `sdp` profile is available to allowlisted accounts in the Chennai - Airtel, 
 
 The following table shows the available storage profiles with their different properties.
 
-| Family name  | Profile name      | Capacity range \n (GB) | IOPS rate \n (IOPS per GB)  | IOPS range [^ttext1] \n (IOPS)| Max throughput[^ttext2]|
+| Family name  | Profile name      | Capacity range (GB) | IOPS rate (IOPS per GB)  | IOPS range (IOPS) [^ttext1] | Max throughput[^ttext2]|
 |--------------|-------------------|---------------:|----------------------:|------------------:|-----------------------:|
 | defined performance | `sdp`      |     1 - 32,000 | 100 - 64,000 | 100 - 64,000[^ttext4] | 1024 MBps \n (8192 Mbps)|
 | tiered       | `general-purpose` |    10 - 16,000 |  3        | 3,000 - 48,000 |  670 MBps \n (5360 Mbps)|
@@ -244,7 +244,7 @@ For most accounts, the API responds with the fields `name`, `href`, `family`. Fo
    - For the `tiered` profiles, this value is fixed: 3 IOPS per GB, 5 IOPS per GB, and 10 IOPS per GB.
    - For the `custom` profile, this value can range between 1 - 48,000.
    - For the `sdp` profile, this value can range between 1 - 64,000.
-- `family` enum now has an extra value, `defined_performance`, along with the `tiered` and `custom` values that exist today.
+- `family` enum now includes the `defined_performance` value, along with the `tiered` and `custom` values that exist today.
 - `adjustable_capacity_states` indicates whether the capacity for the volume can be changed when the volume is not attached to a running virtual server instance. This field is informational. It describes the characteristics of the volume profile and cannot be changed.
    - For `custom` and `tiered` profiles, this value is `attached`.
    - For the `sdp` profile, this value is `attached, unattached`.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, virtual private cloud, volume, data storage, troubleshooting, troubleshoot
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why does my volume resize operation fail with a 'volume is locked' message?
+# Why does my volume resize operation fail with a `volume is locked` message?
 {: #troubleshooting-block-storage}
 {: troubleshoot}
 {: support}

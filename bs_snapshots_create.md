@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-30"
 
 keywords: snapshots, Block Storage, snapshot clone, remote copy, fast restore, Block Storage snapshot, cross-regional snapshot
 
@@ -79,7 +79,7 @@ If you're not ready to order yet or just looking for pricing information, you ca
 3. In the side panel, select the zones where you want to enable fast restore clones.
 4. Click **Save**.
 
-The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+The fast restore feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 {: note}
 
 ## Create a cross-regional copy from the Snapshots for VPC list
@@ -246,7 +246,7 @@ Href        https://eu-de.iaas.cloud.ibm.com/v1/regions/eu-de/zones/eu-de-3
 ```
 {: screen}
 
-The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+The fast restore feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 {: note}
 
 ## Creating a cross-regional copy of a snapshot from the CLI
@@ -450,7 +450,7 @@ A successful response indicates that the clone was created in the specified zone
 ```
 {: codeblock}
 
-The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+The fast restore feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 {: note}
 
 ## Creating a cross-regional copy of a snapshot with the API
@@ -618,7 +618,7 @@ resource "ibm_is_snapshot" "example_clones" {
 
 For more information about the arguments and attributes, see [ibm_is_snapshot](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_snapshot){: external}.
 
-The fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+The fast restore feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 {: note}
 
 ## Create a cross-regional copy of a snapshot with Terraform

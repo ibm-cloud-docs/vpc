@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-11-30"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -48,7 +48,7 @@ For other limits, see [Volume attachment limits](/docs/vpc?topic=vpc-attaching-b
 ### Boot volumes
 {: #block-storage-vpc-boot-volumes}
 
-When you create an instance, you can specify if the boot volume is to be populated with a stock or custom image, or a snapshot. The capacity of the boot volume depends on the minimum provisioned size of the image or the size of the snapshot. It must be the same or larger than the size of the image or snapshot. Most stock images require a 100 GB boot volume. Some Linux stock images can be installed on a boot volume with capacity of as little as 10 GB, while some Windows stock images require a minimum of 40 GB. If you are importing a custom image, its minimum provisioned size can be 10 - 250 GB. Images that are smaller than 10 GB are rounded up to 10 GB.
+When you create an instance, you can specify whether the boot volume is to be populated with a stock or custom image, or a snapshot. The capacity of the boot volume depends on the minimum provisioned size of the image or the size of the snapshot. It must be the same or larger than the size of the image or snapshot. Most stock images require a 100 GB boot volume. Some Linux stock images can be installed on a boot volume with capacity of as little as 10 GB, while some Windows stock images require a minimum of 40 GB. If you are importing a custom image, its minimum provisioned size can be 10 - 250 GB. Images that are smaller than 10 GB are rounded up to 10 GB.
 
 If you use the console to provision the instance, your default choice is the `general-purpose` volume profile. When you provision a boot volume from the CLI, with the API, or Terraform, you can specify any of the profiles from the `tiered`, `custom`, or `defined performance` volume profile families. Allowlisted customers can also use the `sdp` profile to provision boot volumes.
 
@@ -136,7 +136,7 @@ You can use the {{site.data.keyword.iamshort}} (IAM) to create or remove an auth
 ### Context-based restrictions
 {: #block-storage-vpc-cbr}
 
-You can enable context-based restrictions (CBR) for block volume operations. These restrictions work with traditional IAM policies, which are based on identity, to provide an extra layer of protection. Unlike IAM policies, context-based restrictions do not assign access. Context-based restrictions check that an access request comes from an allowed context that you configure, such as creating a data volume. For more information, see [Protecting Virtual Private Cloud (VPC) Infrastructure Services with context-based restrictions](/docs/vpc?topic=vpc-cbr).
+You can enable context-based restrictions (CBR) for block volume operations. These restrictions work with traditional IAM policies, which are based on identity, to provide more protection. Unlike IAM policies, context-based restrictions do not assign access. Context-based restrictions check that an access request comes from an allowed context that you configure, such as creating a data volume. For more information, see [Protecting Virtual Private Cloud (VPC) Infrastructure Services with context-based restrictions](/docs/vpc?topic=vpc-cbr).
 
 ### Encryption at rest and in transit
 {: #vpc-storage-encryption}
@@ -193,7 +193,7 @@ When you delete a {{site.data.keyword.block_storage_is_short}} volume, those blo
 
 Further, when {{site.data.keyword.IBM_notm}} decommissions a physical drive, the drive is destroyed before disposal. Decommissioned drives are unusable and any data on them is inaccessible. For more information, see [Deleting a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication).
 
-If you have extra compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-sanitization).
+If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-sanitization).
 
 ## Next steps
 {: #block-storage-about-next-steps}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, snapshots, cross-regional copy, fast restore, backup, restore volume
 
@@ -97,7 +97,7 @@ Restoring a volume from a snapshot creates an entirely new boot or data volume. 
 
 For best performance, you can enable snapshots for fast restore. By using the fast restore feature, you can create a volume from a snapshot that is fully provisioned when the volume is created. For more information, see [Snapshots fast restore](/docs/vpc?topic=vpc-snapshots-vpc-about#snapshots_vpc_fast_restore).
 
-## I want to migrate my first-generation volume to the new second-generation profile. Can I use its snapshot to create an `sdp` volume?
+## Can I use a snapshot of a first-generation volume to create an `sdp` volume?
 {: faq}
 {: #faq-cross-gen-compatibility}
 
@@ -143,11 +143,11 @@ If you require consistent snapshots across multiple volumes at the same point in
 
 The cost for snapshots is calculated based on GB capacity that is stored per month, unless the duration is less than one month. Because the snapshot space is based on the capacity that was provisioned for the original volume, the snapshot capacity does not vary. Deleting snapshots reduces cost, so keep fewer snapshots to keep the cost down. For more information about billing and usage, see [How you're charged](/docs/account?topic=account-billing-pricing-charges).
 
-Creating consistency group snapshots does not incur extra charges other than the cost associated with the size of the member snapshots.
+Creating consistency group snapshots does not incur charges other than the cost that is associated with the size of the member snapshots.
 
 Pricing for snapshots is also set by region. When you use the [fast restore](/docs/vpc?topic=vpc-snapshots-vpc-about#snapshots_vpc_fast_restore) feature, your existing regional plan is adjusted.
 
-Billing for fast restore is based on instance hours. So the fast restore feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. The snapshot cost estimator in the console only calculates standard snapshot storage capacity charges. It does not calculate flat-rate hourly charges for active Fast Restore clones or cross-regional remote copies.
+Billing for fast restore is based on instance hours. So the fast restore feature is billed at a separate and increased hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots. The snapshot cost estimator in the console only calculates standard snapshot storage capacity charges. It does not calculate flat-rate hourly charges for active Fast Restore clones or cross-regional remote copies.
 
 ## Can I add tags to a {{site.data.keyword.block_storage_is_short}} snapshot?
 {: faq}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -305,10 +305,10 @@ You can view the software attachments of a volume using the CLI.
    {: pre}
 
 
-### Extra CLI properties for boot volumes
+### Other CLI properties for boot volumes
 {: #viewvol-boot-cli}
 
-When you request to view details of boot volumes, a few extra properties are returned in the response. See the following example:
+When you request to view details of boot volumes, a few other properties are returned in the response. See the following example:
 
 ```sh
 ibmcloud is volume r006-77851646-75da-4bd0-8bbd-ed86fdec0b0e
@@ -661,10 +661,10 @@ You can programmatically view software attachments associated with a volume by c
 
    For more information, see [Retrieve a volume software attachment](/docs/apis/vpc/latest#get-volume-software-attachment) in the VPC API.
 
-### Extra API properties for boot volumes
+### Other API properties for boot volumes
 {: #viewvol-boot}
 
-When you request to view details of boot volumes, a couple of extra properties are returned in the response for `GET /volumes` and `GET /volumes/{id}` requests.
+When you request to view details of boot volumes, a couple of other properties are returned in the response for `GET /volumes` and `GET /volumes/{id}` requests.
 
 * The `active` property indicates whether the virtual server instance to which a volume is attached is running or stopped. When `active = true`, the instance is running and operations that require a running instance such as creating an [image from the boot volume](/docs/vpc?topic=vpc-create-ifv#image-from-volume-vpc-api) also work.
 
@@ -769,7 +769,7 @@ resource "ibm_is_volume_software_attachment" "is_volume_software_attachment_inst
 
 For more information, see [ibm_is_volume_software_attachment](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_volume_software_attachment){: external}.
 
-### Extra Terraform properties for boot volumes
+### Other Terraform properties for boot volumes
 {: #viewvol-boot-terraform}
 
 The allowed-use expressions are inherited from the source image or snapshot that the parent boot volume was created from. You can update allowed-use expressions only on detached boot volumes. Using Terraform, you can override these values when you create an instance or by updating the boot volume. You must have the `is.volume.volume.manage-allowed-use` IAM role to make these updates. These properties comprise a Boolean [Common Expression Language](https://github.com/cel-expr/cel-spec/blob/master/doc/langdef.md){: external} expression. When the expression is evaluated to be `true`, the virtual server instance or bare metal server provisioning is allowed with the boot volume or an image that was created from the boot volume. When the expression is evaluated to be `false`, the provisioning is blocked. For more information, see [Adding allowed-use expressions to custom images](/docs/vpc?topic=vpc-custom-image-allowed-use-expressions&interface=ui).

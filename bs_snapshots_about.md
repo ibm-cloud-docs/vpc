@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-11-30"
 
 keywords: snapshots, Block Storage, volumes, cross-regional snapshot, restore volume, copy snapshot
 
@@ -36,7 +36,7 @@ The first time that you take a snapshot of a volume, all the volume's contents a
 
 Snapshot creation is asynchronous. The snapshot is created immediately, but it remains in the pending state until all of data is transferred to the regional storage repository.
 
-The number of snapshots increases with each successive snapshot that you take. You can take up to 750 snapshots for a first-generation volume and 512 snapshots of a second-generation volume. Within these limits, you can take and keep an hourly snapshot for 30 days, plus some extra snapshots. Deleting snapshots from this quota frees up space for more snapshots. A snapshot of a first-generation volume can't be greater than 10 TB. Snapshots greater than 10 TB are supported for second generation volumes.
+The number of snapshots increases with each successive snapshot that you take. You can take up to 750 snapshots for a first-generation volume and 512 snapshots of a second-generation volume. Within these limits, you can take and keep an hourly snapshot for 30 days, plus some more snapshots. Deleting snapshots from this quota frees up space for more snapshots. A snapshot of a first-generation volume can't be greater than 10 TB. Snapshots greater than 10 TB are supported for second generation volumes.
 
 You can create a virtual server instance with a boot volume that is initialized from a snapshot. The instance profile of the new instance is not required to match the instance that was used to create the snapshot. You can also import a snapshot of a data volume when you create and attach a data volume to the instance. You can specify user tags for these snapshots.
 
@@ -55,7 +55,7 @@ You can share a snapshot with another account and allow the other account to cre
 Before you take a snapshot, make sure that all cached data is present on disk, especially when you're taking snapshots of instances with Windows and Linux&reg; operating systems. For example, on Linux operating systems, run the `sync` command to force an immediate write of all cached data to disk.
 {: note}
 
-For customers with special access, data isolation is provided to store snapshots that you created from your dedicated hosts. With data isolation's extra security, your data is encrypted at rest with a unique key and access to your data is protected by a private firewall.
+For customers with special access, data isolation is provided to store snapshots that you created from your dedicated hosts. With data isolation's stronger security, your data is encrypted at rest with a unique key and access to your data is protected by a private firewall.
 {: beta}
 
 ### Fast restore snapshot clones
@@ -65,7 +65,7 @@ By using the snapshots fast restore feature, you create and keep a clone of the 
 
 The fast restore feature can be enabled in the console, from the CLI, with the API, or Terraform. In the CLI, API, and Terraform, the responses show `clones`. The UI shows fast restore snapshot clones as fast restore snapshots, but they are the same thing.
 
-Billing for the fast restore feature is set at a flat rate based on instance hours. The feature is billed at an extra hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
+Billing for the fast restore feature is set at a flat rate based on instance hours. The feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 
 For more information, see [Restoring a volume with the fast restore feature](/docs/vpc?topic=vpc-snapshots-vpc-restore&interface=ui#snapshots-vpc-use-fast-restore).
 
@@ -164,7 +164,7 @@ Security-specific tools and features are available to help you securely manage y
 ### IAM roles for working with single and consistency group snapshots
 {: #snapshots-vpc-iam}
 
-Snapshots require IAM permissions for role-based access control. You need the right platform role to create and manager with snapshots in your own account, and the correct service roles to use a snapshot for restoring data from another account. For more information, see [IAM roles and actions for Block Storage Snapshots for VPC](/docs/iam?topic=iam-iam-service-roles-actions#is.snapshot-roles).
+Snapshots require IAM permissions for role-based access control. You need the correct platform role to create and manager with snapshots in your own account, and the correct service roles to use a snapshot for restoring data from another account. For more information, see [IAM roles and actions for Block Storage Snapshots for VPC](/docs/iam?topic=iam-iam-service-roles-actions#is.snapshot-roles).
 
 When you share a snapshot with another account, you must assign the *Snapshot Remote Account Restorer* role to the other account's user to allow them access to the snapshot. They must also have the *Restore Volume From Remote Account Snapshot* role in their account to create a volume with the CRN of the remote snapshot in the console.{: ui}
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-08-19"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, virtual private cloud, volume, data storage, troubleshooting, troubleshoot
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why are my root keys still registered to volumes and images after I removed IAM authorization from the Cloud Block Storage service?
+# Why are root keys still registered after I removed IAM authorization?
 {: #troubleshoot-topic-5}
 {: troubleshoot}
 

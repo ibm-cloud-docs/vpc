@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-11-30"
 
 keywords: file share, file storage, rename share, increase size, adjust IOPS, mount target
 
@@ -1009,7 +1009,7 @@ Before you delete a file share, make sure that it is [unmounted](#fs-mount-unmou
 ### Sanitizing your data before you delete a file share
 {: #file-storage-sanitization}
 
-When you delete a file share, IBM guarantees that your data is inaccessible on the physical disk and is eventually eradicated. If you have extra compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your file shares. For more information, see the [NIST 800-88 Guidelines for Media Sanitation](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
+When you delete a file share, IBM guarantees that your data is inaccessible on the physical disk and is eventually eradicated. If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your file shares. For more information, see the [NIST 800-88 Guidelines for Media Sanitation](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
 
 Sanitizing the file share before deletion ensures that residual data on the physical disk cannot be discovered or reconstructed, even if the media were to be obtained outside of IBM's control.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, virtual private cloud, volume, data storage, troubleshooting, troubleshoot, sdp, defined performance, allowlist, boot volume profile, bad_field
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why do I get a "volume profile does not exist" error when I create an instance or volume?
+# Why do I get a `volume profile does not exist` error when I create an instance or volume?
 {: #troubleshoot-sdp-profile-not-allowlisted}
 {: troubleshoot}
 {: support}

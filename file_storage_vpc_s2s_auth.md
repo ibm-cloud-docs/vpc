@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-11-30"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data
 
@@ -305,7 +305,7 @@ Enterprise account admins can [create and assign authorization policy templates]
 
 1. Create a JSON file that provides the definition of the authorization policy template. For more information about the attributes that you can use in your JSON file, see the [IAM Policy Management API](/docs/apis/iam-policy-management#create-policy-template).
 
-   The following example JSON file specifies the `name` and `description` of the template and the `account_id` of the enterprise account. The authorization template grants an Editor role between all "File Storage for VPC" in the assigned accounts.
+   The following example JSON file specifies the `name` and `description` of the template and the `account_id` of the enterprise account. The authorization template grants an Editor role between all **File Storage for VPC** resources in the assigned accounts.
 
     ```json
         {

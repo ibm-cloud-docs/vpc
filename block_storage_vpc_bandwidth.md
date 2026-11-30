@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-11-30"
 
 keywords: Block Storage, virtual private cloud, boot volume, data volume, volume, data storage, virtual server instance, bandwidth
 
@@ -182,6 +182,12 @@ You can change the default volume QoS setting [in the console](/docs/vpc?topic=v
 The data volumes share the overall 3,607 Mbps bandwidth. The bandwidth that is used by each volume is limited by the volume's IOPS and throughput limits and the overall volume bandwidth limit of the instance. In the example of 3 data volumes, if _`volume-c`_ is not actively used, _`volume-a`_ and _`volume-b`_ can use its free bandwidth and are limited by their own provisioned IOPS and Throughput limits. When all data volumes are accessed for IO, their combined bandwidth can't exceed the 3,607 Mbps volume bandwidth.
 
 ![Data volumes share the available volume bandwidth dynamically based on usage.](images/PooledBWDiagramAnimationShort.mp4){: video controls loop autoplay}
+
+#### Video transcript
+{: #video-transcript-pooled-bandwidth}
+{: notoc}
+
+The animation shows three data volumes (`volume-a`, `volume-b`, and `volume-c`) that share the 3,607 Mbps of volume bandwidth that is available to the instance. When all three volumes are accessed for I/O, they share the bandwidth and their combined bandwidth does not exceed 3,607 Mbps. When `volume-c` is not actively used, `volume-a` and `volume-b` use its unused bandwidth. Each volume remains limited by its own provisioned IOPS and throughput limits. The video has no audio.
 
 Detaching and reattaching volumes does not change the volume QoS behavior.
 {: note}

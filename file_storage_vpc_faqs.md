@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-11-30"
 
 keywords: file share, file storage, replication, replica, size increase, capacity, encryption, BYOK, security group
 
@@ -209,7 +209,7 @@ Yes. You can use IAM authorization policies to allow another account to mount yo
 {: faq}
 {: #faq-fs-accessor-share}
 
-Administrators with the right authorizations can configure access to a file share from virtual service instances of a VPC that belongs to another account. An accessor share is an object that is created in the accessor account that shares characteristics of the origin share such as size, profile, and encryption types. It is the representation of the origin share in the accessor account. The accessor account creates a mount target to the accessor share, which creates a network path that the virtual server can use to access the data on the origin share. The accessor share does not hold any data and cannot exist independently from the origin share. For more information, see [Sharing file share data between accounts and services](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=cli#fs-cross-account-mount).
+Administrators with the appropriate authorizations can configure access to a file share from virtual service instances of a VPC that belongs to another account. An accessor share is an object that is created in the accessor account that shares characteristics of the origin share such as size, profile, and encryption types. It is the representation of the origin share in the accessor account. The accessor account creates a mount target to the accessor share, which creates a network path that the virtual server can use to access the data on the origin share. The accessor share does not hold any data and cannot exist independently from the origin share. For more information, see [Sharing file share data between accounts and services](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=cli#fs-cross-account-mount).
 
 ### What is an accessor binding?
 {: faq}
@@ -259,7 +259,7 @@ You can't use the UI, CLI, or API to update multiple file shares in a single ope
 
 When you create a file share with zonal availability, it can't be changed to regional availability. Similarly, a file share with regional availability cannot be converted to a zonal share.
 
-### How many files and directories are allowed for specific file share? What is the maximum number of inodes of a share?
+### What is the maximum number of files, directories, and inodes for a file share?
 {: #maxfilevolume}
 {: faq}
 {: support}
