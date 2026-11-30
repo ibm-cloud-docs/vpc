@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-10"
+lastupdated: "2026-11-30"
 
 keywords: custom routes
 
@@ -186,4 +186,7 @@ To update a routing table with Terraform, follow these steps:
 
       If `route_internet_ingress` is set to `true`, this routing table is used to route traffic that originates from the internet. For the routing to succeed, the VPC must not already have a routing table with this property set to `true`.
 
-For documentation about the `ibm_is_vpc_routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table).{: external}
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, update the routing table attributes by modifying the `routes` input variable in your module block and running `terraform apply` again.
+{: tip}
+
+For documentation about the `ibm_is_vpc_routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table){: external}.

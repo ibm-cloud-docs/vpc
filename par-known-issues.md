@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-02"
+lastupdated: "2026-11-30"
 
 keywords: public address ranges, limitations
 
@@ -13,7 +13,7 @@ subcollection: vpc
 {{site.data.keyword.attribute-definition-list}}
 
 # Known issues for public address ranges
-{: #par-known-issues}  
+{: #par-known-issues}
 
 
 [Public IPv6 address ranges](/docs/vpc?topic=vpc-release-notes&interface=ui#vpc-oct2726) is a beta feature that is available for evaluation and testing purposes to select customers. Access is restricted to allowlisted accounts.
@@ -56,25 +56,31 @@ As the rollout of public address ranges for VPC continues, a few known issues an
 ## IPv4 public address range known issues
 {: #par-known-issues-ipv4}
 
-* Intermittent 500 error when listing or deleting public address ranges
+* **Not yet available on edge nodes in the following regions and zones**
+
+   - Dallas (DAL): Zone 2 (us-south-2)
+   - Chennai (CHE): Zone 3 (in-che-3)
+   - Mumbai (MUM): Zones 1, 2, and 3 (in-mum-1, in-mum-2, in-mum-3)
+
+* **Intermittent 500 error when listing or deleting public address ranges**
 
    Description: You might occasionally encounter a `500 Internal Server Error` when listing or deleting public address ranges. This is caused by back-end delays while confirming the deletion across all zonal nodes. As a result, the operation might exceed the 30-second timeout.
 
    Workaround: Wait a few minutes and retry the operation. In most cases, the operation completes successfully on subsequent attempts.
 
-* CIDR allocation conflict error
+* **CIDR allocation conflict error**
 
    Description: This issue can occur when multiple requests attempt to allocate the same CIDR block at the same time, resulting in a failure.
 
    Workaround: Retry the operation after a short delay. The request typically completes successfully on retry.
 
-* 500 Error from Cloudflare when creating public address ranges
+* **500 Error from Cloudflare when creating public address ranges**
 
    Description: You might see a `500 Worker Threw Exception` error during the creation of a public address range. This error originates from Cloudflare's edge layer before the request reaches IBM servers.
 
    Workaround: Retry the request. This issue is transient, and most retries are successful.
 
-* 502 Bad Gateway errors when creating or updating public address ranges
+* **502 Bad Gateway errors when creating or updating public address ranges**
 
    Description: A `502 Bad Gateway` error might occur when creating or updating a public address range. This happens when a connection to the backend is closed before the server finishes processing the request, such as in scenarios involving client-side timeouts, transient network issues, or high system load.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-10"
+lastupdated: "2026-11-30"
 
 keywords: custom routes
 
@@ -140,4 +140,7 @@ To update a route with Terraform, follow these steps:
    }
    ```
 
-For documentation about the `ibm_is_vpc_routing_table_route` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table_route).{: external}
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, update the route configuration by modifying the `routes` input variable in your module block and running `terraform apply` again. If the route is managed by the [IBM Terraform Module for Site-to-Site VPN (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external}, update the `vpn_routes` input variable.
+{: tip}
+
+For documentation about the `ibm_is_vpc_routing_table_route` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table_route){: external}.

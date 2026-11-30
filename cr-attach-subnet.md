@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-11"
+lastupdated: "2026-11-30"
 
 keywords: custom routes
 
@@ -92,7 +92,7 @@ To attach subnets to a routing table with the API, follow these steps:
 {: #cr-attach-subnet-terraform}
 {: terraform}
 
-To view details of all or a specific routing table with Terraform, follow these steps:
+To attach subnets to a routing table with Terraform, follow these steps:
 
 1. Set up your Terraform environment.
 1. Use one of the following examples:
@@ -106,7 +106,7 @@ To view details of all or a specific routing table with Terraform, follow these 
       }
       ```
 
-      For more information about the `ibm_is_subnet_routing_table_attachment` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_subnet_routing_table_attachment).{: external}
+      For more information about the `ibm_is_subnet_routing_table_attachment` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_subnet_routing_table_attachment){: external}.
 
    * On an existing subnet resource, update the `routing_table` attribute that is specified by the identifier:
 
@@ -120,4 +120,7 @@ To view details of all or a specific routing table with Terraform, follow these 
       }
       ```
 
-      For more information about the `routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_subnet#routing_table).{: external}
+      For more information about the `routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_subnet#routing_table){: external}.
+
+When you use the [IBM Terraform Module for Site-to-Site VPN (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external}, you can attach a subnet to a routing table by setting `route_attach_subnet = true` and providing the `subnet_id_to_attach` input variable.
+{: tip}

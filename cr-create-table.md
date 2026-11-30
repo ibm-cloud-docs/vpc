@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-11-30"
 
 keywords: custom routes
 
@@ -250,4 +250,7 @@ To create a routing table with Terraform, follow these steps:
       ```
       {: codeblock}
 
-For documentation about the `ibm_is_vpc_routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table).{: external}
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, you can create custom routing tables as part of a VPC deployment by using the `routes` input variable. You can also create routing tables for VPN connections by using the [IBM Terraform Module for Site-to-Site VPN (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external}.
+{: tip}
+
+For more information about the `ibm_is_vpc_routing_table` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_routing_table){: external}.

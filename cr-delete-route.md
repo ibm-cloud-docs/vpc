@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-11"
+lastupdated: "2026-11-30"
 
 keywords: custom routes
 
@@ -93,4 +93,7 @@ To delete a route with Terraform, follow these steps:
       terraform destroy --target="ibm_is_vpc_routing_table_route.example"
       ```
 
-      For more information about the `terraform destroy` command, see the [Terraform Registry](https://developer.hashicorp.com/terraform/tutorials/state/resource-targeting#destroy-your-infrastructure).{: external}
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, remove the route definition from the `routes` input variable in your module block and run `terraform apply` again to delete the route. If the route is managed by the [IBM Terraform Module for Site-to-Site VPN (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external}, remove the route from the `vpn_routes` input variable.
+{: tip}
+
+For more information about the `terraform destroy` command, see the [Terraform Registry](https://developer.hashicorp.com/terraform/tutorials/state/resource-targeting#destroy-your-infrastructure){: external}.

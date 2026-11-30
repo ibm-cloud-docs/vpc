@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-11-30"
 
 keywords: delete, resources, delete resource, delete resources, delete vpc
 
@@ -25,24 +25,18 @@ You can delete a VPC and any of its associated resources. Keep in mind that befo
 
 You can't delete a VPC until it is empty and you can't delete a resource while it is in a transient state, such as `pending`, or while other resources depend on it. After you request a deletion, the resource shows a `deleting` status in list queries until it is removed. Because of this behavior, you must poll the resources that you delete and confirm that they don't appear in the list query before you delete the parent resource.
 
-   To facilitate deletion, delete resources in the following order. Make sure that you wait for each resource to disappear from the list query before you continue.
-   {: tip}
-
-   * Delete your VPN gateways.
-   * Delete your load balancers.
-   * Stop and delete your instances.
-   * Release your floating IP addresses. Deleting an instance detaches its floating IP addresses but does not release them.
-   * Delete your subnets. Any public gateway that is attached to a subnet is automatically detached.
-   * Delete your public gateways.
-   * Delete your VPC.
-
 To delete a VPC by using the console, use the following steps. 
 
-1. Find all subnets in the VPC. Click **VPCs** in the navigation window and select your VPC.
+1. Find all subnets in the VPC. Click **VPCs** in the navigation pane and select your VPC.
 1. On the VPC details page, go to the **Subnets in this VPC** list and select a subnet to view its details.
-1. Delete any resources that are attached to the subnet. In the navigation window, click **Attached resources**. Select each attached instance, load balancer, and VPN gateway to go its details page. From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions"), select **Delete**. Attached instances must be stopped before you can delete them. Keep in mind that although the resource's status immediately changes to **Deleting**, it can take up to 30 minutes for the deletion to complete. The subnet can't be deleted until all attached resources are no longer displayed in the console.
-1. After all attached resources are deleted, go back to the subnet's details page, and click the delete icon.
-1. After you delete all subnets, go back to the details page for the VPC, and click the delete icon. The VPC and any public gateways are deleted.
+1. Delete any resources that are attached to the subnet. In the navigation pane, click **Attached resources**. Select each attached instance, load balancer, and VPN gateway to go its details page. From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions"), select **Delete**. Attached instances must be stopped before you can delete them.
+
+   To facilitate deletion, delete resources in the following order. Make sure that you wait for each resource to disappear from the list query before you continue.
+   {: tip}
+   
+1. Release any floating IPs that you no longer need. Deleting an instance detaches its floating IP but does not release it, and floating IPs that are not released continue to be billed. From the navigation menu, click **Infrastructure** > **Network** > **Floating IPs**. Locate the floating IP, then click **Release**.
+1. After all attached resources are deleted, go back to the subnet's details page, and click the **Delete** icon ![Delete icon](../icons/delete.svg "Delete").
+1. After you delete all subnets, go back to the details page for the VPC, and click the **Delete** icon ![Delete icon](../icons/delete.svg "Delete"). The VPC and any public gateways are deleted.
 
 ## Deleting a VPC by using the IBM Cloud CLI
 {: #deleting-using-cli}
@@ -178,6 +172,23 @@ You can request other subnet resources to be deleted in parallel while you wait 
 
 If a secondary network interface exists in the subnet you are trying to delete, you must delete the instance. A network interface cannot be deleted from the instance without deleting the instance.
 
+#### Release floating IPs, if any
+{: #deleting-fips-cli}
+ 
+Deleting an instance detaches its floating IP but does not release it. A floating IP that is not released remains allocated to your account and continues to be billed. To list all floating IPs in your account, run the following command:
+ 
+```sh
+ibmcloud is floating-ips
+```
+{: pre}
+ 
+For each floating IP that you no longer need, run the following command, where `$fip` is the ID of the floating IP.
+ 
+```sh
+ibmcloud is floating-ip-release $fip
+```
+{: pre}
+
 #### Delete the subnet
 {: #deleting-subnet-cli}
 
@@ -188,7 +199,7 @@ ibmcloud is subnet-delete $subnet
 ```
 {: pre}
 
-The status of the subnet changes to `deleting` immediately, but it might take a few minutes until the subnet is deleted and no longer appears in the list query results.
+The status of the subnet changes to `deleting` immediately, but it might take a few minutes until the subnet is deleted and no longer appears in the query results.
 
 ### Step 3: Delete all public gateways in the VPC, if any
 {: #deleting-pgs-cli}
@@ -230,6 +241,7 @@ The following steps are the main parts in the process:
 2. Delete each subnet in the VPC, which means
     - Delete all VPN gateways in the subnet.
     - Delete all Load Balancers in the subnet.
+    - Release floating IPs that were attached to the deleted instances.
     - Delete all network interfaces of the instances in the subnet.
     - Delete the subnet.
 3. Delete all public gateways that are in the VPC.
@@ -356,6 +368,25 @@ curl -X DELETE "$vpc_api_endpoint/v1/instances/$vsi?version=$version&generation=
 {: pre}
 
 The status of the instance changes to `deleting` immediately, but it might still be displayed in the results of a list query. The deletion of an instance can take up to 30 minutes. You can request other subnet resources to be deleted in parallel while you wait for the instance to be deleted. However, the subnet can't be deleted until the instance and all other resources in the subnet no longer appear in the list queries.
+
+#### Release floating IPs, if any
+{: #deleting-fips-api}
+ 
+Deleting an instance detaches its floating IP but does not release it. A floating IP that is not released remains allocated to your account and continues to be billed. To list all floating IPs in your account, run the following command:
+ 
+```bash
+curl -X GET "$vpc_api_endpoint/v1/floating_ips?version=$version&generation=2" \
+     -H "Authorization:$iam_token"
+```
+{: pre}
+ 
+Run the following command for each floating IP that you no longer need, where `$fip` is the ID of the floating IP.
+ 
+```bash
+curl -X DELETE "$vpc_api_endpoint/v1/floating_ips/$fip?version=$version&generation=2" \
+     -H "Authorization:$iam_token"
+```
+{: p
 
 #### Delete the subnet
 {: #deleting-subnet-api}

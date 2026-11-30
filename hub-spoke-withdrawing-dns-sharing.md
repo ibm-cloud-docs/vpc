@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2023, 2025
-lastupdated: "2025-10-16"
+  years: 2023, 2026
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -158,6 +158,9 @@ resource "ibm_is_vpc" "example" {
 terraform destroy -target=ibm_is_vpc_dns_resolution_binding.my_dns_resolution_binding
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, disconnect DNS sharing by setting `resolver_type = "system"`, setting `enable_hub_vpc_id = false` (or `enable_hub_vpc_crn = false`), and removing `hub_vpc_id` (or `hub_vpc_crn`) from your module configuration.
+{: tip}
 
 ## Considerations after disconnecting DNS sharing
 {: #considerations-after-disconnecting-dns-sharing}

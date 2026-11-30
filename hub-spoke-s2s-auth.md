@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -314,6 +314,11 @@ resource "ibm_iam_authorization_policy" "policy" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external} on a spoke VPC, the module creates the service-to-service authorization policy for the `DNS Binding Connector` role on the target hub VPC when `skip_spoke_auth_policy = false` (the default), `hub_account_id` is set to the hub VPC's account ID, and `enable_hub_vpc_id` (or `enable_hub_vpc_crn`) is set to `true`. If the authorization policy already exists or is managed separately, set `skip_spoke_auth_policy = true`.
+{: tip}
+
+For more information about the `ibm_iam_authorization_policy` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/iam_authorization_policy){: external}.
 
 ## Related link
 {: #related-link-iam}

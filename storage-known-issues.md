@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -42,7 +42,7 @@ The first time that you create a cross-regional copy, that snapshot is a full co
 
 When a second-generation snapshot with provider-managed encryption is selected to create a volume with customer-managed keys, the volume provisioning gets stuck in `pending` status. When you restore a volume from a second-generation snapshot, make sure that the encryption type of the new volume matches the encryption type of the snapshot.
 
-### Virtual server instance creation can fail when the request includes multiple volumes with different profiles and one or more volumes are restored from snapshot
+### Virtual server instance creation can fail when multiple volumes are restored from snapshots with different profiles
 {: #multi-volume-restore-from-snapshot-fail}
 
 When you create a virtual server instance with multiple volumes, the provisioning can fail if the volumes have different profiles and the data is restored from snapshots. This scenario is not supported. As a workaround, create the virtual server instance first with a restored volume. Then, create and attach the restored data volumes separately.
@@ -50,7 +50,7 @@ When you create a virtual server instance with multiple volumes, the provisionin
 ### Snapshot operations can be slower after a volume is resized
 {: #snapshot-slowness-after-resize-known-issue}
 
-After a volume's capacity is increased, snapshot operations such as cross-region copy, volume restoration, and snapshot deletion can be slower than before the size update.
+After a volume's capacity is increased, snapshot operations such as cross-region copy, volume restoration, and snapshot deletion can be slower than before the capacity increase.
 
 
 ### Cross-regional snapshot copy and volume migration are not supported in Chennai - Airtel and Mumbai - Airtel
@@ -128,10 +128,10 @@ When you try to create a replica file share with the `allowed_transit_encryption
 
 Creating a share mount target for a regional file share can take more than 10 minutes, during which time its `lifecycle_state` shows as `pending`. Mount targets for shares that use the `dp2` profile are not affected.
 
-### Regional file share snapshot size is not reported accurately in API and CLI responses
+### Regional file share snapshot `size` property is not reported accurately in API and CLI responses
 {: #regional-file-share-snapshot-size-incorrect}
 
-After file share operations in the CLI or API complete, the snapshot size field in the response defaults to 1 in the response when a snapshot is created and to 0 otherwise. This value does not represent the actual size of the snapshot for regional shares.
+After file share operations in the CLI or API complete, the snapshot `size` field in the response defaults to 1 when a snapshot is created and to 0 otherwise. This value does not represent the actual capacity of the snapshot for regional shares.
 
 ### Potential mount disruption for IPsec-configured zonal file shares during maintenance
 {: #ipsec-connection-delays}
@@ -146,7 +146,7 @@ When you use IPsec connections to mount zonal file shares, temporary mount disru
 
 When details of a snapshot are retrieved, the API response shows the property name `backup_plan_id` instead of `backup_policy_plan`. A fix for this issue is planned.
 
-### Private context-based restriction rules for Backups are not working in Montreal (`ca-mon`) and Chennai - Airtel (`in-che`) MZRs.
+### Private context-based restriction rules for Backups are not working in Montreal (`ca-mon`) and Chennai - Airtel (`in-che`) MZRs
 {: #baas-CBR-issue-MON}
 
 Enabling private CBR rules for backup operations that create and manage automated snapshots of block volumes and file shares in Montreal and Chennai - Airtel is not supported.

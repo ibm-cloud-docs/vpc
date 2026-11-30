@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-04-10"
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -261,6 +261,11 @@ resource ibm_is_vpc my-vpc {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, configure DNS resolver settings by setting the `resolver_type` input variable (`system`, `manual`, or `delegated`). Provide `manual_servers` for manual configuration or `hub_vpc_id` (with `enable_hub_vpc_id = true`) when delegating to a hub VPC.
+{: tip}
+
+For documentation about the `ibm_is_vpc` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc){: external}.
 
 ## Next step
 {: #next-step-create-vpe-gateways}

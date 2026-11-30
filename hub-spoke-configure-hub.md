@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -171,6 +171,11 @@ resource "ibm_is_vpc" "example" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, enable a VPC as a DNS hub by setting `enable_hub = true` in your module block.
+{: tip}
+
+For documentation about the `ibm_is_vpc` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc){: external}.
 
 ## Next steps
 {: #vpe-dns-sharing-next-step-dns-resolution-binding}

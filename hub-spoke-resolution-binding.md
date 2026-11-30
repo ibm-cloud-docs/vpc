@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-04-10"
+lastupdated: "2026-11-30"
 
 keywords:
 
@@ -262,6 +262,11 @@ resource "ibm_is_vpc_dns_resolution_binding" "my_dns_resolution_binding" {
 ```
 {: codeblock}
 
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, create a DNS resolution binding to a hub VPC by specifying `hub_vpc_id` and setting `enable_hub_vpc_id = true` (or specifying `hub_vpc_crn` and setting `enable_hub_vpc_crn = true`).
+{: tip}
+
+For more information about the `ibm_is_vpc_dns_resolution_binding` resource, see the [Terraform Registry](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_vpc_dns_resolution_binding){: external}.
+
 ##  Deleting a DNS resolution binding with Terraform
 {: #delete-dns-resolution-binding-terraform}
 {: terraform}
@@ -272,3 +277,6 @@ To delete a DNS resolution binding with Terraform, see the following example:
 terraform destroy --target ibm_is_vpc_dns_resolution_binding.my_dns_resolution_binding
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Landing Zone VPC Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, delete a DNS resolution binding by setting `enable_hub_vpc_id = false` (or `enable_hub_vpc_crn = false`) and removing the hub VPC identifier from your module configuration.
+{: tip}

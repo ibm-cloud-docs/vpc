@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-11-30"
 
 keywords: block storage for VPC, File Storage for VPC, Snapshots for VPC, Backup for VPC, block storage, file storage, snapshots, backup
 
@@ -25,7 +25,7 @@ subcollection: vpc
 
 By using this service, you can create boot volumes and data volumes for your virtual server instances. Use the IBM Cloud console, CLI, API, or Terraform to create volumes, rename volumes, attach, and detach a volume, transfer volumes to a different instance, tag volumes, delete volumes, and access metrics.
 
-Pay for only the capacity that you need. You can start with a smaller volume, and increase the capacity later.
+Pay for only the capacity that you need. You can start with a lower-capacity volume, and increase the capacity later.
 
 You can specify your own performance limits, and adjust them later if your requirements change. You can adjust IOPS up or down, for greater performance or when you want to reduce costs.
 
@@ -49,7 +49,7 @@ The following table provides a comparison between the different generations of b
 | On-demand snapshots | Yes, up to 750 snapshots per region. | Yes, up to 512 snapshots per region.|
 | Scheduled snapshots | Yes, up to 750 snapshots per region. | Yes, up to 512 snapshots per region.|
 | Secure boot supported | Yes. | Not supported yet. |
-{: caption="Block Storage volume generations comparison." caption-side="bottom"}
+{: caption="Block Storage volume generations comparison" caption-side="bottom"}
 
 For more information about this service, see [About {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-block-storage-about).
 
@@ -80,7 +80,7 @@ You can use your snapshots to create other second-generation volumes in the same
 | Fast restore clones | Yes. You can cache a copy of your snapshot in any zone of the region. |Yes, the feature is available in most regions, except Montreal. You can cache a copy of your snapshot in any zone of the region. |
 | Cross-regional copy | The feature is available in all regions. You can create one cross-regional copy per snapshot per region. | The feature is available in most regions, except Montreal. You can create one cross-regional copy per snapshot per region. |
 | Consistency group   | Multi-volume snapshots are supported. | Multi-volume snapshots are supported. |
-{: caption="Block Storage snapshot generations comparison." caption-side="bottom"}
+{: caption="Block Storage snapshot generations comparison" caption-side="bottom"}
 
 First- and second-generation volume profiles are not interchangeable. You can't create a second-generation block volume with a snapshot that was taken of a first-generation volume. You can't use the snapshot with a second-generation volume profile to create a first-generation volume. Creating a consistency group with snapshots of the two different generations is not supported.
 
@@ -100,7 +100,7 @@ By using this service, you can create file shares that best meet your storage re
 
 You can choose between provider- and customer-managed encryption for your file shares, and secure your data with your own encryption keys.
 
-Pay for only the capacity that you need. You can start with a smaller file share, and increase the capacity later. You can specify your own performance limits when you create a file share, and adjust them later if your requirements change.
+Pay for only the capacity that you need. You can start with a lower-capacity file share, and increase the capacity later. You can specify your own performance limits when you create a file share, and adjust them later if your requirements change.
 
 You can create zonal file shares with the `dp2` profile. The first-generation file shares come with a maximum storage capacity of 32 TB, a performance level of 96,000 IOPS, and maximum throughput of 1024 MBps. You can adjust IOPS up or down, for greater performance or when you want to reduce costs. You can create read-only replicas of your file shares in another zone within your VPC, or another zone in a different region if you have multiple VPCs in the same geography. The replica is updated regularly based on the replication schedule that you specify. You can schedule to replicate your data as often as every 15 minutes. You can fail over to the replica and make it active if an outage occurs at the primary site.
 
@@ -129,7 +129,7 @@ The following table provides a comparison between the different generations of f
 | Cross-zonal mounting | Yes. | Not applicable. Data is synchronously available in all zones of the region. Storage traffic doesn't cross zone-boundaries. |
 | Cross-account access | Yes. A share can have up to 100 accessor bindings. | Yes.|
 | Monitoring integration with Sysdig | Yes. | Yes.|
-{: caption="File share generations comparison." caption-side="bottom"}
+{: caption="File share generations comparison" caption-side="bottom"}
 
 First- and second-generation profiles in the defined performance profile family are not interchangeable. You can't convert a zonal file share to a regional share, or a regional share to a zonal share.
 {: note}
@@ -152,7 +152,7 @@ Customers with special access to preview the second-generation File Storage offe
 | Availability | Generally available in all VPC regions for all customers. | Available for allowlisted customers in most regions, except for Montreal.|
 | On-demand snapshots | Yes, Up to 750 per share in a region. | Yes, Up to 30 per share in a region. This quota can be increased upon request. |
 | Scheduled snapshots | Yes, up to 750 snapshots per region. | Yes, Up to 30 per share in a region. This quota can be increased upon request.|
-{: caption="File share snapshot generations comparison." caption-side="bottom"}
+{: caption="File share snapshot generations comparison" caption-side="bottom"}
 
 For more information, see [About {{site.data.keyword.filestorage_vpc_short}} snapshots](/docs/vpc?topic=vpc-fs-snapshots-about).
 
@@ -177,7 +177,7 @@ Data that is stored on instance storage is tied directly to the instance lifecyc
 ## Storage for bare metal servers
 {: #vpc-baremetal-storage-overview}
 
-All profiles of {{site.data.keyword.bm_is_short}} provide one 0.96 TB SATA M.2 mirrored SSD as the boot disk. Profile `bx2d-metal-96x384` provides an extra set of NVMe (Non-Volatile Memory Express) U.2 solid-state drives (SSD) as secondary local storage.  For more information, see the [Storage overview for Bare Metal Servers for VPC](/docs/vpc?topic=vpc-bare-metal-servers-storage).
+All profiles of {{site.data.keyword.bm_is_short}} provide one 0.96 TB SATA M.2 mirrored SSD as the boot disk. Profile `bx2d-metal-96x384` provides an additional set of NVMe (Non-Volatile Memory Express) U.2 solid-state drives (SSD) as secondary local storage.  For more information, see the [Storage overview for Bare Metal Servers for VPC](/docs/vpc?topic=vpc-bare-metal-servers-storage).
 
 ## {{site.data.keyword.cos_full_notm}}
 {: #intro-cos}
