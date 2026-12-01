@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-01"
 
 keywords: faqs, Block Storage for vpc, fast restore, multizone, instance, instance provisioning, volume management, volume deletion.
 
@@ -431,11 +431,11 @@ These actions are two separate actions. Disabling a root key in your KMS suspend
 
 Deleting a root key has greater consequences. Deleting a root key purges usage of the key for all resources in the VPC. By default, the KMS prevents you from deleting a root key that's actively protecting a resource. However, you can still force the deletion of a root key. You have limited time to [restore a deleted root key](/docs/vpc?topic=vpc-vpc-encryption-managing#byok-restore-root-key) that you imported to the KMS. For more information, see [Deleting root keys](/docs/vpc?topic=vpc-vpc-encryption-managing#byok-delete-root-keys).
 
-## Can I remove IAM authorization from Cloud {{site.data.keyword.block_storage_is_short}} to the KMS and still delete my {{site.data.keyword.block_storage_is_short}} volumes with customer-managed encryption?
+## Can I remove KMS authorization before deleting volumes with customer-managed encryption?
 {: faq}
 {: #faq_block_storage_remove_iam}
 
-If you remove IAM authorization before you delete your customer-managed volume (or image), the delete operation completes without unregistering the root keys in the KMS instance. In other words, the root key remains registered for a resource that doesn't exist. Always delete a customer-managed resource before you remove IAM authorization. For more information about safely removing service authorization, see [Removing service authorization to a root key](/docs/vpc?topic=vpc-vpc-encryption-managing#instance-byok-inaccessible-data).
+If you remove IAM authorization before you delete your volume (or image) that uses customer-managed encryption, the delete operation completes without unregistering the root keys in the KMS instance. In other words, the root key remains registered for a resource that doesn't exist. Always delete the resource before you remove IAM authorization. For more information about safely removing service authorization, see [Removing service authorization to a root key](/docs/vpc?topic=vpc-vpc-encryption-managing#instance-byok-inaccessible-data).
 
 ## What can I do if my root key is compromised?
 {: faq}
