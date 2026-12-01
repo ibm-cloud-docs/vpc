@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-12-01"
 
 keywords: load balancer, network, faqs
 
@@ -147,7 +147,7 @@ No, similar to any NLB, a Private Path NLB does not support layer-7 switching.
 
 Yes, a Private Path NLB can be scaled up and use multiple systems to serve the workload. IBM performs this work; no consumer input is required.
 
-### Does a Private Path NLB support security groups or Network ACLs (NACLs)?
+### Does a Private Path NLB support security groups or network ACLs (NACLs)?
 {: #ppnlb-sg-acls}
 {: faq}
 {: support}
@@ -175,7 +175,7 @@ The default quota is 10 front-end listeners for a Private Path NLB. To increase 
 
 For more information, see [Quotas and service limits for Private Path network load balancers](/docs/vpc?topic=vpc-quotas#ppnlb-quotas). To increase the quota for your Private Path network load balancer, you must [create a support case](/docs/support?topic=support-open-case).
 
-### What is the recommended setting for health checks when a Private Path network load balancer (NLB) pool targets an application load balancer (ALB)?
+### What is the recommended setting for health checks when a Private Path network load balancer pool targets an application load balancer?
 {: #health-checks-private-path-nlb}
 {: faq}
 {: support}

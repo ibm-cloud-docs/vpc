@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-06-24"
+lastupdated: "2026-12-01"
 
 keywords: mtls, mutual tls, client authentication, certificate verification, load balancer security, application load balancer
 
@@ -14,7 +14,7 @@ subcollection: vpc
 # About mutual TLS authentication for application load balancers
 {: #alb-mtls-about}
 
-Mutual Transport Layer Security (mTLS) authentication provides enhanced security for your {{site.data.keyword.cloud}} application load balancer (ALB) by enabling certificate-based authentication between clients and the load balancer, and between the load balancer and back-end servers.
+Mutual Transport Layer Security (mTLS) authentication provides enhanced security for your {{site.data.keyword.cloud}} Application Load Balancer (ALB) by enabling certificate-based authentication between clients and the load balancer, and between the load balancer and back-end servers.
 {: shortdesc}
 
 ## What is mutual TLS?
@@ -91,13 +91,13 @@ When you enable client authentication (mTLS) at the listener level:
 When you enable server authentication or client certificate presentation at the pool level:
 
 1. The load balancer initiates a connection to a back-end server.
-2. The back-end server presents its certificate to the load balancer.
-3. If server verification is enabled, the load balancer validates the back-end server certificate against the configured CA certificate.
-4. If the back-end server requests client authentication, the load balancer presents its client certificate.
-5. The back-end server verifies the client certificate.
-6. If verification succeeds, the connection is established and traffic flows to the back-end server.
+1. The back-end server presents its certificate to the load balancer.
+1. If server verification is enabled, the load balancer validates the back-end server certificate against the configured CA certificate.
+1. If the back-end server requests client authentication, the load balancer presents its client certificate.
+1. The back-end server verifies the client certificate.
+1. If verification succeeds, the connection is established and traffic flows to the back-end server.
 
-## Certificate Revocation List (CRL) support
+## Certificate revocation list (CRL) support
 {: #mtls-crl}
 
 A CRL is a list of certificates that have been revoked by the CA before their expiration date. Certificates might be revoked for various reasons, including:

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -25,7 +25,7 @@ Security groups are a convenient way to secure your ALB instances. With a securi
 
 The following tables provide best practices for inbound and outbound traffic for both public and private application load balancers.
 
-### Public Application Load Balancer
+### Public application load balancer
 {: #public-application-load-balancer}
 
 #### Inbound rules
@@ -59,7 +59,7 @@ Ensure that your back-end targets are in a security group and configured as the 
 You can configure the outbound rule to be more permissive than shown (for example, allow all traffic to any destination). However, for security reasons, this is not recommended.
 {: note}
 
-### Private Application Load Balancer
+### Private application load balancer
 {: #private-application-load-balancer}
 
 #### Inbound rules

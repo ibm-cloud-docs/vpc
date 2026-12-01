@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -30,7 +30,7 @@ If a network load balancer has no associated security groups, then the security 
 
 The following tables provide best practices for inbound and outbound traffic for both public and private network load balancers.
 
-### Public Network Load Balancer
+### Public network load balancer
 {: #public-network-load-balancer}
 
 #### Inbound rules
@@ -64,7 +64,7 @@ Ensure that your targets are in a security group and configured as the destinati
 You can configure the outbound rules to be more permissive than shown (for example, you can allow all traffic to any destination). However, this is not recommended for security reasons.
 {: note}
 
-### Private Network Load Balancer
+### Private network load balancer
 {: #private-network-load-balancer}
 
 #### Inbound rules

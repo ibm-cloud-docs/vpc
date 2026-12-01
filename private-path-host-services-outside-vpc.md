@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025
-lastupdated: "2025-05-09"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -23,7 +23,7 @@ completion-time: 30m
 {: toc-services="vpc"}
 {: toc-completion-time="30m"}
 
-This tutorial guides you through setting up a basic infrastructure that connects an application load balancer (ALB) to a Private Path network load balancer (NLB). The setup uses layer-7 policies on the ALB and exposes the service through a Private Path NLB. This approach enables secure, private connectivity from a consumer's VPC to a provider’s on-premises service, allowing seamless integration without exposing the service to the public internet.
+This tutorial guides you through setting up a basic infrastructure that connects an Application Load Balancer (ALB) to a Private Path Network Load Balancer (NLB). The setup uses layer-7 policies on the ALB and exposes the service through a Private Path NLB. This approach enables secure, private connectivity from a consumer's VPC to a provider’s on-premises service, allowing seamless integration without exposing the service to the public internet.
 
 The following diagram shows the architecture you'll build. A service instance in the consumer VPC sends a request to the consumer’s endpoint gateway. The request is then routed to a Private Path service registered in the IBM Cloud catalog. This service connects to the provider’s Private Path NLB, which forwards the request to an ALB in its pool. In turn, the ALB uses an SNI policy on the listener to route traffic by server name to the appropriate backend service instance, configured as ALB pool members.
 

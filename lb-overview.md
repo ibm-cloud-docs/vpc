@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-01"
 
 keywords: application, load balancer, application, public, private, listener, back-end, front-end, pool, round-robin, weighted, layer 7, datapath logging, http2, websocket
 
@@ -27,20 +27,20 @@ As discussed in the [Load balancers for VPC overview](/docs/vpc?topic=vpc-nlb-vs
 
 This table shows a comparison of public versus private features.
 
+
 | Feature | Public load balancer | Private load balancer |
-|--------|-------|-------|
-| Internet access |  Yes, accessible by using a fully qualified domain name (FQDN) | No, accessible to internal clients only within the same region and VPC |
-| Incoming traffic | Accepts all traffic | Accepts all traffic (the restriction to
-accept traffic only from the RFC 1918 address space is removed for private load
-balancers.) |
+| --- | --- | --- |
+| Internet access | Yes, accessible by using a fully qualified domain name (FQDN) | No, accessible to internal clients only within the same region and VPC |
+| Incoming traffic | Accepts all traffic | Accepts all traffic (the restriction to accept traffic only from the RFC 1918 address space is removed for private load balancers.) |
 | Domain name registration | Public IPv4 addresses; also public IPv6 addresses when IPv6 is enabled | Private IP addresses |
 | IPv6 (dual-stack) support | Yes, with the dynamic profile | No |
 {: caption="Comparison of public and private load balancers" caption-side="bottom"}
 
+
 ### Public application load balancer
 {: #public-load-balancer}
 
-A public application load balancer instance is assigned a publicly accessible fully qualified domain name (FQDN), which you must use to access your applications that are hosted behind the load balancer. This domain name can be registered with one or more public IP addresses.
+A public application load balancer instance is assigned a publicly accessible fully qualified domain name, which you must use to access your applications that are hosted behind the load balancer. This domain name can be registered with one or more public IP addresses.
 
 Over time, the number and value of these public IP addresses might change due to maintenance and scaling activities. The back-end virtual server instances that host your application must run in the same region and under the same VPC.
 
@@ -201,9 +201,9 @@ Configuring an HTTPS listener with an HTTPS pool enables end-to-end SSL encrypti
 To configure end-to-end SSL encryption:
 
 1. Configure an HTTPS front-end listener with your SSL certificate as you would when you're configuring SSL offloading.
-2. Configure an HTTPS back-end pool.
-3. Add your back-end member instance to the HTTPS back-end pool. Make sure that your back-end member instances are configured to handle HTTPS traffic.
-4. Configure health check with type HTTPS to perform encrypted health checks with your back-end members.
+1. Configure an HTTPS back-end pool.
+1. Add your back-end member instance to the HTTPS back-end pool. Make sure that your back-end member instances are configured to handle HTTPS traffic.
+1. Configure health check with type HTTPS to perform encrypted health checks with your back-end members.
 
 An application load balancer does not verify the SSL certificates of the back-end member instances.
 {: important}
@@ -241,7 +241,7 @@ WebSocket provides full-duplex communication channels over a single TCP connecti
 ## High availability and application load balancers
 {: #ha-and-alb}
 
-To make sure that High Availability (HA) works with your ALB, attach three subnets from different zones to the ALB and deploy appliances across these zones. To do this, you first select your subnets during the ALB creation process. You can select two subnets in different zones (such as `us-south-1` and `us-south-2`). Doing so creates the ALB's IP addresses (such as the appliance IPs) in two different subnets.
+To make sure that high availability (HA) works with your ALB, attach three subnets from different zones to the ALB and deploy appliances across these zones. To do this, you first select your subnets during the ALB creation process. You can select two subnets in different zones (such as `us-south-1` and `us-south-2`). Doing so creates the ALB's IP addresses (such as the appliance IPs) in two different subnets.
 
 You can also do this with already existing ALBs. Go to the **Attached Resources** section on your load balancer details page. From the **Subnet** section, click **Edit subnets**. Then, attach more subnets. The ALB goes into the "Migrating" state. When the migration completes, you get a new IP for the appliance from the subnet that you just attached. You now have two IP addresses from different subnets in different zones.
 

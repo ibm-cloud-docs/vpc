@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-01"
 
 
 keywords: load balancer, public, listener, back-end, front-end, pool, round-robin, weighted, connections, methods, policies, APIs, access, ports, vpc network, layer 7, auto scale, managed pool, instance group
@@ -69,7 +69,7 @@ The application load balancer is in `maintenance_pending` state during various m
 {: #subnets-during-provisioning}
 {: faq}
 
-The {{site.data.keyword.alb_full}} (ALB) is Multi-Zone Region (MZR) ready. Load balancer appliances are deployed to the subnets you selected. To achieve higher availability and redundancy, deploy the application load balancer to subnets in different zones.
+The {{site.data.keyword.alb_full}} is Multi-Zone Region (MZR) ready. Load balancer appliances are deployed to the subnets you selected. To achieve higher availability and redundancy, deploy the application load balancer to subnets in different zones.
 
 ## Do I need extra IPs in the subnet for application load balancer operations?
 {: #additional-ips-subnet}
@@ -132,7 +132,7 @@ Load balancer front-end listeners are the listening ports for the application. T
 {: #why-only-2-ips}
 {: faq}
 
-The {{site.data.keyword.alb_full}} (ALB) operates in ACTIVE-ACTIVE mode, a configuration that makes it highly available. Horizontal scaling might further add extra appliances when your load increases. The recommendation is that you choose subnets in different zones to make your load balancers support MZR. This way, if a zone is negatively impacted, a new load balancer is provisioned in a different zone.
+The {{site.data.keyword.alb_full}} operates in ACTIVE-ACTIVE mode, a configuration that makes it highly available. Horizontal scaling might further add extra appliances when your load increases. The recommendation is that you choose subnets in different zones to make your load balancers support MZR. This way, if a zone is negatively impacted, a new load balancer is provisioned in a different zone.
 
 ## If a pool is attached to an instance group, what is the maximum number of back-end members that I can have in a pool?
 {: #lbaas-ig-pool-member}

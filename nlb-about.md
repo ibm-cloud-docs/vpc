@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-08-19"
+lastupdated: "2026-12-01"
 
 keywords: network load balancer, public, private, listener, back-end, front-end, pool, round-robin, weighted, connections, layer 4, methods, policies, APIs, access, ports, zonal
 
@@ -112,7 +112,7 @@ You can attach up to 50 virtual server instances to a back-end pool. Traffic is 
 When editing a back-end pool in a load balancer, you can specify one of the following failsafe policy actions:
 
 * **Forward:** - The load balancer routes requests to a designated backup pool. This provides a clean failover path to another set of application servers. You must have an existing backup pool configured and ready to receive traffic.
-* **Bypass:** - The load balancer sends requests directly to the member's destination IP addresses, bypassing the load balancer completely. This option is typically used in specific networking setups, such as with Network Load Balancers and virtual network function (VNF) devices.
+* **Bypass:** - The load balancer sends requests directly to the member's destination IP addresses, bypassing the load balancer completely. This option is typically used in specific networking setups, such as with network load balancers and VNF devices.
 * **Drop:** -  The load balancer drops all incoming requests, and the client receives no response.
 
 You can choose a failsafe target from a list of applicable backup pools.
@@ -164,7 +164,7 @@ Figure 3 illustrates how a private NLB works. The Consumer queries DNS for the l
 ## Use case 3: Private network load balancer with routing mode enabled
 {: #nlb-use-case-3}
 
-NLBs with `route_mode` set to `true` are private load balancers that support only virtual network function (VNF) appliances, such as a firewall, as back-end targets.
+NLBs with `route_mode` set to `true` are private load balancers that support only VNF appliances, such as a firewall, as back-end targets.
 {: important}
 
 Figure 4 illustrates how a private NLB with routing mode works. The Consumer queries DNS for the load balancer’s IP address using the load balancer’s FQDN. The Consumer optionally queries the DNS server. DNS responds with the load balancer’s IP address. The Consumer sends a TCP request to the load balancer for data through a direct link or transit gateway. The load balancer forwards the request to VNF devices then to back-end targets. The target generates a response and that response is sent back to the NLB, then again to VNF devices before returning to the client.
@@ -182,7 +182,7 @@ Figure 5 illustrates how you can deploy an NLB to support multiple zones. This d
 A [known limitation](/docs/vpc?topic=vpc-nlb-limitations#limitations-network-load-balancers) exists for this use case. Two members with the same instance and port cannot exist at the same time. Instead, you can use a different port with the same instance.
 {: important}
 
-You might want to leverage the high throughput performance (and low latency) the NLB gains through DSR. In addition, it is recommended that you deploy your workloads in multiple zones to increase their availability in a High Availability (HA) environment.
+You might want to leverage the high throughput performance (and low latency) the NLB gains through DSR. In addition, it is recommended that you deploy your workloads in multiple zones to increase their availability in a high availability (HA) environment.
 
 You can use this deployment scenario to obtain high availability and ensure workloads are available across multiple availability zones in case there is a load balancer failure. If a failure condition happens to a load balancer in one availability zone, then the GLB no longer sends traffic to that availability zone. For example, if a failure happens in availability zone 1, the GLB sends traffic to availability zone 2 or availability zone 3. Examples scenarios can include a large of failures, everything from a single NLB, all the way to an entire availability zone.
 
@@ -215,7 +215,7 @@ Figure 9 illustrates how private route-mode NLBs can provide multi-zone high ava
 
 For example, a request packet might enter through the NLB in Availability Zone 1 and be forwarded to a virtual server instance in the spoke VPC, while the response packet returns through the NLB in Availability Zone 2. Because forwarding is independent of the original connection path, the response is accepted and forwarded correctly. Configured weights continue to influence how traffic is distributed across backend virtual server instances while maintaining multi-zone high availability.
 
-Furthermore, if a zone becomes unavailable or a Route Mode Network Load Balancer (NLB) no longer has any active firewall instances associated with it, the corresponding route advertisement is automatically withdrawn. This dynamic route withdrawal mechanism prevents traffic from being directed to unhealthy service endpoints and enables regional high availability (HA) by ensuring traffic is routed only through operational VNF-based firewall devices.
+Furthermore, if a zone becomes unavailable or a route-mode network load balancer no longer has any active firewall instances associated with it, the corresponding route advertisement is automatically withdrawn. This dynamic route withdrawal mechanism prevents traffic from being directed to unhealthy service endpoints and enables regional high availability by ensuring traffic is routed only through operational VNF-based firewall devices.
 
 ![Multi-zone, high availability using asymmetric routing](images/lb_use_case_8.svg){: caption="Multi-zone, high availability using asymmetric routing" caption-side="bottom}
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-01"
 
 keywords: application load balancer migration, api migration, versioned change
 
@@ -13,7 +13,7 @@ subcollection: vpc
 # Updating to the `2025-04-08` version (SNI hostname support for application load balancers)
 {: #2025-04-08-migration-alb-listener-policy}
 
-As described in the [VPC API](/docs/apis/vpc/latest) reference [versioning](/docs/apis/vpc#api-versioning) policy, most changes to the VPC APIs are fully backward compatible and are made available to all clients, regardless of the API version the client requests. However, the `2025-04-08` release of the VPC API necessitated incompatible changes in support of [creating a listener policy](/docs/apis/vpc/latest#create-load-balancer-listener-policy) for application load balancers (ALBs).
+As described in the [VPC API](/docs/apis/vpc/latest) reference [versioning](/docs/apis/vpc#api-versioning) policy, most changes to the VPC APIs are fully backward compatible and are made available to all clients, regardless of the API version the client requests. However, the `2025-04-08` release of the VPC API necessitated incompatible changes in support of [creating a listener policy](/docs/apis/vpc/latest#create-load-balancer-listener-policy) for Application Load Balancers (ALBs).
 
 Before you adopt the release version `2025-04-08` or later, review the changes described in this migration guidance that might require you to update your client.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-10-26"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -37,21 +37,20 @@ This gives network load balancers an advantage over ALBs by enhancing performanc
 
 * The return traffic from the target server bypasses the NLB and responds directly to the client.
 * The NLB processes incoming traffic, which allows it to be a fast distributor of traffic/load.
-* Public and Private NLBs have a single, highly available virtual IP (VIP) that can be used directly, instead of through an assigned fully qualified domain name (FQDN). This VIP helps clients that must use an IP to access the application or service that is served by the load balancer. It also allows for faster failure recovery compared to the DNS-based availability of application load balancers.
+* Public and private NLBs have a single, highly available virtual IP (VIP) that can be used directly, instead of through an assigned fully qualified domain name (FQDN). This VIP helps clients that must use an IP to access the application or service that is served by the load balancer. It also allows for faster failure recovery compared to the DNS-based availability of application load balancers.
 
 {{site.data.keyword.nlb_full}} supports these load-balancer configurations: public, private, Private Path, and private-type with routing mode enabled. For more information, see [About network load balancers](/docs/vpc?topic=vpc-network-load-balancers&interface=ui).
 
-Use Figure 1 to help you (the User) choose the right load balancer for your requirements.
+Use Figure 1 to help you choose the right load balancer for your requirements.
 
-![Load balancer decision tree](images/loadbalancer_decision_tree.svg "Choosing a load balancer"){: caption="Choosing a network load balancer" caption-side="bottom"}
+![Load balancer decision tree](images/loadbalancer_decision_tree.svg "Choosing a load balancer"){: caption="Choosing a load balancer" caption-side="bottom"}
 
 ### Private Path network load balancers
 {: #load-balancer-pplb}
 
-Private Path NLBs are required when service consumer and service provider reside in different VPCs and there is a need to keep network traffic on a private path that never intersects with the public internet. These load balancers offer a high level of fault tolerance including resilience to a zone failure, and are highly scalable (millions of requests/second) and performant.
-{: important}
+Private Path NLBs are required when the service consumer and service provider reside in different VPCs and network traffic must remain on a private path that never intersects with the public internet. These load balancers offer a high level of fault tolerance, including resilience to a zone failure, and are highly scalable (millions of requests per second).
 
-A consumer's ability to access a Private Path NLB requires creation of a VPE, which is gated by the provider's approval in a [Private Path service](/docs/vpc?topic=vpc-private-path-service-intro). So provider has granular control over who may access their service.
+A consumer's ability to access a Private Path NLB requires the creation of a virtual private endpoint (VPE) gateway, which requires the provider's approval in a [Private Path service](/docs/vpc?topic=vpc-private-path-service-intro). This gives the provider granular control over who can access their service.
 
 For more information, see the [Private Path solution guide](/docs/private-path).
 
@@ -74,13 +73,13 @@ The following table provides a comparison of the types of load balancers.
 | Virtual IP address (VIP)| Multiple | Single | N/A |
 | Routing mode for VNFs  | No | Yes (see [About virtual network functions over VPC](/docs/vpc?topic=vpc-about-vnf))| No |
 | Virtual servers on VPC | Yes | Yes | Yes |
-| Member type | virtual server instances, bare metal servers, Power System Virtual Servers, FQDN | virtual server instances | virtual server instances, application load balancer, subnet reserved IPs (bare metal servers, virtual server instance secondary interfaces, virtual network interfaces) |
+| Member type | Virtual server instances, bare metal servers, Power Systems Virtual Servers, FQDN | Virtual server instances | Virtual server instances, Application Load Balancers, subnet reserved IPs (bare metal servers, virtual server instance secondary interfaces, virtual network interfaces) |
 | Power System Virtual Server instances connected over Direct Link | Yes (No support for instance groups) | No | No |
 | Port range | No | Public only [^footnote2] | Yes |
 | Scalable to many machines | Yes | No | Yes |
-{: caption="Comparison of private path network, network and application load balancers" caption-side="bottom"}
+{: caption="Comparison of Private Path network, network, and application load balancers" caption-side="bottom"}
 
-[^footnote1]: NLBs can accept members across all three availability zones, but the NLB itself resides in one specific zone. NLB with routing mode does not support multi-zone support.
+[^footnote1]: NLBs can accept members across all three availability zones, but the NLB itself resides in one specific zone. An NLB with routing mode does not support multi-zone deployments.
 [^footnote2]: NLB with routing mode supports a port range for all ports.
 
 For more information, such as load balancer architecture, methods, and use cases, see [About application load balancers](/docs/vpc?topic=vpc-load-balancers-about) and [About network load balancers](/docs/vpc?topic=vpc-network-load-balancers).
@@ -100,11 +99,11 @@ A Private Path NLB instance runs in all zones where members are configured and c
 ## Multi-zone support
 {: #nlb-mz-support}
 
-Public and Private: Public and Private Network load balancers can accept members across all three availability zones, but the NLB itself resides in one specific zone. A zone is identified by the subnet that is selected when a load balancer is created. Cloud Internet Services (CIS) Global Load Balancer or Private DNS can be used with multiple zonal network load balancers for multi-zone availability.
+Public and private network load balancers can accept members across all three availability zones, but the NLB itself resides in one specific zone. A zone is identified by the subnet that is selected when a load balancer is created. {{site.data.keyword.cis_full_notm}} (CIS) Global Load Balancer or {{site.data.keyword.dns_full_notm}} can be used with multiple zonal network load balancers for multi-zone availability.
 
 The application load balancer can also be configured to span multiple zones. The back-end servers can be in any zone within a region.
 
-A Private Path NLB can accept members in all three zones and can serve traffic as long as there are healthy members (no matter in which zone). Even if the zone holding the subnet defined for the Private Path NLB is down, the load balancer remains up and able to serve traffic to members in other zones.
+A Private Path NLB can accept members in all three zones and can serve traffic as long as there are healthy members in any zone. Even if the zone holding the subnet defined for the Private Path NLB is down, the load balancer remains up and able to serve traffic to members in other zones.
 
 ## Integration with private catalogs
 {: #load-balancer-integration-with-private-catalog}
@@ -114,11 +113,10 @@ ALBs and NLBs both integrate with private catalogs to centrally manage access to
 ## Pricing metrics
 {: #lb-pricing-metrics}
 
-ALB's and NLB's determine their pricing based on the following metrics.
+ALBs and NLBs determine their pricing based on the following metrics:
 
-*Instance hours per month:* Measures the number of hours ALB or NLB is used per calendar month.
-
-*Data processed:* Measures how much data, in gigabytes (GB), that is processed by ALB or NLB in a calendar month.
+* **Instance hours per month**: Measures the number of hours an ALB or NLB is used per calendar month.
+* **Data processed**: Measures the amount of data, in gigabytes (GB), that is processed by an ALB or NLB in a calendar month.
 
 ## Related links
 {: #lb-related-links}
