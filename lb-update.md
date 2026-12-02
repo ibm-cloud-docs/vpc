@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-08"
+lastupdated: "2026-12-01"
 
 keywords: application load balancer, public, listener, back-end, front-end, pool, round-robin, weighted, connections, methods, policies, APIs, access, ports, vpc network, update
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Updating an application load balancer
 {: #alb-updating}
 
-You can update an {{site.data.keyword.cloud}} {{site.data.keyword.alb_full}} (ALB) with the console, CLI, or API.
+You can update an {{site.data.keyword.alb_full}} (ALB) with the console, CLI, API, or Terraform.
 
 ## Updating an application load balancer in the console
 {: #alb-updating-ui}
@@ -114,42 +114,42 @@ The following example shows how to use the CLI to update your ALB timeout value:
 
 1. Get the listener ID:
 
+   
 
+   ```sh
+   ibmcloud is load-balancer LOAD_BALANCER_ID
+   ```
+   {: pre}
 
-```sh
-ibmcloud is load-balancer LOAD_BALANCER_ID
-```
-{: pre}
+   
 
-
-
-
+   
 
 1. Verify the current listener details:
 
+   
 
+   ```sh
+   ibmcloud is load-balancer-listener [--load-balancer LOAD_BALANCER_ID] [--listener LISTENER_ID] [--output JSON]
+   ```
+   {: pre}
 
-```sh
-ibmcloud is load-balancer-listener [--load-balancer LOAD_BALANCER_ID] [--listener LISTENER_ID] [--output JSON]
-```
-{: pre}
+   
 
-
-
-
+   
 
 1. Update the timeout value:
 
+   
 
+   ```sh
+   ibmcloud is load-balancer-listener-update [--load-balancer LOAD_BALANCER_ID] [--listener LISTENER_ID] [--idle-connection-timeout VALUE_IN_SECONDS]
+   ```
+   {: pre}
 
-```sh
-ibmcloud is load-balancer-listener-update [--load-balancer LOAD_BALANCER_ID] [--listener LISTENER_ID] [--idle-connection-timeout VALUE_IN_SECONDS]
-```
-{: pre}
+   
 
-
-
-
+   
 
 Where:
 
@@ -328,37 +328,37 @@ To update an application load balancer with the API, follow these steps:
    ```
    {: screen}
 
-    1. Save the listener ID that you want to update from the previous step. For example, save it in the variable `listenerid`.
+1. Save the listener ID that you want to update from the previous step. For example, save it in the variable `listenerid`:
 
-    ```sh
-    export listenerid="r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0"
-    ```
-    {: pre}
+   ```sh
+   export listenerid="r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0"
+   ```
+   {: pre}
 
-    1. Update the listener port and client/server timeout values of the load balancer:
+1. Update the listener port and client/server timeout values of the load balancer:
 
-    ```sh
-    curl -H "Authorization: Bearer $iam_token" -X PATCH
-    "$vpc_api_endpoint/v1/load_balancers/$lbid/listeners/$listenerid?version=$api_version&generation=2" \
-        -d '{"idle_connection_timeout": 50 , "port": 8080}' | jq
-    ```
-    {: codeblock}
+   ```sh
+   curl -H "Authorization: Bearer $iam_token" -X PATCH \
+   "$vpc_api_endpoint/v1/load_balancers/$lbid/listeners/$listenerid?version=$api_version&generation=2" \
+       -d '{"idle_connection_timeout": 50 , "port": 8080}' | jq
+   ```
+   {: codeblock}
 
-    Sample output:
+   Sample output:
 
-    ```text
-    {
-        "id": "r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0",
-        "href": "https://br-sao.iaas.cloud.ibm.com/v1/load_balancers/r042-ce351658-c236-4c99-8711-1414c5a6a99c/listeners/r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0",
-        "protocol": "http",
-        "port": 8080,
-        "port_min": 8080,
-        "port_max": 8080,
-        "provisioning_status": "update_pending",
-        "created_at": "2025-04-15T08:41:06Z",
-        "accept_proxy_protocol": false,
-        "idle_connection_timeout": 50
-    }
+   ```json
+   {
+       "id": "r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0",
+       "href": "https://br-sao.iaas.cloud.ibm.com/v1/load_balancers/r042-ce351658-c236-4c99-8711-1414c5a6a99c/listeners/r042-a00f2544-a1d3-4f9b-af31-4c34990a01f0",
+       "protocol": "http",
+       "port": 8080,
+       "port_min": 8080,
+       "port_max": 8080,
+       "provisioning_status": "update_pending",
+       "created_at": "2025-04-15T08:41:06Z",
+       "accept_proxy_protocol": false,
+       "idle_connection_timeout": 50
+   }
    ```
    {: screen}
 

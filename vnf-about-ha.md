@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-19"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -58,7 +58,7 @@ An egress custom route was created to ensure client (`10.241.0.6`) data packets 
 The following configuration can be used only with a route-mode-enabled private NLB with a weighted forwarding pool algorithm.
 {: note}
 
-Figure 3 illustrates a private route-mode network load balancer (NLB) designed to provide multi-zone high availability through asymmetric routing. In this architecture, consumer traffic reaches the provider's hub VPC through a direct link, transit gateway, or the internet. The private route-mode NLB then forwards the traffic through a Transit Gateway to virtual server instances located in the spoke VPC. When weighted forwarding is enabled, traffic originating and terminating within the same zone follows a symmetric path. The design also supports asymmetric routing, allowing return traffic to take a different path from the original request without depending on an existing connection state.
+Figure 3 illustrates a private route-mode Network Load Balancer (NLB) designed to provide multi-zone high availability through asymmetric routing. In this architecture, consumer traffic reaches the provider's hub VPC through a direct link, transit gateway, or the internet. The private route-mode NLB then forwards the traffic through a Transit Gateway to virtual server instances located in the spoke VPC. When weighted forwarding is enabled, traffic originating and terminating within the same zone follows a symmetric path. The design also supports asymmetric routing, allowing return traffic to take a different path from the original request without depending on an existing connection state.
 
 For example, a request packet might enter the service through an NLB in Zone 1 and be forwarded to a virtual server in VPC 1, while the response packet returns through the NLB in Zone 2. Because forwarding is independent of the original connection path, the response is accepted and forwarded correctly. Configured weights continue to influence how traffic is distributed at each NLB, allowing operators to direct more traffic to higher-capacity backends while maintaining multi-zone high availability.
 

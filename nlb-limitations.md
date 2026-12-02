@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-08"
+lastupdated: "2026-12-01"
 
 keywords:
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Known issues are identified bugs or unexpected behaviors that were not fixed before release, but weren’t critical enough to delay it. These issues are communicated to you, often with workarounds, and are prioritized for resolution in the near term by the development team.
 {: shortdesc}
 
-The following sections contain known issues for public, private, and Private Path network load balancers (NLBs).
+The following sections contain known issues for public, private, and Private Path Network Load Balancers (NLBs).
 {: shortdesc}
 
 ## Known issues for private and public network load balancers
@@ -36,8 +36,6 @@ The following sections contain known issues for public, private, and Private Pat
    * The NLB and the VNF back-end targets must be in the same subnet.
 * For quotas and service limits, see [Quotas and service limits for Network load balancers](/docs/vpc?topic=vpc-quotas#nlb-quotas). To request an increase, [create a support case](/docs/support?topic=support-open-case).
 * When you create a listener for an NLB, you can specify a `protocol` of `tcp` or `udp`. However, each listener in the NLB must use a unique `port`.
-
-
 
 
 * [Private NLB]{: tag-blue} The NLB service might add rules to custom routing tables to ensure service availability for some failure conditions. As a result, if the client is outside the zone and/or VPC of the NLB, you must configure an ingress custom routing table in the VPC that hosts the NLB with the appropriate traffic source.

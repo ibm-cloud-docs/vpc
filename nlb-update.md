@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-11"
+lastupdated: "2026-12-01"
 
 keywords: network load balancer, public, listener, back-end, front-end, pool, round-robin, weighted, connections, methods, policies, APIs, access, ports, vpc network, update
 
@@ -24,14 +24,14 @@ You can update an {{site.data.keyword.cloud}} {{site.data.keyword.nlb_full}} (NL
 
 To update a network load balancer in the {{site.data.keyword.cloud_notm}} console, follow these steps:
 
-1. From your browser, open the [{{site.data.keyword.cloud_notm}} console](/login) and log in to your account.
+1. From your browser, open the [{{site.data.keyword.cloud_notm}} console](/login){: external} and log in to your account.
 1. Select the **Navigation menu** ![Menu icon](../icons/icon_hamburger.svg), then click **Infrastructure** ![VPC icon](../../icons/vpc.svg) > **Network** > **Load balancers**.
 1. In the Load balancers for VPC table, locate and select the name of the network load balancer that you want to update.
 1. On the network load balancer details page, select the **Front-end listeners** tab if you need to edit listener parameters. In the Front-end listeners table, click the Edit icon ![Edit icon](images/edit.png) beside the details that you want to update.
 1. On the network load balancer details page, select the **Back-end pools** tab if you need to edit a pool or virtual server instance parameters. In the Back-end pools table, click the Edit icon ![Edit icon](images/edit.png) beside the details that you want to update.
 1. If you are attaching new members, select **Attach** in the Members column of the back-end pool to which you want to add members. Specify the following information, then click **Attach**.
 
-   * **Member type**: Add virtual server instances, bare metal servers, or an application load balancer (ALB) as a member. If a load balancer is not available, select **Create load balancer**. For virtual server instances, attach each type individually.
+   * **Member type**: Add virtual server instances, bare metal servers, or an Application Load Balancer (ALB) as a member. If a load balancer is not available, select **Create load balancer**. For virtual server instances, attach each type individually.
 
       If you attach an ALB as a member target to a Private Path NLB pool, no other members can be added to that pool.
       {: note}
@@ -42,7 +42,7 @@ To update a network load balancer in the {{site.data.keyword.cloud_notm}} consol
       You can attach up to 50 virtual server instances to a back-end pool. However, your network load balancer provides regional availability and is resilient to zone failure even if you select a single subnet.
       {: note}
 
-    You do not need to create multiple network load balancers or specify more than a single subnet to ensure resiliency to zone failure. Your subnet selection only impacts the IP-addresses associated with the load balancer.
+   You do not need to create multiple network load balancers or specify more than a single subnet to ensure resiliency to zone failure. Your subnet selection only impacts the IP-addresses associated with the load balancer.
 
 1. After you're done editing, select **Save** to save your changes.
 
@@ -118,7 +118,7 @@ Sample output:
 {: #nlb-updating-frontend-listener-port-api}
 {: api}
 
-The following example illustrates how to use the API to update the front-end listener port of a {{site.data.keyword.nlb_full}} (NLB). For example, if the front-end listener port was set to 80 and you want to update the port value to 90.
+The following example illustrates how to use the API to update the front-end listener port of an NLB. For example, if the front-end listener port was set to 80 and you want to update the port value to 90.
 
 To update an NLB by using the API, follow these steps:
 

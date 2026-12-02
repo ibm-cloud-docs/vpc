@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-06-18"
+lastupdated: "2026-12-01"
 
 keywords: load balancer, public, listener, back-end, front-end, pool, round-robin, weighted, connections, methods, policies, APIs, access, ports
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Creating a Private Path network load balancer
 {: #ppnlb-ui-creating-private-path-network-load-balancer}
 
-You can use a Private Path network load balancer (NLB) only with a Private Path service. Create the Private Path NLB from the [Load Balancers for VPC page](/infrastructure/provision/loadBalancer) or as part of the Private Path service provisioning process. You can create a Private Path network load balancer by using the console, CLI, API, or Terraform.
+You can use a Private Path Network Load Balancer (NLB) only with a Private Path service. Create the Private Path NLB from the [Load Balancers for VPC page](/infrastructure/provision/loadBalancer) or as part of the Private Path service provisioning process. You can create a Private Path network load balancer by using the console, CLI, API, or Terraform.
 {: shortdesc}
 
 Private Path allows service providers to enable and manage private connectivity for the consumers of their hosted service. The Private Path service requires a Private Path NLB to establish a secure connection with each consumer's Virtual Private Endpoint (VPE) gateway. For more information, see [About Private Path services](/docs/vpc?topic=vpc-private-path-service-intro).
@@ -225,7 +225,7 @@ To create a Private Path NLB by from the CLI, follow these steps:
    ```
    {: pre}
 
-   A user can create a Private Path NLB targeting a virtual server instance, reserved IP, or an application load balancer (ALB). Create a member with `my-target` as `my-instance` or `my-alb`.
+   A user can create a Private Path NLB targeting a virtual server instance, reserved IP, or an Application Load Balancer (ALB). Create a member with `my-target` as `my-instance` or `my-alb`.
    {: note}
 
    Sample output:
@@ -334,7 +334,7 @@ To create a Private Path NLB with the API, follow these steps:
     ```
     {: pre}
 
-   * `targetId` - Second, get the virtual server instance, reserved IP, or application load balancer (ALB) that is in the same VPC as the subnet's:
+   * `targetId` - Second, get the virtual server instance, reserved IP, or Application Load Balancer (ALB) that is in the same VPC as the subnet's:
 
     ```bash
     export targetId=<your_target_id>

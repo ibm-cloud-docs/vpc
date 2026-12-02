@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2017, 2025
-lastupdated: "2025-07-01"
+  years: 2017, 2026
+lastupdated: "2026-12-01"
 
 keywords: l7, layer 7, monitor, metrics, connection
 
@@ -90,7 +90,7 @@ Throughput is the amount of data that passes in and out of a load balancer over 
 | Segment by | `Application load balancer appliance metrics`, `Application load balancer resource name` and `Application load balancer listener metrics` |
 {: caption="Application load balancer throughput metric metadata" caption-side="bottom"}
 
-### Request Count
+### Request count
 {: #ibm_is_load_balancer_request_count}
 
 The request count is the total number of HTTP/HTTPS requests that are sent by the load balancer to the back-end servers per minute.
@@ -104,7 +104,7 @@ This metric is only available for HTTP and HTTPS listeners.
 | Segment by | `Application load balancer appliance metrics`, `Application load balancer resource name` and `Application load balancer listener metrics` |
 {: caption="Application load balancer request count metric metadata" caption-side="bottom"}
 
-### Request Latency
+### Request latency
 {: #ibm_is_load_balancer_request_latency}
 
 Request latency is the average of the response time of the last 1024 requests as seen by the load balancer for
@@ -175,7 +175,7 @@ from the back-end per minute. This metric is only available for HTTP and HTTPS l
 | Segment by | `Application load balancer appliance metrics`, `Application load balancer resource name` and `Application load balancer listener metrics` |
 {: caption="Application load balancer HTTP 5xx response count metric metadata" caption-side="bottom"}
 
-### Total Members
+### Total members
 {: #ibm_is_load_balancer_backend_total_members}
 
 The total members count is the number of members created in a pool. This metric is only available for TCP, HTTP, and HTTPS listeners.
@@ -188,7 +188,7 @@ The total members count is the number of members created in a pool. This metric 
 | Segment by | `Application load balancer appliance metrics`, `Application load balancer resource name`, `Application load balancer listener metrics` and `Application load balancer pool metrics`|
 {: caption="Application load balancer total members count metric metadata" caption-side="bottom"}
 
-### Active Members
+### Active members
 {: #ibm_is_load_balancer_backend_active_members}
 
 The active members count is the number of healthy members in a pool. This metric is only available for TCP, HTTP, and HTTPS listeners.

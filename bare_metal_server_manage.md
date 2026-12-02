@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-02"
 
 keywords: bare metal servers, managing, operation, manage bare metal server, manage bare metal, manage server, restart bare metal, stop bare metal, delete bare metal, reboot bare metal, restart server, stop server, delete server
 
@@ -56,13 +56,15 @@ To manage your servers, complete the following steps.
 ### Viewing your bare metal servers by using the UI
 {: #viewing-bare-metal-server-ui}
 
-You can view the summary of all bare metal server on the bare metal server page, or you can click an individual server name to view details and make changes. From the details page, you can also view the associated network interface, access its subnet, change the network bandwidth on Sapphire Rapids servers, and reserve or delete a floating IP address.
+You can view the summary of all bare metal server on the Bare metal server page, or you can click an individual server name to view details and make changes. From the details page, you can also view the associated network interface, access its subnet, change the network bandwidth on Sapphire Rapids servers, and reserve or delete a floating IP address.
 
 Adjustable network bandwidth for Sapphire Rapids bare metal servers is only available in US South (Dallas).
 {: preview}
 
 1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to **Navigation menu** icon ![menu icon](../../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Bare metal servers**
 1. Click the name of the bare metal server that you want to view.
+
+
 
 ### Updating the firmware for a bare metal server by using the UI
 {: #update-firmware-bare-metal-servers-ui}

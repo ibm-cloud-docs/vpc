@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -91,7 +91,6 @@ Review the following routing considerations before you configure dynamic route s
 * Routes are added only to the routing tables that you explicitly reference in the VPC routing table policies.
 * If you exceed the routing table limits, route addition might fail. For more information, see quotas for [Routing tables and routes](/docs/vpc?topic=vpc-quotas&interface=ui#routing-tables-routes-quotas). In this case, you might need to request a quota increase.
 * To allow dynamic route server to update the routes in the ingress and egress routing tables, you must select the switch for **Dynamic Route Server** in **Accept routes from** in the routing table. For more information, see [Creating a routing table](/docs/vpc?topic=vpc-create-vpc-routing-table&interface=ui).
-* The egress and ingress routing tables require to
 * When a VPC routing table policy is configured, configure the peer groups for a dynamic route server so that peers in different peer groups do not advertise the same destination. Advertising the same destination across peer groups can cause inconsistencies in learned routes.
 
 ## High availability and resiliency considerations
@@ -123,8 +122,3 @@ Review the following operational considerations:
 * To delete a dynamic route server instance, you must first remove all policies, delete all peer groups, and detach the dynamic route server from any transit gateways.
 * Configuration changes, such as adding peers, peer groups, or policies, do not interrupt existing traffic flows.
 * Route changes are propagated to VPC routing tables immediately, depending on policy and health status.
-
-## Related links
-{: #drs-related-links}
-
-In addition to the planning considerations, review the known issues before you configure a dynamic route server. For more information, see [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).

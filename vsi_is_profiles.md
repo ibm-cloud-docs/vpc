@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-02"
 
 keywords: vsi, virtual server instances, profile, profiles, balanced, compute, memory, very high memory, ultra high memory, gpu, storage optimized, confidential compute, flex, high frequency
 
@@ -748,9 +748,11 @@ When you create the data volumes, you can select a volume profile that best meet
 
 The following information describes the profile naming rules.
 
+### Family
+{: #profiles-family}
+
 The first character represents the profile families. Different profile families have different ratios of vCPU to memory and other characteristics that are designed for different workloads.
 
-- "n" nano family of profiles
 - "b": balanced family of profiles
 - "c": compute family of profiles (higher on the CPUs)
 - "m": memory family of profiles (higher on the memory)
@@ -758,22 +760,36 @@ The first character represents the profile families. Different profile families 
 - "v": very high memory family of profiles, 1 vCPU to 14 GiB of memory ratio
 - "g": GPU profiles, which is a 1:8 or 1:16 ratio
 - "o": storage optimized family of profiles, 1 vCPU to 8 GiB memory ratio and 1 vCPU to 300 GB instance storage ratio
+- "n": nano family of profiles
 - "f": flex profiles offer a broad set of capabilities and scale from 2 vCPUs (1 physical core) up to 64 vCPUs (64 physical cores).
 - "h": high frequency family of profiles
+
+### CPU architecture
+{: #profiles-cpu-arch}
 
 The second character represents the CPU architecture.
 
 - "x": x86_64
 - [Deprecated]{: tag-deprecated} "z": s390x
 
+### Profile generation
+{: #profiles-generation}
+
 The third character represents the generation of the IBM Cloud infrastructure where the profile is provisioned, such as a "2" or "3". A value of "f" indicates that the profile is flexible and can provision on any infrastructure generation.
 
-If the fourth character is a "d", such as bx3d, then a defined quantity of instance storage is provisioned with the virtual server.
-If the last character is a "c", such as bx3c or bx3dc, then the profile supports confidential computing.
+### Options
+{: #profiles-options}
+
+- If the fourth character is a "d", such as bx3d, then a defined quantity of instance storage is provisioned with the virtual server.
+- If the fifth character is an "a", such as hx4da, then the profile uses AMD CPUs.
+- If the last character is a "c", such as bx3c or bx3dc, then the profile supports confidential computing.
+
+### vCPU and RAM
+{: #profiles-vcpu-ram}
 
 The characters after "-" represents the number of vCPUs and the size of RAM (GiB). For example, "2x4" means that this profile has 2 vCPU and 4 GiB of RAM.
 
-Using “bx2-4x16” as an example, you can know from the name that it is a balanced profile that provides 4 vCPUs of compute and 16 GiB of memory. The profile is deployed on an x86-based host and is for the second-generation VPC.
+Using “bx3d-2x4” as an example, you can know from the name that it is a balanced profile that includes instance storage and provides 2 vCPUs of compute and 4 GiB of memory. The profile is deployed on an x86-based host and is for the third-generation VPC infrastructure.
 
 ## Viewing profile configurations
 {: #popular-profiles}

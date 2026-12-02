@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-01"
 
 keywords: network load balancer, public, listener, pool, round-robin
 
@@ -122,6 +122,7 @@ To create and configure a network load balancer in the {{site.data.keyword.cloud
 
    Then, click **Create**. You can create one or more listeners.
 
+
 1. For Security groups, select the security groups that you want to attach to your load balancer, or click **Create** to create a new security group to attach to your NLB.
 
    Ensure that the security group allows for load-balancing traffic (listener, targets, and health check ports). If you do not specify a security group, the default security group from your VPC attaches instead.
@@ -133,7 +134,7 @@ To create and configure a network load balancer in the {{site.data.keyword.cloud
 {: #nlb-cli-creating-network-load-balancer}
 {: cli}
 
-The following example illustrates using the CLI to create a {{site.data.keyword.nlb_full}} (NLB). In this example, it is in front of one VPC virtual server instance (ID `0716_6acdd058-4607-4463-af08-d4999d983945`) running a TCP server that listens on port `9090`. The load balancer has a front-end listener, which allows secure access to the TCP server.
+The following example illustrates using the CLI to create a {{site.data.keyword.nlb_full}}. In this example, it is in front of one VPC virtual server instance (ID `0716_6acdd058-4607-4463-af08-d4999d983945`) running a TCP server that listens on port `9090`. The load balancer has a front-end listener, which allows secure access to the TCP server.
 
 To create a network load balancer with the CLI, follow these steps:
 

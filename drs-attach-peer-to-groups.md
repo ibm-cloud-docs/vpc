@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-22"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -27,7 +27,6 @@ You can attach a peer, such as firewalls, routers, SD-WAN devices, or a transit 
 Before you attach a peer to a peer group:
 
 - Review [Planning considerations for dynamic route servers](/docs/vpc?topic=vpc-planning-drs).
-- Review [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).
 - Make sure that you have a peer group created. For more information, see [Creating a peer group](/docs/vpc?topic=vpc-drs-create-peer-group).
 - Make sure that the peer endpoint isn't used by another peer in any peer group of the dynamic route server.
 

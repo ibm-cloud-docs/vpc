@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-12-02"
 
 keywords: confidential computing, secure execution, hpcr, contract, customization, env, workload, encryption, attestation, validating
 
@@ -31,6 +31,7 @@ Download the following certificates:
 From 25 March 2025, the certificate links are changed.
 {: note}
 
+
    | Image version| Certificate link | Expiry date |
    | -------- | ----------- | ----------- |
    | `ibm-hyper-protect-container-runtime-1-0-s390x-30` | [certificate](https://hpvsvpcubuntu.s3.us.cloud-object-storage.appdomain.cloud/s390x-30/ibm-hyper-protect-container-runtime-1-0-s390x-30-intermediate.crt){: external} | 03 August 2027 |
@@ -39,6 +40,9 @@ From 25 March 2025, the certificate links are changed.
    | `ibm-hyper-protect-container-runtime-1-0-s390x-26` | [certificate](https://hpvsvpcubuntu.s3.us.cloud-object-storage.appdomain.cloud/s390x-26/ibm-hyper-protect-container-runtime-1-0-s390x-26-intermediate.crt){: external} | 03 August 2027 |
    | `ibm-hyper-protect-container-runtime-1-0-s390x-25` | [certificate](https://hpvsvpcubuntu.s3.us.cloud-object-storage.appdomain.cloud/s390x-25/ibm-hyper-protect-container-runtime-1-0-s390x-25-intermediate.crt){: external} | 03 August 2027 |
    {: caption="Intermediate certificate expiry dates" caption-side="bottom"}
+
+   The `ibm-hyper-protect-container-runtime-1-0-s390x-29` image is no longer supported. Upgrade to `ibm-hyper-protect-container-runtime-1-0-s390x-30` to maintain security, stability, and continued support.
+   {: important}
 
 * Make sure that you use the certificates that corresponds to the hyper protect container runtime image for contract encryption and attestation.
 
@@ -253,6 +257,7 @@ The certificates contain **Certificate Revocation List (CRL) Distribution Points
       {: pre}
 
 
+
       You can verify if the value is set by running the following command:
       ```sh
       echo $serial
@@ -289,6 +294,7 @@ The certificates contain **Certificate Revocation List (CRL) Distribution Points
       export serial=1E092517DAFBDAD0BFF3D0EAFEC38D00
       ```
       {: pre}
+
 
 
       You can verify if the value is set by running the following command:

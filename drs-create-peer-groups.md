@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -30,7 +30,6 @@ You can't create a peer group for a transit gateway from the dynamic route serve
 Before you create a peer group:
 
 - Review [Planning considerations for dynamic route servers](/docs/vpc?topic=vpc-planning-drs).
-- Review [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).
 - Make sure that you have a dynamic route server that is provisioned with at least one member. For more information, see [Creating a dynamic route server](/docs/vpc?topic=vpc-drs-create).
 
 ## Creating a peer group in the console

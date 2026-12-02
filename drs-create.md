@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -30,7 +30,6 @@ Before you create a dynamic route server:
 
 * Make sure that you have the required level of access to create VPC services. For more information, see [Getting started with Virtual Private Cloud](/docs/vpc?topic=vpc-getting-started) and [Managing IAM access for VPC Infrastructure Services](/docs/vpc?topic=vpc-iam-getting-started).
 * Review [Planning considerations for dynamic route servers](/docs/vpc?topic=vpc-planning-drs).
-* Review [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).
 
 ## Creating a dynamic route server in the console
 {: #drs-create-ui}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -52,7 +52,7 @@ The IP addresses, CIDR ranges, ASNs, and resource names used in this example are
 1. Create the VPC infrastructure.
 
    1. Create an edge VPC with CIDR `10.240.0.0/16`.
-   1. Create a subnet for the dynamic route sercer in the edge VPC, for example `10.240.0.0/24`.
+   1. Create a subnet for the dynamic route server in the edge VPC, for example `10.240.0.0/24`.
    1. Create a firewall subnet in the edge VPC, for example `10.240.1.0/24`.
    1. Create a workload VPC with CIDR `172.16.0.0/16`.
    1. Create a workload subnet, for example `172.16.0.0/24`.
@@ -104,7 +104,7 @@ The IP addresses, CIDR ranges, ASNs, and resource names used in this example are
 
    1. Create a firewall peer group on the dynamic route server with the Next hop role.
    1. Add FW-1 (`10.240.1.10`) as a peer and enable BFD. This BGP session is used for health monitoring only, not for route learning.
-   1. Create a VPC routing table policy on the transit gateway provider peer group for destination `172.16.0.0/16` with next hop `10.240.1.10`. Configure the policy to add the route to the Direct Link ingress routing table.
+   1. Create a VPC routing table policy on the transit gateway peer group for destination `172.16.0.0/16` with next hop `10.240.1.10`. Configure the policy to add the route to the Direct Link ingress routing table.
    1. Create a static route on the dynamic route server for destination `10.0.0.0/16` with next-hop peer group set to the firewall peer group. Configure the static route to add the route to the transit gateway ingress routing table. The on-premises prefix enters the edge VPC through Direct Link and is not advertised by the transit gateway, so a static route is required instead of a learned route policy.
 
    For more information, see [Attaching a peer to a peer group](/docs/vpc?topic=vpc-drs-attach-peer-to-group&interface=ui), [Creating a peer group policy](/docs/vpc?topic=vpc-drs-create-peer-group-policy), and [Creating a static route](/docs/vpc?topic=vpc-drs-create-static-routes).
