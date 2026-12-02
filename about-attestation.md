@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-09-24"
+lastupdated: "2026-12-02"
 
 keywords: confidential computing, enclave, secure execution, hpcr, hyper protect virtual server for vpc
 
@@ -57,11 +57,9 @@ From 25 March 2025, the certificate links are changed.
    | `ibm-hyper-protect-container-runtime-1-0-s390x-26` | [Certificate](https://hpvsvpcubuntu.s3.us.cloud-object-storage.appdomain.cloud/s390x-26/ibm-hyper-protect-container-runtime-1-0-s390x-26-attestation.crt){: external} | 24 February 2027 |
    | `ibm-hyper-protect-container-runtime-1-0-s390x-25` | [Certificate](https://hpvsvpcubuntu.s3.us.cloud-object-storage.appdomain.cloud/s390x-25/ibm-hyper-protect-container-runtime-1-0-s390x-25-attestation.crt){: external} | 26 November 2026 |
    {: caption="Attestation certificate expiry dates" caption-side="bottom"}
-   
 
 * Validate the attestation certificate by following the instructions [here](/docs/vpc?topic=vpc-cert_validate#validate_attest_cert).
 * Extract the attestation public key from the attestation certificate by using the following command:
-
 
    ```sh
    openssl x509 -pubkey -noout -in ibm-hyper-protect-container-runtime-1-0-s390x-30-attestation.crt > contract-public-key.pub
@@ -197,12 +195,14 @@ c37fce4ab7fc9a972623747ec09494fe221f1d1d8ccd0e5b6982d53c6e1666dc contract:attest
 
 The `baseimage` is the IBM internal QEMU Copy On Write Version 2 (QCOW2) file, which is used as the source for most of the operating system files of the Hyper Protect Container Runtime image. It is used only at image build time by the enabler process. The enabler uses this source with other Debian packages to create the `root.tar.gz` and the encrypted secure execution kernel or an 'initrd' image.
 
+
 The following is the shasum of the ibm-hyper-protect-container-runtime-1-0-s390x-30 `baseimage`:
 
 ```sh
 74738f4d6d488fe07f8bfbd23f9fe69234d9c7aca947fd54c6249c4ab0de67e2 baseimage
 ```
 {: pre}
+
 
 The following is the shasum of the ibm-hyper-protect-container-runtime-1-0-s390x-29 `baseimage`:
 
@@ -268,12 +268,14 @@ The following is the shasum of the ibm-hyper-protect-container-runtime-1-0-s390x
 
 The `root.tar.gz` is part of the final secure execution that is enabled by an IBM Hyper Protect Container Runtime image and contains all operating system files. It is stored on the first partition (boot partition) of the image as `/boot/root.tar.gz`.
 
+
 The following is the shasum of the ibm-hyper-protect-container-runtime-1-0-s390x-30 `root.tar.gz`.
 
 ```sh
 6642d7f14d2fc6fb263a2a5148725518997dac461930244365def74c5deb8de8 root.tar.gz
 ```
 {: pre}
+
 
 The following is the shasum of the ibm-hyper-protect-container-runtime-1-0-s390x-29 `root.tar.gz`.
 
@@ -341,6 +343,7 @@ The `/dev/disk/by-label/cidata` is a block device that is attached to the runnin
 
 ### `cidata`
 {: #cidata}
+
 
 ```sh
 a8a3702f9e6ba6799acd2a5bdf94087a27e9ce2d74bf5bdc66a6395ca103941c cidata/meta-data
