@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-14"
+lastupdated: "2026-12-02"
 
 keywords:
 
@@ -173,11 +173,11 @@ The following information describes the naming rule of the profiles.
 * _d_ represents the support for additional local storage.
 * _e_ represents the support for storage density.
 * "metal" denotes that the profile is a bare metal server.
-* The last position that contains numbers shows the amount of vCPUs and the amount of memory (GB). For example, _96x384_ means that this profile has 96 vCPUs and 384 GiB of memory.
+* The last position that contains numbers shows the amount of vCPUs and the amount of memory (GB). For example, _64x256_ means that this profile has 64 vCPUs and 256 GiB of memory.
 
-Using “bx2d-metal-96x384” as an example, it's a _Balanced_ bare metal profile with _96 vCPUs and 384 GiB memory_, has Cascade Lake processors, and NVMe U.2 SSDs.
+Using “bx3d-metal-64x256” as an example, it's a _Balanced_ bare metal profile with _64 vCPUs and 256 GiB memory_, has Sapphire Rapids processors, and NVMe U.2 SSDs.
 
-Bare metal profiles are dedicated servers that provide physical cores. vCPU measurements are used in profile naming only. vCPU to physical cores are a 2:1 ratio (for example, 96 vCPU = 48 physical cores).
+Bare metal profiles are dedicated servers that provide physical cores. vCPU measurements are used in profile naming only. vCPU to physical cores are a 2:1 ratio (for example, 64 vCPU = 32 physical cores).
 
 ## Generation 3 (x3) bare metal profiles availability by region
 {: #bare-metal-profile-availability-by-region-gen3}
