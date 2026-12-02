@@ -47,6 +47,7 @@
     .mid { text-anchor: middle; }
     .start { text-anchor: start; }
     .end { text-anchor: end; }
+    .small { font-size: 14px; }
   </style>
 
   <defs>
@@ -106,12 +107,14 @@
     <text id="txt-cidr-last" class="mono end" translate="no" x="1060" y="58">192.0.2.255</text>
 
     <!-- Public address range 1 -->
-    <text id="txt-par1-label" class="mid" x="125" y="170"><tspan x="125">Public address</tspan><tspan x="125" dy="24">range</tspan></text>
+    <text id="txt-par1-label-1" class="mid" x="125" y="170">Public address</text>
+    <text id="txt-par1-label-2" class="mid" x="125" y="194">range</text>
     <text id="txt-par1-cidr" class="mono mid" translate="no" x="125" y="218">192.0.2.0/26</text>
     <text id="txt-par1-size" class="mid" x="125" y="242">(64 addresses)</text>
 
     <!-- Public address range 2 -->
-    <text id="txt-par2-label" class="mid" x="295" y="170"><tspan x="295">Public address</tspan><tspan x="295" dy="24">range</tspan></text>
+    <text id="txt-par2-label-1" class="mid" x="295" y="170">Public address</text>
+    <text id="txt-par2-label-2" class="mid" x="295" y="194">range</text>
     <text id="txt-par2-cidr" class="mono mid" translate="no" x="295" y="218">192.0.2.64/27</text>
     <text id="txt-par2-size" class="mid" x="295" y="242">(32 addresses)</text>
 
@@ -119,7 +122,8 @@
     <text id="txt-free1" class="mid" x="440" y="206">unallocated</text>
 
     <!-- Public address range 3 -->
-    <text id="txt-par3-label" class="mid" x="585" y="170"><tspan x="585">Public address</tspan><tspan x="585" dy="24">range</tspan></text>
+    <text id="txt-par3-label-1" class="mid" x="585" y="170">Public address</text>
+    <text id="txt-par3-label-2" class="mid" x="585" y="194">range</text>
     <text id="txt-par3-cidr" class="mono mid" translate="no" x="585" y="218">192.0.2.128/26</text>
     <text id="txt-par3-size" class="mid" x="585" y="242">(64 addresses)</text>
 
@@ -127,8 +131,10 @@
     <text id="txt-free2" class="mid" x="730" y="206">unallocated</text>
 
     <!-- Floating IPs inside the bar -->
-    <text id="txt-fip1-label" class="mid" transform="rotate(-90 820 200)" x="820" y="206">Floating IP</text>
-    <text id="txt-fip2-label" class="mid" transform="rotate(-90 880 200)" x="880" y="206">Floating IP</text>
+    <text id="txt-fip1-label-1" class="mid small" x="820" y="196">Floating</text>
+    <text id="txt-fip1-label-2" class="mid small" x="820" y="216">IP</text>
+    <text id="txt-fip2-label-1" class="mid small" x="880" y="196">Floating</text>
+    <text id="txt-fip2-label-2" class="mid small" x="880" y="216">IP</text>
 
     <!-- Unallocated 3 -->
     <text id="txt-free3" class="mid" x="985" y="206">unallocated</text>
@@ -160,6 +166,8 @@
 
     <!-- Available IP space call-out -->
     <text id="txt-available-title" class="bold mid" x="910" y="446">Available IP space</text>
-    <text id="txt-available-body" class="mid" x="910" y="478"><tspan x="910">Unallocated ranges plus</tspan><tspan x="910" dy="24">floating IPs that are not</tspan><tspan x="910" dy="24">yet assigned</tspan></text>
+    <text id="txt-available-body-1" class="mid" x="910" y="478">Unallocated ranges plus</text>
+    <text id="txt-available-body-2" class="mid" x="910" y="502">floating IPs that are not</text>
+    <text id="txt-available-body-3" class="mid" x="910" y="526">yet assigned</text>
   </g>
 </svg>
