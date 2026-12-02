@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -27,7 +27,6 @@ A peer group policy is a rule that controls how a dynamic route server handles r
 Before you create a peer group policy:
 
 - Review [Planning considerations for dynamic route servers](/docs/vpc?topic=vpc-planning-drs).
-- Review [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).
 - Make sure that you have [created a peer group](/docs/vpc?topic=vpc-drs-create-peer-group) and [added at least one peer](/docs/vpc?topic=vpc-drs-attach-peer-to-group).
 
 ## Limitations

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-10-28"
+lastupdated: "2026-12-02"
 
 keywords:
 
@@ -102,12 +102,12 @@ The combined total of the address prefixes quota and the [advertised routes quot
 | -------- | ----- |
 | Dynamic route servers per region | Max 10 per region |
 | Dynamic route server per VPC | 1 per VPC |
-| Dynamic route server member | 1-3 per dynamic server instance |
-| Virtual network interface | Up to 3 per dynamic server instance |
+| Dynamic route server member | 1-3 per dynamic route server instance |
+| Virtual network interface | Up to 3 per dynamic route server instance |
 | Peer groups per dynamic route server | 5 |
-| Peers per dynamic server peer group | 6 |
+| Peers per dynamic route server peer group | 6 |
 | Learned routes per dynamic route server | 100 |
-| Advertised routes per dynamic route sevrer | 200 |
+| Advertised routes per dynamic route server | 200 |
 | Security groups per dynamic route server | 1 |
 | Dynamic route servers per security group | 5 |
 | Transit Gateway connections to dynamic route server | 2 per zone, 4 per transit gateway |

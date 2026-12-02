@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-22"
+lastupdated: "2026-12-02"
 
 keywords: dynamic route server
 
@@ -27,7 +27,6 @@ A static route on a dynamic route server is a manually defined network path that
 Before you create a static route:
 
 - Review [Planning considerations for dynamic route servers](/docs/vpc?topic=vpc-planning-drs).
-- Review [Known issues for dynamic route servers](/docs/vpc?topic=vpc-known-issues).
 - Make sure that you have a dynamic route server that is provisioned with at least one member. For more information, see [Creating a dynamic route server](/docs/vpc?topic=vpc-drs-create).
 
 ## Creating a static route in the console
