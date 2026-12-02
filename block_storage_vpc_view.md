@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-02"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -164,6 +164,8 @@ The **Volume jobs** tab on the volume details page lists the migration jobs that
    {: caption="Volume jobs associated with a {{site.data.keyword.block_storage_is_short}} volume." caption-side="bottom"}
 
 For more information about volume migration, see [Migrating block storage volumes](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration).
+
+
 
 ### Viewing attached {{site.data.keyword.block_storage_is_short}} volume details in instance details
 {: #view-vol-details-instance-ui}
