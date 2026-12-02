@@ -73,7 +73,7 @@ The following table provides a comparison of the types of load balancers.
 | Virtual IP address (VIP)| Multiple | Single | N/A |
 | Routing mode for VNFs  | No | Yes (see [About virtual network functions over VPC](/docs/vpc?topic=vpc-about-vnf))| No |
 | Virtual servers on VPC | Yes | Yes | Yes |
-| Member type | Virtual server instances, bare metal servers, Power Systems Virtual Servers, FQDN | Virtual server instances | Virtual server instances, Application Load Balancers, subnet reserved IPs (bare metal servers, virtual server instance secondary interfaces, virtual network interfaces) |
+| Member type | Virtual server instances, bare metal servers, Power Systems Virtual Servers, FQDN | Virtual server instances | Virtual server instances, application load balancers, subnet reserved IPs (bare metal servers, virtual server instance secondary interfaces, virtual network interfaces) |
 | Power System Virtual Server instances connected over Direct Link | Yes (No support for instance groups) | No | No |
 | Port range | No | Public only [^footnote2] | Yes |
 | Scalable to many machines | Yes | No | Yes |
