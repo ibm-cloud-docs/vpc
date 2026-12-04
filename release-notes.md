@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-04"
 
 keywords:
 
@@ -105,6 +105,9 @@ IBM Hyper Protect Container Runtime image `ibm-hyper-protect-container-runtime-1
    - [Attestation certificate](/docs/vpc?topic=vpc-about-attestation)
    - [Encryption certificate](/docs/vpc?topic=vpc-about-contract_se#hpcr_contract_encrypt)
    - [Intermediate certificate](/docs/vpc?topic=vpc-cert_validate#download_cert)
+ 
+Configurable VNI max connection limit (select availability)
+:   Connection tracking limits for VPC virtual network interfaces (VNICs) are now automatically sized based on effective virtual server instance bandwidth, helping align connection capacity with workload requirements while maintaining compatibility with existing configurations. Connection tracking capacity, utilization, and operational status are also available through Custom Visible Metrics (CVM) events for monitoring, alerting, troubleshooting, and capacity planning. For more information, see [Understanding connection tracking for VPC](/docs/vpc?topic=vpc-connection-tracking-vpc).
 
 ### 24 September 2026
 {: #vpc-sep2426}
