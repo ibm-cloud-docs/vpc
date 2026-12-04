@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-10-28"
+lastupdated: "2026-12-04"
 
 keywords:
 
@@ -163,6 +163,81 @@ Then, configure the following outbound rules:
 | 2 | Allow | ANY | Any IP, any port | `10.10.20.0/24`, any port |
 | 3 | Deny| ANY | Any IP, any port |Any IP, any port|
 {: caption="Information for configuring outbound rules." caption-side="bottom"}
+
+## Creating a network ACL with Terraform
+{: #acl-create-terraform}
+{: terraform}
+
+To use Terraform, download the Terraform CLI and configure the {{site.data.keyword.cloud_notm}} Provider plug-in. For more information, see [Getting started with Terraform](/docs/ibm-cloud-provider-for-terraform?topic=ibm-cloud-provider-for-terraform-getting-started){: external}.
+{: requirement}
+
+The following example creates a network ACL by using the `ibm_is_network_acl` resource:
+
+```terraform
+resource "ibm_is_network_acl" "example" {
+  name           = "my-network-acl"
+  vpc            = ibm_is_vpc.example.id
+  resource_group = "<resource_group_id>"
+  rules {
+    name        = "allow-http-inbound"
+    action      = "allow"
+    source      = "0.0.0.0/0"
+    destination = "0.0.0.0/0"
+    direction   = "inbound"
+    tcp {
+      port_min = 80
+      port_max = 80
+    }
+  }
+  rules {
+    name        = "allow-all-outbound"
+    action      = "allow"
+    source      = "0.0.0.0/0"
+    destination = "0.0.0.0/0"
+    direction   = "outbound"
+  }
+}
+```
+{: codeblock}
+
+For more information about the arguments and attributes, see [ibm_is_network_acl](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_network_acl){: external}.
+
+### Using the IBM Terraform module for network ACL
+{: #acl-create-tim-module}
+
+Instead of writing individual `ibm_is_network_acl` resources, you can use the [network-acl submodule from the IBM Terraform Module for VPC](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/network-acl){: external} to create and configure a network ACL and its rules with a single `module` block.
+
+```terraform
+module "network_acl" {
+  source            = "terraform-ibm-modules/vpc/ibm//modules/network-acl"
+  version           = "X.Y.Z" # replace with a specific release version
+  name              = "my-network-acl"
+  vpc_id            = "<vpc_id>"
+  resource_group_id = "<resource_group_id>"
+  rules = [
+    {
+      name        = "allow-http-inbound"
+      action      = "allow"
+      source      = "0.0.0.0/0"
+      destination = "0.0.0.0/0"
+      direction   = "inbound"
+      protocol    = "tcp"
+      port_min    = 80
+      port_max    = 80
+    },
+    {
+      name        = "allow-all-outbound"
+      action      = "allow"
+      source      = "0.0.0.0/0"
+      destination = "0.0.0.0/0"
+      direction   = "outbound"
+    }
+  ]
+}
+```
+{: codeblock}
+
+After `terraform apply`, you can use the `network_acl_id` output to reference the created network ACL. For a full list of input variables and outputs, see the [submodule documentation](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/network-acl){: external}.
 
 
 

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2024, 2025
-lastupdated: "2025-12-29"
+  years: 2024, 2026
+lastupdated: "2026-12-04"
 
 keywords:
 
@@ -223,7 +223,7 @@ resource "ibm_is_security_group_rule" "example2" {
   group     = ibm_is_security_group.example.id
   direction = "inbound"
   remote    = "127.0.0.1"
-  local = "192.168.3.0/24"
+  local     = "192.168.3.0/24"
   udp {
     port_min = 805
     port_max = 807
@@ -231,6 +231,9 @@ resource "ibm_is_security_group_rule" "example2" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Module for Security Group](https://github.com/terraform-ibm-modules/terraform-ibm-security-group){: external}, specify the local IP address or CIDR block in the `local` attribute of each rule object in the `security_group_rules` input variable.
+{: tip}
 
 ## Related topics
 {: #security-groups-related-topics}
