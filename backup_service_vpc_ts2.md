@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-12-05"
 
 keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, backup job failed, failed state, snapshot limit
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# What is causing my Backup jobs to indicate a failed state?
+# What is causing my Backup for VPC jobs to indicate a failed state?
 {: #baas-ts-2}
 {: troubleshoot}
 

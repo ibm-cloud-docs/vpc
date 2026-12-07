@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-11-13"
+  years: 2020, 2026
+lastupdated: "2026-12-07"
 
 keywords: VPN, network, encryption, authentication, algorithm, IKE, IPsec, policies, gateway
 
@@ -15,10 +15,13 @@ subcollection: vpc
 # Configuring network ACLs for use with VPN
 {: #configuring-acls-vpn}
 
-You can set up network access control lists (NACLs) on the VPN gateway subnet and other VPC subnets that communicate over the VPN tunnel.
+Set up network access control lists (NACLs) on the VPN gateway subnet and other VPC subnets that communicate over the VPN tunnel.
 {: shortdesc}
 
-A NACL is a stateless set of rules that controls incoming and outgoing traffic at the subnet level. Unlike security groups, which filter traffic to and from individual virtual server instances, NACLs manage traffic that flows to and from entire subnets. You can apply network ACL rules to restrict traffic to VPN gateways and virtual server instances that are placed in specific subnets. These rules help you control which network entities can establish IPsec tunnel with your on-premises network.
+To protect your VPN gateway, we strongly recommend that you configure NACLs as described in this topic. In particular, allow inbound UDP traffic on ports 500 and 4500 to the VPN gateway only from the public IP addresses of your configured peer gateways. Don't use `Any` or `0.0.0.0/0` as the source for these rules. Without this restriction, the VPN gateway can receive IKE and IPsec negotiation traffic from any source.
+{: important}
+
+A NACL is a stateless set of rules that controls incoming and outgoing traffic at the subnet level. Unlike security groups, which filter traffic to and from individual virtual server instances, NACLs manage traffic that flows to and from entire subnets. Apply network ACL rules to restrict traffic to VPN gateways and virtual server instances that are placed in specific subnets. These rules control which network entities can establish an IPsec tunnel with your on-premises network.
 
 A VPN gateway and a VPC virtual server instance can share the same or different NACLs, and can reside in the same or different subnet CIDR blocks.
 {: note}
@@ -59,6 +62,8 @@ When the VPN gateway and virtual server instance are in the shared subnet and yo
 | Outbound | ICMP-TCP-UDP| VPC CIDR | N/A | On-premises, private CIDR | N/A |
 | Inbound (optional) | ICMP | Any | N/A | Any | N/A |
 {: caption="Inbound and outbound rules on the shared NACL and shared subnet" caption-side="bottom"}
+
+For the UDP 500 and 4500 inbound rules, set the source to your on-premises gateway public IP address only. Don't use `Any` as the source.
 
 For example, the following table shows the source and destination IP addresses for inbound and outbound rules. In this example, both the VPN gateway and the virtual server instance are in the shared subnet CIDR `10.240.0.0/24`. The CIDR IP address of the VPN gateway is `10.240.0.4/32`.
 
@@ -107,6 +112,8 @@ When the VPN gateway and virtual server instance are in different subnets and yo
 | Outbound | ICMP-TCP-UDP | VPC CIDR | N/A | On-premises, private CIDR | N/A |
 | Inbound (optional) | ICMP | Any | N/A | Any | N/A |
 {: caption="Inbound and outbound rules on the shared NACL and different subnet" caption-side="bottom"}
+
+For the UDP 500 and 4500 inbound rules, set the source to your on-premises gateway public IP address only. Don't use `Any` as the source.
 
 For example, the following table shows the source and destination IP addresses for inbound and outbound rules. In this example, the VPN gateway is in the subnet CIDR `10.240.0.0/24` and the virtual server instance is in the subnet CIDR `10.240.2.0/24`.
 
@@ -158,6 +165,8 @@ This NACL is attached to the VPN gateway subnet. The traffic rules for the VPN g
 | Outbound | ICMP-TCP-UDP | VPC CIDR | N/A | On-premises, private CIDR | N/A |
 | Inbound (optional) | ICMP | Any | N/A | Any | N/A |
 {: caption="Inbound and outbound rules on VPN gateway's subnet" caption-side="bottom"}
+
+For the UDP 500 and 4500 inbound rules, set the source to your on-premises gateway public IP address only. Don't use `Any` as the source.
 
 #### Configuring NACL for virtual server instance subnet
 {: #nacl-virtual-server}
@@ -243,6 +252,8 @@ This NACL is attached to the VPN gateway subnet. The traffic rules for the VPN g
 | Outbound | ICMP-TCP-UDP | VPC CIDR | N/A | On-premises, private CIDR | N/A |
 | Inbound (optional) | ICMP | Any | N/A | Any | N/A |
 {: caption="Inbound and outbound rules on VPN gateway's subnet" caption-side="bottom"}
+
+For the UDP 500 and 4500 inbound rules, set the source to your on-premises gateway public IP address only. Don't use `Any` as the source.
 
 #### Configuring NACL for virtual server instance subnet
 {: #nacl-virtual-server2}
