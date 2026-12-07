@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-10-28"
+lastupdated: "2026-12-07"
 
 keywords: VPN, VPN gateways, encryption, IKE, IPsec, gateway, auto-negotiation, Diffie-Hellman, dead peer detection, PFS
 
@@ -147,6 +147,24 @@ By default, PFS is disabled for IBM Cloud VPN for VPC. Some vendors require PFS 
 
 ## {{site.data.keyword.vpn_vpc_short}} use cases
 {: #vpn-use-cases}
+
+Site-to-site VPN gateways support a variety of connectivity patterns, from simple connections between a VPC and a single remote network to highly available, dynamic routing configurations integrated with Transit Gateway. The following use cases are grouped by scenario to help you quickly identify the architecture that best fits your networking requirements.
+
+### Use case overview
+{: #s2s-vpn-use-case-overview}
+
+| Category | Use case | Description |
+| --- | --- | --- |
+| Basic connectivity | Use case 1: VPN connection to a single remote peer device | Connect a VPC to a single remote VPN device that is associated with one or more peer networks. |
+| Basic connectivity | Use case 2: VPN connections to multiple remote peer devices | Connect a VPC to multiple remote VPN devices across different networks or environments. |
+| Basic connectivity | Use case 3: VPN advanced configuration using an FQDN | Connect to a peer VPN gateway behind a NAT device by using a fully qualified domain name (FQDN). |
+| Traffic management | Use case 4: Distributing traffic for a route-based VPN | Improve resiliency or throughput by using active-backup or active-active traffic distribution. |
+| Hybrid connectivity | Use case 5: Single-zone dynamic route-based VPN connection with Transit Gateway | Connect a VPC and on-premises network with automatic route discovery and dynamic routing. |
+| Hybrid connectivity | Use case 6: Cross-zone dynamic route-based VPN connection with Transit Gateway | Provide cross-zone redundancy and dynamic routing by using VPN gateways across multiple zones. |
+| Hybrid connectivity | Use case 7: VPN connection as a backup of direct link | Use VPN as a failover path when a Direct Link connection becomes unavailable. |
+| High availability | Use case 8: High availability dynamic route-based VPN with zonal affinity | Provide high availability and zonal traffic affinity for dynamic route-based VPN connections. |
+| High availability | Use case 9: Regional VPN gateway for zone-resilient connectivity | Use a regional VPN gateway to provide zone-level resiliency with a single gateway resource. |
+{: caption="Use cases overview" caption-side="bottom"}
 
 ### Use case 1: VPN connection to a single remote peer device of the same type that is associated with one or more peer networks
 {: #use-case-1-vpn}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-11"
+lastupdated: "2026-12-07"
 
 keywords: application load balancer, public, listener, back-end, front-end, pool, round-robin, weighted, connections, methods, policies, APIs, access, ports, vpc network, delete
 
@@ -31,8 +31,8 @@ To delete an ALB by in the IBM Cloud console, perform the following procedure:
 
 The Status for the load balancer now shows **Deleting**. Refresh the page to confirm that the load balancer was deleted.
 
-If you get the error "dns_service_not_authorized" while trying to delete the load balancer, you may have a PDNS instance that was previously associated with the load balancer. If the PDNS instance was already deleted, you still need to create [Service-to-Service Authorization](/docs/iam?topic=iam-serviceauth&interface=ui) to delete the required load balancer.
-{: note}
+If you receive a `dns_service_not_authorized` error when deleting a load balancer, a DNS Services instance might have been previously associated with the load balancer. Even if the DNS Services instance was already deleted, you must create a service-to-service authorization to delete the required load balancer. For more information, see [Granting access between services](/docs/iam?topic=iam-serviceauth&interface=ui).
+{: attention}
 
 ## Deleting an application load balancer from the CLI
 {: #alb-deleting-cli}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-11-08"
+lastupdated: "2026-12-07"
 
 keywords:
 
@@ -245,6 +245,8 @@ The details of how to go about adding a TXT record to your FQDN differs dependin
 If multiple service endpoints are specified for a Private Path service, the ownership validation must be successful for all of them.
 
 The following is a list of top-level domains that you can use to bypass domain name ownership validation:
+
+- `.intra`
 - `.intranet`
 - `.internal`
 - `.private`
