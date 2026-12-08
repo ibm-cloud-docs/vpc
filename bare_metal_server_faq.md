@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-05"
+lastupdated: "2026-12-08"
 
 subcollection: vpc
 
@@ -77,7 +77,6 @@ Eight 3.2 TB NVMe drives are supported on specific Gen2 profiles. These NVMe dri
 Four or eight 7.68 TB NVMe drives are supported on specific Gen3 profiles. These NVMe drives are in addition to the 480 Gb boot drive.
 
 No other drive configurations are supported and drive size, type, and quantity can't be changed.
-
 {: note}
 
 For more information about profiles, see [Profiles for Bare Metal Servers for VPC](/docs/vpc?topic=vpc-bare-metal-servers-profile).

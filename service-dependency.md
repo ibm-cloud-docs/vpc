@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-08"
 
 keywords:
 
@@ -39,7 +39,7 @@ Minimal
 {: #service-dependencies-for-is-vpc}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -91,7 +91,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-backup-policy}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -148,7 +148,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-backup-policy-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Data plane deployment for NGDC
+### Data plane deployment for NGDC
 {: #data-plane-deployment-for-ngdc}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon), Mumbai - Airtel (in-mum).
@@ -196,7 +196,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-bare-metal-server}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Montreal (ca-mon), Mumbai - Airtel (in-mum), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -272,7 +272,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-dedicated-host}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -308,7 +308,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-endpoint-gateway}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas 10, Dallas 12, Dallas 13, Dallas 14, Frankfurt 02, Frankfurt 04, Frankfurt 05, London 02, London 04, London 05, London 06, Madrid 02, Madrid 04, Madrid 05, Osaka 21, Osaka 22, Osaka 23, Sao Paulo 01, Sao Paulo 04, Sao Paulo 05, Sydney 01, Sydney 04, Sydney 05, Tokyo 02, Tokyo 04, Tokyo 05, Toronto 01, Toronto 04, Toronto 05, Washington DC 04, Washington DC 06, Washington DC 07.
@@ -362,7 +362,7 @@ The following dependencies apply to the following deployment locations: Dallas 1
 {: #minimal-service-dependencies-for-is-endpoint-gateway-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Data and Control plane deployment NGDC
+### Data and Control plane deployment NGDC
 {: #data-and-control-plane-deployment-ngdc}
 
 The following dependencies apply to the following deployment locations: Montreal 04 (a), Montreal 04 (b), Montreal 04 (c).
@@ -420,7 +420,7 @@ The following dependencies apply to the following deployment locations: Montreal
 {: #service-dependencies-for-is-flow-log-collector}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -445,7 +445,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #critical-service-dependencies-for-is-flow-log-collector-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## ngdc-data-control-plane
+### ngdc-data-control-plane
 {: #ngdc-data-control-plane}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon).
@@ -474,7 +474,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-instance}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon), Mumbai - Airtel (in-mum).
@@ -553,7 +553,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-instance-group}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -590,7 +590,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-share}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon).
@@ -651,7 +651,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-snapshot}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -708,7 +708,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-snapshot-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Data and Control plane deployment for NGDC
+### Data and Control plane deployment for NGDC
 {: #data-and-control-plane-deployment-for-ngdc}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon), Mumbai - Airtel (in-mum).
@@ -751,7 +751,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-volume}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -829,7 +829,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-volume-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Data plane deployment for NGDC
+### Data plane deployment for NGDC
 {: #data-plane-deployment-for-ngdc}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon), Mumbai - Airtel (in-mum).
@@ -912,7 +912,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #service-dependencies-for-is-vpn}
 
 
-## Data plane deployment
+### Data plane deployment
 {: #data-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -963,7 +963,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-vpn-Data-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## NGDC Data plane deployment
+### NGDC Data plane deployment
 {: #ngdc-data-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Chennai - Airtel (in-che), Montreal (ca-mon), Mumbai - Airtel (in-mum).
@@ -1014,7 +1014,7 @@ The following dependencies apply to the following deployment locations: Chennai 
 {: #minimal-service-dependencies-for-is-vpn-NGDC-Data-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Control plane deployment
+### Control plane deployment
 {: #control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Washington DC (us-east).
@@ -1095,7 +1095,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-vpn-server}
 
 
-## Data plane deployment
+### Data plane deployment
 {: #data-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -1160,7 +1160,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-vpn-server-Data-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Control plane deployment
+### Control plane deployment
 {: #control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Washington DC (us-east).
@@ -1241,7 +1241,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-load-balancer}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -1310,7 +1310,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-image}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Sydney (au-syd), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -1360,7 +1360,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #service-dependencies-for-is-private-path-service-gateway}
 
 
-## Data and Control plane deployment
+### Data and Control plane deployment
 {: #data-and-control-plane-deployment}
 
 The following dependencies apply to the following deployment locations: Dallas (us-south), Frankfurt (eu-de), London (eu-gb), Madrid (eu-es), Osaka (jp-osa), Sao Paulo (br-sao), Tokyo (jp-tok), Toronto (ca-tor), Washington DC (us-east).
@@ -1402,7 +1402,7 @@ The following dependencies apply to the following deployment locations: Dallas (
 {: #minimal-service-dependencies-for-is-private-path-service-gateway-Data-and-Control-plane-deployment}
 {: summary="Use the buttons for the dependency level to change the context of the table. This table has row and column headers. The row headers detail the specific dependent service. The column headers identify the details about the dependency and its impact. To understand the details about each dependency, navigate to the row to find the dependency that you need more information about interested in."}
 
-## Data and Control plane deployment NGDC
+### Data and Control plane deployment NGDC
 {: #data-and-control-plane-deployment-ngdc}
 
 The following dependencies apply to the following deployment locations: Montreal 04 (a), Montreal 04 (b), Montreal 04 (c).
