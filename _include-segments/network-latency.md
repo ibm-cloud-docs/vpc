@@ -5,6 +5,7 @@
 
 ### Inter-region latency
 {: #network-latency-2026-11-08-mzr}
+
 | Average latency (ms) | Dallas | Toronto | Washington DC | Frankfurt | London | Madrid | Montreal | Chennai | Mumbai | Osaka | Sydney | Tokyo | Sao Paulo |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dallas** |   | 34 | 32 | 123 | 114 | 115 | 43 | 250 | 247 | 151 | 187 | 144 | 141 |
@@ -174,6 +175,7 @@
 
 ### Inter-region latency
 {: #network-latency-2026-11-01-mzr}
+
 | Average latency (ms) | Dallas | Toronto | Washington DC | Frankfurt | London | Madrid | Montreal | Chennai | Mumbai | Osaka | Sydney | Tokyo | Sao Paulo |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dallas** |   | 34 | 32 | 123 | 113 | 117 | 43 | 250 | 247 | 151 | 186 | 143 | 141 |
@@ -343,6 +345,7 @@
 
 ### Inter-region latency
 {: #network-latency-2026-10-25-mzr}
+
 | Average latency (ms) | Dallas | Toronto | Washington DC | Frankfurt | London | Madrid | Montreal | Chennai | Mumbai | Osaka | Sydney | Tokyo | Sao Paulo |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dallas** |   | 34 | 32 | 123 | 113 | 117 | 43 | 249 | 248 | 151 | 186 | 143 | 141 |
@@ -512,6 +515,7 @@
 
 ### Inter-region latency
 {: #network-latency-2026-10-18-mzr}
+
 | Average latency (ms) | Dallas | Toronto | Washington DC | Frankfurt | London | Madrid | Montreal | Chennai | Mumbai | Osaka | Sydney | Tokyo | Sao Paulo |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dallas** |   | 34 | 32 | 123 | 113 | 118 | 42 | 249 | 248 | 150 | 186 | 142 | 140 |
@@ -681,6 +685,7 @@
 
 ### Inter-region latency
 {: #network-latency-2026-10-11-mzr}
+
 | Average latency (ms) | Dallas | Toronto | Washington DC | Frankfurt | London | Madrid | Montreal | Chennai | Mumbai | Osaka | Sydney | Tokyo | Sao Paulo |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Dallas** |   | 34 | 32 | 123 | 114 | 117 | 43 | 249 | 248 | 148 | 187 | 142 | 141 |
