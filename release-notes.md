@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-09"
 
 keywords:
 
@@ -24,6 +24,13 @@ For more information about changes to the {{site.data.keyword.vpc_short}} API, s
 
 For more information about changes to the {{site.data.keyword.vpc_short}} command-line interface (CLI), see [{{site.data.keyword.vpc_short}} CLI release notes](/docs/vpc?topic=vpc-vpc-cli-rn).
 
+
+### 08 December 2026
+{: #vpc-dec0826}
+{: release-note}
+
+Flex profile reservations available for large profiles
+:   You can now provision reservations for general purpose Flex profiles that support 96 vCPU and 128 vCPU in all regions. For more information, see [About Reservations for VPC](/docs/vpc?topic=vpc-about-reserved-virtual-servers-vpc#reserved-virtual-servers-vpc-supported-profiles).
 
 ## November 2026
 {: #vpc-nov26}

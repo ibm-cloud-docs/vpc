@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-09"
 
 keywords: Terraform, VPC, infrastructure as code, IaC, HashiCorp
 
@@ -141,9 +141,11 @@ IBM Terraform modules are available for an expanding set of VPC services. The fo
 
 | Service | Module |
 |---------|--------|
-| Custom routing tables and routes | [terraform-ibm-landing-zone-vpc](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, [terraform-ibm-site-to-site-vpn (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external} |
-| DNS Hub and Spoke | [terraform-ibm-landing-zone-vpc](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external} |
-| File storage | [terraform-ibm-vpc-file-storage](https://github.com/terraform-ibm-modules/terraform-ibm-vpc-file-storage){: external} |
+| Block storage (stand-alone volumes) | [`terraform-ibm-vpc` (volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external} |
+| Block storage (VSI-attached volumes) | [`terraform-ibm-landing-zone-vsi`](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vsi){: external} |
+| Custom routing tables and routes | [`terraform-ibm-landing-zone-vpc`](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external}, [`terraform-ibm-site-to-site-vpn` (vpn_routing submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-site-to-site-vpn/tree/main/modules/vpn_routing){: external} |
+| DNS Hub and Spoke | [`terraform-ibm-landing-zone-vpc`](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vpc){: external} |
+| File storage | [`terraform-ibm-vpc-file-storage`](https://github.com/terraform-ibm-modules/terraform-ibm-vpc-file-storage){: external} |
 {: caption="IBM Terraform modules for VPC" caption-side="bottom"}
 
 The file storage module supports zonal file shares with the `dp2` profile only.

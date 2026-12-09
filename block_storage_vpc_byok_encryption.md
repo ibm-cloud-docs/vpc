@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-09"
 
 keywords: Block Storage, IBM Cloud, VPC, virtual private cloud, Key Protect, encryption, key management, Hyper Protect Crypto Services, HPCS, volume, data storage, virtual server instance, instance, customer-managed encryption, Block Storage for vpc, customer-managed encryption,
 
@@ -31,7 +31,7 @@ The {{site.data.keyword.hscrypto}} are deprecated. Customers can use existing in
 
 It's also possible to use a customer root key from another account. In {{site.data.keyword.cloud_notm}}, the KMS can be either located in the same or in another account as the service that is using an encryption key. This deployment pattern allows enterprises to centrally manage encryption keys for all corporate accounts. For more information, see [Encryption key management](/docs/solution-tutorials?topic=solution-tutorials-resource-sharing#resource-sharing-security-kms).
 
-Configure all required [service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=ui#block-s2s-auth-encryption-ui){: ui}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=cli#block-s2s-auth-encryption-cli){: cli}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=api#block-s2s-auth-encryption-api){: api}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=terraform#block-s2s-auth-encryption-terraform){: terraform} between Cloud Block Storage (source service) and the KMS instance (target service) that holds the customer root key. If you're provisioning volumes with a CRK of another account, contact that account's administrator to set up the authorization and for the CRN of the root key that is being shared. If you're provisioning an instance with a custom image, you also need to authorize between Image Service for VPC (source service) and {{site.data.keyword.cos_full}} (target service).
+Configure all required [service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=ui#block-s2s-auth-encryption-ui){: ui}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=cli#block-s2s-auth-encryption-cli){: cli}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=api#block-s2s-auth-encryption-api){: api}[service-to-service authorizations](/docs/vpc?topic=vpc-block-s2s-auth&interface=terraform#block-s2s-auth-encryption-terraform){: terraform} between Cloud Block Storage (source service) and the KMS instance (target service) that holds the customer root key. If you're provisioning volumes with another account's CRK, contact that account's administrator to set up the authorization and for the CRN of the root key that is being shared. If you're provisioning an instance with a custom image, you also need to authorize between Image Service for VPC (source service) and {{site.data.keyword.cos_full}} (target service).
 {: requirement}
 
 ## Creating data volumes with customer-managed encryption in the console
@@ -57,7 +57,7 @@ This procedure explains how to specify customer-managed encryption when you crea
     - Apply backup policy: click **Apply** to see available policies and plans.
 1. In the **Profile** section, you can specify the performance profile of your volume, its IOPS, and capacity.
     - [Select availability]{: tag-green} You can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile) if your account is allowlisted. Then, specify the capacity of your volume and the required IOPS. Volume size can range from 1 - 32,000 GB. You can specify IOPS in the range of 100 - 64,000. You can also specify a custom throughput limit. For more information, see [About {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-block-storage-about#block-storage-sdp-intro).
-    - You can select one of the [_tiered_ profiles](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers). After you select _general-purpose_, _5iops-tier_, or _10iops-tier_, the next step is to specify the volume capacity. Volume sizes can be 10 - 16,000 GB.
+    - You can select one of the [_tiered_ profiles](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers). After you select _general purpose_, _5iops-tier_, or _10iops-tier_, the next step is to specify the volume capacity. Volume sizes can be 10 - 16,000 GB.
     - You can select the _custom_ profile if your application performance requirements don't fall within any of the IOPS tiers. Then, specify the size of your volume and the IOPS in the appropriate range for the volume capacity. Volume sizes can be 10 - 16,000 GB. As you type the IOPS value, the UI shows the acceptable range. You can also click the **storage size** link to see the size and IOPS ranges of the [custom volume profile](/docs/vpc?topic=vpc-block-storage-profiles#custom).
 1. In the **Encryption at rest** section, you can choose to keep the encryption with IBM-managed keys that is enabled by default on all volumes. Or you can choose to use [your own encryption key](/docs/vpc?topic=vpc-block-storage-vpc-encryption). To change the key or instance, click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to open the **Configure encryption** side panel. Select one of the following options to locate your encryption key:
    - **Locate by Instance**: The panel has three steps:
@@ -521,6 +521,24 @@ resource "ibm_is_volume" "example" {
   iops           = 1000
   capacity       = 200
   encryption_key = "crn:v1:bluemix:public:kms:us-south:a/a1234567:e4a29d1a-2ef0-42a6-8fd2-350deb1c647e:key:5437653b-c4b1-447f-9646-b2a2a4cd6179"
+}
+```
+{: codeblock}
+
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, supply the customer root key CRN through the `encryption` input variable.
+
+```terraform
+module "encrypted_block_volume" {
+  source            = "terraform-ibm-modules/vpc/ibm//modules/volume"
+  version           = "X.Y.Z" # replace with a specific release version
+  name              = "my-encrypted-volume"
+  volume_profile    = "custom"
+  location          = "us-south-1"
+  size              = 200
+  iops              = 1000
+  encryption        = "crn:v1:bluemix:public:kms:us-south:a/a1234567:e4a29d1a-2ef0-42a6-8fd2-350deb1c647e:key:5437653b-c4b1-447f-9646-b2a2a4cd6179"
+  resource_group_id = "fee82deba12e4c0fb69c3b81ad393d25"
+  tags              = ["env:prod"]
 }
 ```
 {: codeblock}

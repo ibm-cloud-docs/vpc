@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-09"
 
 keywords: Block Storage, boot volume, data volume, volume, data storage, virtual server instance, instance, expandable volume
 
@@ -38,7 +38,7 @@ You can use the UI, CLI, API, or Terraform to expand volume capacity. Your user 
 ### Data volumes
 {: #expand-data-vols-concepts}
 
-After you provisioned your data volume with the `sdp` profile, you can increase its volume capacity in 1 GB increments up to 32,000 GB. If you provisioned data volumes with the first-generation profiles (tiered or custom), attach the volume to a running instance and then you can increase its volume size in GB increments up to 16,000 GB capacity, depending on your volume profile. The resizing operation causes no outage or lack of access to the storage.
+After you provisioned your data volume with the `sdp` profile, you can increase its volume capacity in 1 GB increments up to 32,000 GB. If you provisioned data volumes with the first-generation profiles (tiered or custom), attach the volume to a running instance first. Then, you can increase its volume size in GB increments up to 16,000 GB capacity, depending on your volume profile. The resizing operation causes no outage or lack of access to the storage.
 
 Billing for the volume is automatically updated to add the pro-rated difference of the new price to the current billing cycle. The new full amount is then billed in the next billing cycle.
 
@@ -92,7 +92,7 @@ You must meet the following requirements to increase a first-generation data vol
 * The volume must be attached to a virtual server instance.
 * The instance must be powered on and in a _running_ state.
 
-Second-generation data volumes' capacity can be increased when the volumes are in _available_ state. They do not need to be attached to a virtual server instance.
+Second-generation data volumes' capacity can be increased when the volumes are in the _available_ state. They do not need to be attached to a virtual server instance.
 
 No matter what generation your data volume is, you must detach and reattach the volume to the instance to adjust the available [volume bandwidth](/docs/vpc?topic=vpc-block-storage-bandwidth).
 
@@ -121,7 +121,7 @@ Limitations for resizing boot and data volumes apply in this release.
 * IOPS can increase to the maximum that is allowed by the IOPS tier profile. For the increased IOPS to take effect, you must restart the virtual server instance, or detach and reattach the volume from the instance. This behavior is unlike a capacity increase that doesn't incur any downtime.
 * You can't independently modify IOPS for a volume that is created from an IOPS tier profile. IOPS is adjusted when you expand a volume's capacity and then restart the instance, or attach and detach the volume from the instance.
 * When you expand a volume that was created from a custom profile, the capacity is increased but the IOPS remains the same. You can't independently increase the IOPS.
-* Maximum IOPS for a first-generation volume is capped at [48,000 IOPS](/docs/vpc?topic=vpc-block-storage-profiles&interface=api#tiers).
+* The maximum IOPS for a first-generation volume is capped at [48,000 IOPS](/docs/vpc?topic=vpc-block-storage-profiles&interface=api#tiers).
 * After a volume is expanded, you can't reduce the size of the volume.
 * When a volume is in transition, its state is _updating_. If the volume is detached while the volume expansion is in progress, the volume remains in an _updating_ state until you reattach it to an instance. After reattachment, the volume expansion resumes and completes.
 * When you delete an instance, volumes that are marked for auto-deletion are not deleted when volume expansion is underway. For more information, see [troubleshooting block storage](/docs/vpc?group=tbs-block-storage).
@@ -131,7 +131,7 @@ Limitations for resizing boot and data volumes apply in this release.
 
 * Boot volume capacity cannot be smaller than the size of the image. If the custom image is smaller than 10 GB, the boot volume capacity is rounded up to 10 GB.
 * First-generation boot volumes that are stored as unattached volumes can't be expanded.
-* The use of second-generation boot volumes with Z/OS systems are not supported.
+* The use of second-generation boot volumes with Z/OS systems is not supported.
 
 ## Expanding data volumes
 {: #expanding-data-volumes}
@@ -262,6 +262,9 @@ resource "ibm_is_volume" "storage" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, increase the `size` input variable in your module block and run `terraform apply` again to expand the volume capacity.
+{: tip}
 
 For more information about the arguments and attributes, see [ibm_is_volume](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_volume){: external}.
 
@@ -408,7 +411,7 @@ curl -X PATCH "$vpc_api_endpoint/v1/volumes/$volume_id/?version=2022-02-12&gener
 {: #expand-existing-boot-vol-terraform}
 {: terraform}
 
-To increase the capacity of a boot volume, use the `ibm_is_volume` resource. When it's applied, the following example updates the capacity of the volume to 250 GB.
+To increase the capacity of a boot volume, use the `ibm_is_volume` resource. When it is applied, the following example updates the capacity of the volume to 250 GB.
 
 ```terraform
 resource "ibm_is_volume" "boot-volume-example" {
@@ -425,7 +428,7 @@ For more information about the arguments and attributes, see [ibm_is_volume](htt
 ## Modifying the OS to use increased capacity
 {: #modifying-os-expanded-volume}
 
-After you expand the volume capacity, you have to make your OS recognize the capacity increase. You must independently grow the disk partition, and then increase the file system into the partition.
+After you expand the volume capacity, you must make your OS recognize the capacity increase. You must independently grow the disk partition, and then increase the file system into the partition.
 
 For more information about expanding the file system, see your OS Documentation. For example,
 - [RHEL 9 - Modifying Logical Volume](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/basic-logical-volume-management_configuring-and-managing-logical-volumes#resizing-logical-volumes_basic-logical-volume-management){: external}

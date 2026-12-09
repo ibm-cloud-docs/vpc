@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-02-26"
+lastupdated: "2026-12-09"
 
 keywords:
 
@@ -53,6 +53,15 @@ The following virtual server profiles are available in specific MZRs and SC-MZRs
 * gx2 profiles are available in all regions except Madrid.
 * gx3d profiles are available in Chennai - Airtel, Frankfurt, London, Madrid, Sao Paulo, Sydney, Tokyo, Toronto, Montreal, and Washington DC.
 * ox2 profiles are available in Dallas, Frankfurt, London, Osaka, Tokyo, and Washington DC.
+
+The following general purpose Flex profiles that support 96 vCPU and 128 vCPU are available in all regions.
+
+* `bxf-96x384`
+* `cxf-96x192`
+* `mxf-96x768`
+* `bxf-128x512`
+* `cxf-128x256`
+* `mxf-128x1024`
 
 For more information about profiles, see [x86-64 instance profiles](/docs/vpc?topic=vpc-profiles).
 

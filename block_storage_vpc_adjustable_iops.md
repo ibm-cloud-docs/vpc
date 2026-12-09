@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-21"
+lastupdated: "2026-12-09"
 
 keywords: Block Storage for VPC, boot volume, data volume, volume, data storage, virtual server instance, instance, adjustable volume, iops
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Adjusting IOPS of a {{site.data.keyword.block_storage_is_short}} volume
 {: #adjusting-volume-iops}
 
-Increase or decrease {{site.data.keyword.block_storage_is_short}} volume Input/Output Operations Per Second (IOPS) to optimize performance for your workload. Adjust IOPS for volumes without causing storage access interruptions or downtime in the console, from the CLI, with the API or Terraform.
+Increase or decrease {{site.data.keyword.block_storage_is_short}} volume input/output operations per second (IOPS) to optimize performance for your workload. Adjust IOPS for volumes without causing storage access interruptions or downtime in the console, from the CLI, with the API or Terraform.
 {: shortdesc}
 
 You can increase or decrease the IOPS limit of second-generation boot and data volumes at any time, regardless if they are attached to a virtual server or not. First-generation boot and data volumes must be attached to a running server when you attempt to adjust the IOPS limit.
@@ -26,7 +26,7 @@ For second-generation volumes, the `sdp` profile offers flexible IOPS without ca
 
 You can adjust the volume's IOPS multiple times up to its maximum limit or reduce IOPS to its minimum limit. The IOPS adjustment causes no disruptions to the service.
 
-For example, you might find that an application scaled such that a lower-tier storage profile is now a performance bottleneck. Instead of ordering a new volume and migrating your data, you can change the performance characteristics of the existing volume by increasing IOPS in the next performance tier.
+For example, an application might scale so that the IOPS of its current storage profile becomes a performance bottleneck. Instead of ordering a new volume and migrating your data, you can change the performance characteristics of the existing volume by increasing IOPS in the next performance tier.
 
 In another scenario, you might want to initially set your storage at a higher 10 IOPS/GB performance level to expedite a data upload. After the upload completes, you can reset storage to 5 IOPS/GB for normal operations. Alternatively, you might want to increase your volume's IOPS during peak times for your application and decrease IOPS during off-peak hours.
 
@@ -38,7 +38,7 @@ With this feature, you can:
 
 The degree to which IOPS can be increased is determined by the maximum that is allowed by the volume's profile.
 
-- [SSD defined performance profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile): You can specify volume performance in the range of 100 - 64,000 IOPS without capacity-based restrictions. The steps for modifying IOPS are the same as for the custom profile. You can modify the performance level of your second-generation volumes when they are attached to a virtual server or when they are stored stand-alone.
+- [SSD defined performance profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile): You can specify volume performance in the range of 100 - 64,000 IOPS without capacity-based restrictions. The steps for modifying IOPS are the same as for the custom profile. You can modify the performance level of your second-generation volumes when they are attached to a virtual server or when they are stored unattached.
 
 - [Tiered profiles](/docs/vpc?topic=vpc-block-storage-profiles#tiers): you can adjust IOPS for an IOPS tier based on volume size or select the next profile that allows for increased performance. The volume must be attached to a running virtual server instance.
 
@@ -328,6 +328,9 @@ resource "ibm_is_volume" "storage" {
 ```
 {: codeblock}
 
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, change the `iops` input variable in your module block and run `terraform apply` again to adjust IOPS on the existing volume.
+{: tip}
+
 ### Adjust IOPS for a tiered profile
 {: #adjust-iops-tier-terraform}
 
@@ -342,6 +345,9 @@ resource "ibm_is_volume" "storage" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, change the `volume_profile` input variable in your module block and run `terraform apply` again to switch the performance tier profile on the existing volume.
+{: tip}
 
 For more information about the arguments and attributes, see [ibm_is_volume](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_volume){: external}.
 

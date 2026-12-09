@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-09"
 
 keywords: Block storage for VPC, change IOPS, change autodelete, increase volume, change name, rename volume, delete volume, renaming volume, updating volume
 
@@ -687,6 +687,9 @@ provider "ibm" {
 
 To create and manage volumes, the `ibm_is_volume` resource is used. You can change various attributes of a volume, for example its name, tags, capacity, IOPS. However, some changes force the creation of a new resource. Such changes are the ones that affect zone, resource group, resource controller, and encryption key attributes. For more information about the arguments and attributes, see [ibm_is_volume](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_volume){: external}.
 
+Instead of managing individual resources, you can use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external} to update volumes by changing module input variables and running `terraform apply` again.
+{: tip}
+
 ### Updating the name of a volume with Terraform
 {: #update-vol-name-terraform}
 
@@ -716,6 +719,9 @@ resource "ibm_is_volume" "example" {
 }
 ```
 {: codeblock}
+
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, pass user tags through the `tags` input variable in your module block and run `terraform apply` again to update the tags.
+{: tip}
 
 ## Applying access management tags to a {{site.data.keyword.block_storage_is_short}} volume
 {: #storage-add-access-mgt-tags}
@@ -804,7 +810,7 @@ When you delete a block storage volume, that data immediately becomes inaccessib
 
 When you delete a block storage volume, IBM guarantees that your data is inaccessible on the physical disk and is eventually eradicated. If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your volumes. For more information, see the [NIST 800-88 Guidelines for Media Sanitation](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
 
-Sanitizing the volume before deletion ensures that residual data on the physical disk cannot be discovered or reconstructed, even if the physical media were to be obtained outside of IBM's control.
+Sanitizing the volume before deletion can ensure that residual data on the physical disk cannot be discovered or reconstructed, even if the physical media were to be obtained outside of IBM's control.
 
 ### Deleting a {{site.data.keyword.block_storage_is_short}} data volume in the console
 {: #delete}
@@ -897,6 +903,9 @@ terraform destroy --target ibm_is_volume.example
 {: pre}
 
 Using this method preserves the resource block in your configuration, which creates a drift between your configuration and your infrastructure state. Remove the resource block from your configuration after you confirm that the volume is deleted.
+
+When you use the [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}, run `terraform destroy -target module.block_storage_volume` to delete the volume. Use the name of your module block.
+{: tip}
 
 For more information, see [terraform apply](https://developer.hashicorp.com/terraform/cli/commands/apply){: external} and [terraform destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy){: external}.
 

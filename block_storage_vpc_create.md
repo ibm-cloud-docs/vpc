@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-02"
+lastupdated: "2026-12-09"
 
 keywords: vpc Block Storage, provision Block Storage for vpc, bootable snapshots, create volume from snapshot, fast restore
 
@@ -54,7 +54,7 @@ Use the {{site.data.keyword.cloud_notm}} console to create a {{site.data.keyword
          1. **Review**: Confirm your selections, including the key management service, instance type, instance name, and key name. The **Service authorization** section shows whether the required authorization between {{site.data.keyword.block_storage_is_short}} and the KMS instance is already in place. If it is not, you can allow {{site.data.keyword.keymanagementserviceshort}} to create the authorization automatically, or create one manually. For more information, see [Establishing service-to-service authorizations for Block Storage for VPC](/docs/vpc?topic=vpc-block-s2s-auth&interface=ui). Click **Confirm** to apply your selection and return to the volume configuration.
       - **Locate by CRN**: Enter the CRN of the customer root key to be used for encrypting the volume. Choose this option if you're using the CRK of another account. Click **Select** to proceed to the **Review** step described in the **Locate by Instance** option.
    1. Select the storage profile. If you choose to import data from a snapshot, the storage generation value of the snapshot must match the storage generation value of the selected volume profile.
-      - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile) to specify storage volume capacity up to 32,000 GB, with custom IOPS and throughput limits. Non-allowlisted accounts do not see this option.
+      - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile) to specify storage volume capacity up to 32,000 GB, with custom IOPS and throughput limits. Nonallowlisted accounts do not see this option.
       - When you want to use a first-generation volume with predefined IOPS tiers, you can select one of the [_tiered_ profiles](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers). When you select _general-purpose_, _5iops-tier_, or _10iops-tier_, all you need to specify is the volume capacity.
       - When your application performance requirements don't fall within any of the IOPS tiers, you can choose the _custom_ profile. Specify the size of your volume and the IOPS in the appropriate range for the volume capacity. Volume size can be 10 - 16,000 GB. As you type the IOPS value, the UI shows the acceptable range. You can also click the **storage size** link to see the size and IOPS ranges of the [custom volume profile](/docs/vpc?topic=vpc-block-storage-profiles#custom).
    1. You can apply a backup policy when your create the volume. Click **Apply**, then select an existing policy from the drop-down list in the side panel. Select the tags to apply to target and click **Apply policy and tags**.
@@ -87,7 +87,7 @@ You can create a {{site.data.keyword.block_storage_is_short}} volume from an exi
       - **Locate by CRN**: Enter the CRN of the customer root key to be used for encrypting the volume. Choose this option if you're using the CRK of another account. Click **Select** to proceed to the **Review** step described in the **Locate by Instance** option.
    1. Click **Next**.
    1. Select the storage profile. If you choose to import data from a snapshot, the storage generation value of the snapshot must match the storage generation value of the selected volume profile.
-      - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile). Then, specify the capacity of your volume, the required bandwidth limit, and the required IOPS. Volume size can range from 1 - 32,000 GB. You can specify IOPS in the range of 100 - 64,000. The throughput limit range is 1000-8192 Mbps. Non-allowlisted accounts do not see this option.
+      - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile). Then, specify the capacity of your volume, the required bandwidth limit, and the required IOPS. Volume size can range from 1 - 32,000 GB. You can specify IOPS in the range of 100 - 64,000. The throughput limit range is 1000-8192 Mbps. Nonallowlisted accounts do not see this option.
       - You can select one of the [_tiered_ profiles](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers). After you select _general-purpose_, _5iops-tier_, or _10iops-tier_, the next step is to specify the volume capacity. Volume size can be 10 - 16,000 GB.
       - You can select the _custom_ profile if your application performance requirements don't fall within any of the IOPS tiers. Then, specify the size of your volume and the IOPS in the appropriate range for the volume capacity. Volume size can be 10 - 16,000 GB. As you type the IOPS value, the UI shows the acceptable range. You can also click the **storage size** link to see the size and IOPS ranges of the [custom volume profile](/docs/vpc?topic=vpc-block-storage-profiles#custom).
    1. Click **Save**.
@@ -114,8 +114,7 @@ You can create a {{site.data.keyword.block_storage_is_short}} volume independent
     1. Specify [access management tags](/docs/vpc?topic=vpc-block-storage-about&interface=ui#storage-about-mgt-tags) that were created in IAM to help you manage access to your volumes.
 1. In the **Optional configurations** section, you can specify whether you want to create the volume with data from a snapshot. For more information, see [Create a stand-alone {{site.data.keyword.block_storage_is_short}} volume from a snapshot](#create-standalone-vol). Also, you can choose to apply a backup policy. Click **Apply** to see available policies and plans.
 1. In the **Profile** section, you can specify the performance profile of your volume, its performance limits, and capacity. If you chose to import data from a snapshot, the storage generation value of the snapshot must match the storage generation value of the selected volume profile.
-    - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile). Then, specify the capacity of your volume, the requested throughput limit, and the required IOPS. Volume size can range from 1 - 32,000 GB. You can specify IOPS in the range of 100 - 64,000. The throughput limit range is 1000-8192 Mbps. Non-allowlisted accounts do not see this option.
-
+    - Allowlisted accounts can select the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile). Then, specify the capacity of your volume, the requested throughput limit, and the required IOPS. Volume size can range from 1 - 32,000 GB. You can specify IOPS in the range of 100 - 64,000. The throughput limit range is 1000-8192 Mbps. Nonallowlisted accounts do not see this option.
     - You can select one of the [_tiered_ profiles](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers). After you select _general-purpose_, _5iops-tier_, or _10iops-tier_, the next step is to specify the volume capacity. Volume size can be 10 - 16,000 GB.
     - You can select the _custom_ profile if your application performance requirements don't fall within any of the IOPS tiers. Then, specify the size of your volume and the IOPS in the appropriate range for the volume capacity. As you type the IOPS value, the UI shows the acceptable range. You can also click the **storage size** link to see the size and IOPS ranges of the [custom volume profile](/docs/vpc?topic=vpc-block-storage-profiles#custom).
 1. In the **Encryption at rest** section, you can choose to keep the encryption with IBM-managed keys that is enabled by default on all volumes. Or you can choose to use [your own encryption key](/docs/vpc?topic=vpc-block-storage-vpc-encryption). To change the key or instance, click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to open the **Configure encryption** side panel. Select one of the following options to locate your encryption key:
@@ -175,8 +174,6 @@ Before you can use the CLI, you must install the IBM Cloud CLI and the VPC CLI p
    {: pre}
 
    This command returns a URL and prompts for a passcode. Go to that URL in your browser and log in. If successful, you get a one-time passcode. Copy this passcode and paste it as a response on the prompt. After successful authentication, you are prompted to choose your account. If you have access to multiple accounts, select the account that you want to log in as. Respond to any remaining prompts to finish logging in.
-
-
 
 ### Creating a {{site.data.keyword.block_storage_is_short}} volume from the CLI
 {: #create-vol-cli}
@@ -354,7 +351,7 @@ Storage Generation                     1
 ```
 {: screen}
 
-For more information, see [ibmcloud is volume-create](/docs/vpc?topic=vpc-vpc-reference&interface=cli#volume-create) in the CLI reference.
+For more information, see [`ibmcloud is volume-create`](/docs/vpc?topic=vpc-vpc-reference&interface=cli#volume-create) in the CLI reference.
 
 First- and second-generation volume profiles are not interchangeable. You can use a snapshot of a second-generation volume to create another second-generation volume, but you can't switch the volume profile to a first-generation volume profile. In the same way, you can use a snapshot of a first-generation volume to create another first-generation volume with the same data, and you can't switch the new volume to the `sdp` profile.
 {: important}
@@ -385,7 +382,7 @@ Created           2023-05-05T07:42:33+05:30
 ```
 {: screen}
 
-For more information, see [ibmcloud is instance-volume-attachment-add](/docs/vpc?topic=vpc-vpc-reference&interface=cli#instance-volume-attachment-add) in the CLI reference.
+For more information, see [`ibmcloud is instance-volume-attachment-add`](/docs/vpc?topic=vpc-vpc-reference&interface=cli#instance-volume-attachment-add) in the CLI reference.
 
 ### Creating an instance with `sdp` volumes from the CLI
 {: #create-instance-sdp-vol-cli}
@@ -441,7 +438,7 @@ Data volumes                          ID   Name   Attachment ID                 
 ```
 {: screen}
 
-For more information, see [ibmcloud is instance-create](/docs/vpc?topic=vpc-vpc-reference&interface=cli#instance-create) in the CLI reference.
+For more information, see [`ibmcloud is instance-create`](/docs/vpc?topic=vpc-vpc-reference&interface=cli#instance-create) in the CLI reference.
 
 ### Creating an instance and adding user tags to volumes from the CLI
 {: #create-instance-vol-cli}
@@ -950,7 +947,7 @@ resource "ibm_is_volume" "custom_volume_example" {
 ```
 {: codeblock}
 
-The following example creates a second-generation volume with the `sdp` profile. The volume that is created has 250 MB capacity, can perform 3000 IOPS with the maximum bandwidth limit of 1000 Mbps.
+The following example creates a second-generation volume with the `sdp` profile. The volume that is created has a 250-MB capacity, and it can perform 3000 IOPS with the maximum bandwidth limit of 1000 Mbps.
 
 ```terraform
 resource "ibm_is_volume" "sdp_volume_example" {
@@ -990,7 +987,7 @@ First- and second-generation volume profiles are not interchangeable. You can us
 ### Creating a boot volume as part of instance provisioning with Terraform
 {: #block-storage-create-sdp-instance-terraform}
 
-To create a data volume from a snapshot when you create a virtual server instance, use the `ibm_is_instance` resource. The following example creates a virtual server instance with a boot volume that uses the `sdp` volume profile and is protected by a customer-managed encryption key.  When you specify the `sdp` profile for the boot volume, you can specify custom capacity, IOPS, and bandwidth limits.
+To create a data volume from a snapshot when you create a virtual server instance, use the `ibm_is_instance` resource. The following example creates a virtual server instance with a boot volume that uses the `sdp` volume profile and is protected by a customer-managed encryption key. When you specify the `sdp` profile for the boot volume, you can specify custom capacity, IOPS, and bandwidth limits.
 
 ```terraform
    resource "ibm_is_instance" "example_instance" {
@@ -1090,6 +1087,90 @@ rresource "ibm_is_instance_volume_attachment" "example" {
 {: codeblock}
 
 For more information about the arguments and attributes, see [ibm_is_instance_volume_attachment](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_instance_volume_attachment){: external}.
+
+## Using IBM Terraform modules for Block Storage
+{: #block-storage-create-tim-module}
+{: terraform}
+
+Instead of writing individual `ibm_is_volume` resources, you can use IBM Terraform modules to create and manage Block Storage volumes. For more information about IBM Terraform modules, see [Using IBM Terraform modules for VPC](/docs/vpc?topic=vpc-terraform-setup#terraform-ibm-modules).
+
+You can use the following modules for Block Storage:
+
+* [IBM Terraform Module for VPC (Volume submodule)](https://github.com/terraform-ibm-modules/terraform-ibm-vpc/tree/main/modules/volume){: external}: Creates stand-alone Block Storage volumes. Supports tiered profiles (`general-purpose`, `5iops-tier`, `10iops-tier`), `custom`, `dp2`, and `sdp` profiles, customer-managed encryption, resource groups, and user tags.
+* [IBM Terraform Landing Zone VSI Module](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vsi){: external}: Provisions virtual server instances with attached Block Storage data volumes through the `block_storage_volumes` input.
+
+### Before you begin
+{: #block-storage-tim-prereqs}
+
+- Install the [Terraform CLI](https://developer.hashicorp.com/terraform/install){: external} and configure the [IBM Cloud Provider plug-in](/docs/ibm-cloud-provider-for-terraform?topic=ibm-cloud-provider-for-terraform-getting-started).
+- Export your IBM Cloud API key as the `TF_VAR_ibmcloud_api_key` environment variable, or set `ibmcloud_api_key` directly in your `provider` block.
+
+### Creating a stand-alone volume with the VPC volume module
+{: #block-storage-tim-create-standalone}
+
+The following example creates a stand-alone Block Storage volume with a 10 IOPS/GB tier profile (`10iops-tier`) and 100 GB capacity by using the volume submodule from the VPC module.
+
+```terraform
+provider "ibm" {
+  ibmcloud_api_key = var.ibmcloud_api_key
+  region           = "us-south"
+}
+
+module "block_storage_volume" {
+  source            = "terraform-ibm-modules/vpc/ibm//modules/volume"
+  version           = "X.Y.Z" # replace with a specific release version
+  name              = "my-block-volume"
+  volume_profile    = "10iops-tier"
+  location          = "us-south-1"
+  size              = 100
+  resource_group_id = "fee82deba12e4c0fb69c3b81ad393d25"
+  tags              = ["env:dev"]
+}
+```
+{: codeblock}
+
+After `terraform apply`, use the `volume_id` output to reference the created volume in other resources or attachment configurations.
+
+### Creating a stand-alone volume with customer-managed encryption
+{: #block-storage-tim-create-byok}
+
+For more information and a module example, see [Creating stand-alone Block Storage volumes with Terraform](/docs/vpc?topic=vpc-block-storage-vpc-encryption&interface=terraform#encrypted-standalone-vol-terraform) in the customer-managed encryption topic.
+
+### Creating a virtual server instance with attached data volumes
+{: #block-storage-tim-create-vsi-attached}
+
+To provision a virtual server instance with attached data volumes, use the `terraform-ibm-landing-zone-vsi` module and define the volumes in the `block_storage_volumes` input.
+
+```terraform
+module "vsi" {
+  source                     = "terraform-ibm-modules/landing-zone-vsi/ibm"
+  version                    = "X.Y.Z" # replace with a specific release version
+  resource_group_id          = "fee82deba12e4c0fb69c3b81ad393d25"
+  prefix                     = "my-vsi"
+  vpc_id                     = "r006-4727d842-f949-4a28-8f5d-3a479dc62473"
+  subnets = [
+    {
+      name = "my-subnet-1"
+      id   = "0717-7023f2b6-0e0e-4360-bc0f-90e6e788bc5f"
+      zone = "us-south-1"
+    }
+  ]
+  image_id                   = "r006-ed3f775f-abbc-4484-86a3-a75d5a9d863f"
+  ssh_key_ids                = ["r006-12345678-0000-0000-0000-1234567890ab"]
+  machine_type               = "cx2-2x4"
+  vsi_per_subnet             = 1
+  block_storage_volumes = [
+    {
+      name     = "data-vol-1"
+      profile  = "10iops-tier"
+      capacity = 100
+    }
+  ]
+}
+```
+{: codeblock}
+
+For a full list of input variables and outputs, see the [terraform-ibm-vpc module documentation](https://github.com/terraform-ibm-modules/terraform-ibm-vpc){: external} and the [landing-zone-vsi module documentation](https://github.com/terraform-ibm-modules/terraform-ibm-landing-zone-vsi){: external} on GitHub.
 
 ## Next steps
 {: #next-step-creating-block-storage-vpc}
