@@ -56,12 +56,12 @@ The following virtual server profiles are available in specific MZRs and SC-MZRs
 
 The following general purpose Flex profiles that support 96 vCPU and 128 vCPU are available in all regions.
 
-* `bxf-96x384`
-* `cxf-96x192`
-* `mxf-96x768`
-* `bxf-128x512`
-* `cxf-128x256`
-* `mxf-128x1024`
+* bxf-96x384
+* cxf-96x192
+* mxf-96x768
+* bxf-128x512
+* cxf-128x256
+* mxf-128x1024
 
 For more information about profiles, see [x86-64 instance profiles](/docs/vpc?topic=vpc-profiles).
 

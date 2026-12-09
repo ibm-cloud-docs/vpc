@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-10-17"
+lastupdated: "2026-12-09"
 
-keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data
+keywords: Block Storage for VPC, cross-account authorization, shared snapshot, shared encryption key
 
 subcollection: vpc
 
@@ -23,7 +23,7 @@ Create service-to-service authorizations between {{site.data.keyword.block_stora
 
 In an authorization, the source service is the service that is granted access to the target service. The roles that you select define the level of access for the source service. The target service is the service that you are granting permission to be accessed by the source service based on the roles that you assign. Generally, a source service can be in the same account where the authorization is created or in another account. The authorization must be created in the account that owns the target service.
 
-To be able to create an encrypted volume with customer-managed CRKs, you need to establish service-to-service authorization between the Block service and the Key Management Service of your choice.
+To be able to create an encrypted volume with customer-managed root keys (CRKs), you need to establish service-to-service authorization between the Block service and the Key Management Service of your choice.
 
 
 
@@ -52,7 +52,6 @@ When the authorization is needed for cross-account encryption, the authorization
    1. Click **Next**.
 1. For the target service, select **KeyProtect** from the list.
 1. Select the role `Reader`.
-1. Check the box to enable authorization to be delegated by source and dependent services.
 1. Click **Review** and inspect your choices.
 1. Click **Authorize**.
 
@@ -60,7 +59,7 @@ When the authorization is needed for cross-account encryption, the authorization
 {: #block-s2s-auth-xaccountrestore-ui}
 {: ui}
 
-The following steps authorize the Block Storage service of one account to use a snapshot that is created by another account to restore volumes. The steps need to be performed by the account that owns the snapshot that is to be shared. The receiving account must ensure that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
+The following steps authorize the Block Storage service of one account to use a snapshot that is created by another account to restore volumes. The steps need to be performed by the account that owns the snapshot that is to be shared. The receiving account must confirm that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
 
 1. On the **Manage authorizations** page, click **Create**.
 1. On the **Grant a service authorization** page, select the source account.
@@ -100,7 +99,7 @@ OK
 ```
 {: screen}
 
-To list the service authorizations that are already in place for the account, run the `ibmcloud iam authorization-policies` command. The following example shows that the Block service can be encrypted with a CRK that is stored in {{site.data.keyword.keymanagementserviceshort}} or {{site.data.keyword.hscrypto}}.
+To list the service authorizations that are already in place for the account, run the `ibmcloud iam authorization-policies` command. The following example shows that the Block service can be encrypted with a CRK that is stored in {{site.data.keyword.keymanagementserviceshort}}.
 
 ```sh
 ibmcloud iam authorization-policies
@@ -130,21 +129,20 @@ When the authorization is needed for cross-account encryption, the authorization
 
 1. Create a JSON file with the following information for the authorization policies in your local Documents folder.
    ```json
-   '{
-      "description":"Reader and Delegator role for KeyProtect service instance",
+   {
+      "description":"Reader role for KeyProtect service instance",
       "resources": [
          {"attributes":[
-            {"name":"Account-A-CRK","operator":"stringEquals","value":"<CRK-Account-A-ID>"},
-            {"name":"Hyper-Protect-Crypto-Services","operator":"stringEquals","value":"kms"}]}],
+            {"name":"accountId","value":"ACCOUNT-A-ID"},
+            {"name":"serviceName","value":"kms"}]}],
       "roles": [
-         {"role_id":"crn:v1:bluemix:public:iam::::role:AuthorizationDelegator"},
          {"role_id":"crn:v1:bluemix:public:iam::::serviceRole:Reader"}],
       "subjects": [
          {"attributes": [
-            {"name":"Cloud Block Storage","value":"server-protect"},
-            {"name":"Account-B","value":"<Account-B-ID>"}]}],
-      "type":"authorization",
-   }'
+            {"name":"accountId","value":"ACCOUNT-B-ID"},
+            {"name":"serviceName","value":"server-protect"}]}],
+      "type":"authorization"
+   }
    ```
    {: codeblock}
 
@@ -154,28 +152,30 @@ When the authorization is needed for cross-account encryption, the authorization
    ```
    {: pre}
 
-   The cross-account authorization is one-way and specific to key and service. When Account A authorizes their key to be used by Account B's file service, Account B can use Account A's CRK to encrypt Account B's shares. However, Account A cannot use Account B's root keys to encrypt Account A's shares.
+   The cross-account authorization is one-way and specific to key and service. When Account A authorizes their key to be used by Account B's Block Storage service, Account B can use Account A's CRK to encrypt Account B's volumes. However, Account A cannot use Account B's root keys to encrypt Account A's volumes.
    {: note}
 
 ## Creating service-to-service authorization for cross-account restore from the CLI
 {: #block-s2s-auth-xaccountrestore-cli}
 {: cli}
 
-WHen the authorization is needed for cross-account data restoration, the authorization must be created in the target account that owns the snapshot. Run the `ibmcloud iam authorization-policy-create` command to authorize the Block Storage service of the source account to use a snapshot that was created by the target account to restore volumes. The receiving account must ensure that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
+When the authorization is needed for cross-account data restoration, the authorization must be created in the target account that owns the snapshot. Run the `ibmcloud iam authorization-policy-create` command to authorize the Block Storage service of the source account to use a snapshot that was created by the target account to restore volumes. The receiving account must confirm that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
 
 1. Create a JSON file with the following information for the authorization policies in your local Documents folder.
    ```json
-   '{
+   {
         "type":"authorization",
         "description":"Providing the Block Storage service access to restore from a Snapshot of another account ",
         "subjects": [{"attributes": [
-                {"name":"Block Storage for VPC","value":"server-protect"},
-                {"name":"Remote-restorer-account","value":"<Remote-Restorer-Account-ID>"}]}],
-        "roles": [{"role_id":"crn:v1:bluemix:public:iam::::role:SnapshotRemoteAccountRestorer"}],
+                {"name":"accountId","value":"<Remote-Restorer-Account-ID>"},
+                {"name":"serviceName","value":"is"},
+                {"name":"resourceType","value":"volume"}]}],
+        "roles": [{"role_id":"crn:v1:bluemix:public:is::::serviceRole:SnapshotRemoteAccountRestorer"}],
         "resources": [{"attributes": [
-                {"name":"Snaphot-owner-account","operator":"stringEquals","value":"<Snapshot-Owner-Account-ID>"},
-                {"name":"snapshotId","operator":"stringEquals","value":"*"}]}],
-   }'
+                {"name":"accountId","value":"<Snapshot-Owner-Account-ID>"},
+                {"name":"serviceName","value":"is"},
+                {"name":"snapshotId","value":"*"}]}]
+   }
    ```
    {: codeblock}
 
@@ -194,15 +194,19 @@ Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-manageme
 * The following example shows how you can authorize the Block service `is.server-protect` (source) to interact with the {{site.data.keyword.keymanagementserviceshort}} service `kms` (target) with the _Reader_ role.
 
    ```sh
-   curl -X POST 'https://iam.cloud.ibm.com/v1/policies' -H
-   'Authorization: Bearer $TOKEN' -H
-   'Content-Type: application/json' -d
-   '{
-     "type":"access",
+   curl -X POST 'https://iam.cloud.ibm.com/v1/policies' \
+     -H "Authorization: Bearer $TOKEN" \
+     -H 'Content-Type: application/json' \
+     -d '{
+     "type":"authorization",
      "description":"Reader role for the Block service to interact with the KeyProtect service.",
-     "subjects": [{"attributes":[{"name":"Cloud Block Storage","value":"server-protect"}]}],
-     "roles":[{"role_id":"crn:v1:bluemix:public:iam::::role:Reader"}],
-     "resources":[{"attributes": [{"name":"KeyProtect","value":"kms"}]}]
+     "subjects": [{"attributes":[
+       {"name":"accountId","value":"<Account-ID>"},
+       {"name":"serviceName","value":"server-protect"}]}],
+     "roles":[{"role_id":"crn:v1:bluemix:public:iam::::serviceRole:Reader"}],
+     "resources":[{"attributes":[
+       {"name":"accountId","value":"<Account-ID>"},
+       {"name":"serviceName","value":"kms"}]}]
      }'
    ```
    {: pre}
@@ -211,9 +215,9 @@ Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-manageme
 {: #block-s2s-xaccount-encryption-api}
 {: api}
 
-Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-management#create-policy) to create the service-to-service authorization for the source account's Block Storage service to interact with a Key Management Service instance of the target account. The request must be made from the account that owns the customer root key in their KMS.
+Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-management#create-policy) to create the service-to-service authorization for the source account's Block Storage service to interact with target account's Key Management Service instance. The request must be made from the account that owns the customer root key in their KMS.
 
-* The following example shows how you can authorize the Block service `is.server-protect` of one account (source) to interact with the {{site.data.keyword.hscrypto}} service `hs-crypto` of another account (target) with the _Reader_ and _Authorization Delegator_ roles.
+* The following example shows how you can authorize the Block service `is.server-protect` of one account (source) to interact with the {{site.data.keyword.keymanagementserviceshort}} service `kms` of another account (target) with the _Reader_ role.
 
    ```sh
    curl -X POST "https://iam.cloud.ibm.com/v1/policies" \
@@ -221,42 +225,44 @@ Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-manageme
      -H 'Content-Type: application/json' \
      -d '{
         "type":"authorization",
-        "description":"Reader and Delegator access to KeyProtect service instance",
+        "description":"Reader access to KeyProtect service instance",
         "subjects": [
-          {"attributes":
-            {"name":"Cloud Block Storage","value":"server-protect"},
-            {"name":"Account-B","value":"<Account-B-ID>"}]}],
-        "roles": [{"role_id":"crn:v1:bluemix:public:iam::::role:AuthorizationDelegator"},{"role_id":"crn:v1:bluemix:public:iam::::serviceRole:Reader"}],
+          {"attributes": [
+            {"name":"accountId","value":"ACCOUNT-B-ID"},
+            {"name":"serviceName","value":"server-protect"}]}],
+        "roles": [{"role_id":"crn:v1:bluemix:public:iam::::serviceRole:Reader"}],
         "resources": [
           {"attributes":[
-            {"name":"Account-A-CRK","operator":"stringEquals","value":"<CRK-Account-A-ID>"},
-            {"name":"Hyper-Protect-Crypto-Services","operator":"stringEquals","value":"kms"}]}],
+            {"name":"accountId","value":"ACCOUNT-A-ID"},
+            {"name":"serviceName","value":"kms"}]}]
         }'
     ```
     {: codeblock}
 
-The cross-account authorization is one-way and specific to key and service. When Account A authorizes their key to be used by Account B's file service, Account B can use Account A's CRK to encrypt Account B's shares. However, Account A cannot use Account B's root keys to encrypt Account A's shares.
+The cross-account authorization is one-way and specific to key and service. When Account A authorizes their key to be used by Account B's Block Storage service, Account B can use Account A's CRK to encrypt Account B's volumes. However, Account A cannot use Account B's root keys to encrypt Account A's volumes.
 {: note}
 
 ## Creating service-to-service authorization for cross-account restore with the API
 {: #block-s2s-auth-xaccountrestore-api}
 {: api}
 
-The following API request authorizes the Block Storage service of the source account to use a snapshot that was created by the target account to restore volumes. This call needs to be issued by the account that owns the snapshot. The receiving source account must ensure that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
+The following API request authorizes the Block Storage service of the source account to use a snapshot that was created by the target account to restore volumes. This call needs to be issued by the account that owns the snapshot. The receiving source account must confirm that their admin user has the `SnapshotRemoteAccountRestorer` role in IAM before they start a volume restoration with the CRN of the shared snapshot.
 
 ```sh
-curl -X POST "https://iam.cloud.ibm.com/v1/policies"\
-   -H 'Content-Type: application/json\
+curl -X POST "https://iam.cloud.ibm.com/v1/policies" \
+   -H 'Content-Type: application/json' \
    -d '{
         "type":"authorization",
         "description":"Providing the Block Storage service access to restore from a Snapshot of another account ",
         "subjects": [{"attributes": [
-                {"name":"BCloud Block Storage","value":"server-protect"},
-                {"name":"Remote-restorer-account","value":"<Remote-Restorer-Account-ID>"}]}],
-        "roles": [{"role_id":"crn:v1:bluemix:public:iam::::role:SnapshotRemoteAccountRestorer"}],
+                {"name":"accountId","value":"<Remote-Restorer-Account-ID>"},
+                {"name":"serviceName","value":"is"},
+                {"name":"resourceType","value":"volume"}]}],
+        "roles": [{"role_id":"crn:v1:bluemix:public:is::::serviceRole:SnapshotRemoteAccountRestorer"}],
         "resources": [{"attributes": [
-                {"name":"Snaphot-owner-account","operator":"stringEquals","value":"<Snapshot-Owner-Account-ID>"},
-                {"name":"snapshotId","operator":"stringEquals","value":"*"}]}],
+                {"name":"accountId","value":"<Snapshot-Owner-Account-ID>"},
+                {"name":"serviceName","value":"is"},
+                {"name":"snapshotId","value":"*"}]}]
    }'
 ```
 {: codeblock}
@@ -285,7 +291,7 @@ For more information about the arguments and attributes, see the [Terraform docu
 {: #block-s2s-xaccount-encryption-terraform}
 {: terraform}
 
-1. Terraform supports configuring two different accounts for IBM provider. The provider without an alias is considered to be the default provider. See the following example, where two IBM accounts are specified, and the second account uses the alias `team_account`. That configuration must be referred to as `ibm.team_account` later.
+1. Terraform supports configuring two different accounts for IBM provider. The provider without an alias is considered to be the default provider. See the following example, where two IBM accounts are specified, and the second account uses the alias `team_account`. That configuration must be referred to as `ibm.team_account` later. In this example, the default provider is the source account that needs access to the key or snapshot, and `ibm.team_account` is the target account that owns the key or snapshot. The target account creates the authorization.
 
    ```terraform
    terraform {
@@ -314,15 +320,16 @@ For more information about the arguments and attributes, see the [Terraform docu
 
    For more information about the arguments and attributes, see [IBM Cloud provider](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs#example-usage-of-provider){: external}.
 
-1. To create the IAM authorization between the key management service from one account to the Block storage service in a different account, use the resource `ibm_iam_authorization_policy`. The following example creates an authorization between {{site.data.keyword.keymanagementserviceshort}} service and the file service of the two accounts.
+1. To create the IAM authorization that allows the Block Storage service of the source account to use a key in the {{site.data.keyword.keymanagementserviceshort}} service of the target account, use the resource `ibm_iam_authorization_policy`. See the following example.
 
    ```Terraform
    resource "ibm_iam_authorization_policy" "policy" {
+       provider = ibm.team_account
        source_service_name = "server-protect"
        source_service_account = "<volume-account-id>"
        target_service_name = "kms"
        target_resource_instance_id = ibm_kms_key.key.instance_id
-       roles               = ["Reader", "Authorization Delegator"]
+       roles               = ["Reader"]
        description         = "Authorization Policy"
    }
    ```
@@ -332,7 +339,7 @@ For more information about the arguments and attributes, see the [Terraform docu
 
    For more information about the arguments and attributes, see [ibm_iam_authorization_policy](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/iam_authorization_policy#authorization-policy-between-two-specific-services){: external}.
 
-## Creating service-to-service authorization for cross-account restore Terraform
+## Creating service-to-service authorization for cross-account restore with Terraform
 {: #block-s2s-auth-xaccountrestore-terraform}
 {: terraform}
 
@@ -342,22 +349,44 @@ For more information about the arguments and attributes, see the [Terraform docu
 
    ```Terraform
    resource "ibm_iam_authorization_policy" "policy" {
-       source_service_name = "server-protect"
-       source_service_account = "<volume-account-id>"
-       target_service_name = "ibm_is_snapshot"
-       target_resource_instance_id = ibm_is_snapshot.snapshot.instance_id
-       target_service_account = "<snapshot-account-id>"
-       roles               = ["SnapshotRemoteAccountRestorer"]
-       description         = "Authorization Policy"
+       provider    = ibm.team_account
+       roles       = ["SnapshotRemoteAccountRestorer"]
+       description = "Authorization Policy"
+
+       subject_attributes {
+           name  = "accountId"
+           value = "<volume-account-id>"
+       }
+       subject_attributes {
+           name  = "serviceName"
+           value = "is"
+       }
+       subject_attributes {
+           name  = "resourceType"
+           value = "volume"
+       }
+
+       resource_attributes {
+           name  = "accountId"
+           value = "<snapshot-account-id>"
+       }
+       resource_attributes {
+           name  = "serviceName"
+           value = "is"
+       }
+       resource_attributes {
+           name  = "snapshotId"
+           value = "*"
+       }
    }
    ```
    {: screen}
 
-   This terraform resource must also include the provider alias (in our example, `ibm.team_account`) with the account `ibmcloud_api_key` where the encryption key belongs.
+   The `provider` argument refers to the provider alias (in our example, `ibm.team_account`). That alias must be configured with the `ibmcloud_api_key` of the account that owns the snapshot because the authorization is created in that account. The `<volume-account-id>` is the account that restores the volume.
 
    For more information about the arguments and attributes, see [ibm_iam_authorization_policy](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/iam_authorization_policy#authorization-policy-between-two-specific-services){: external}.
 
-## Next Steps
+## Next steps
 {: #block-s2s-next-steps}
 
 - Review [Establishing service-to-service authorizations for the Backup service](/docs/vpc?topic=vpc-backup-s2s-auth).
