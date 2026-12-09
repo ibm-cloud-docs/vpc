@@ -167,12 +167,12 @@ When the authorization is needed for cross-account data restoration, the authori
         "type":"authorization",
         "description":"Providing the Block Storage service access to restore from a Snapshot of another account ",
         "subjects": [{"attributes": [
-                {"name":"accountId","value":"<Remote-Restorer-Account-ID>"},
+                {"name":"accountId","value":"REMOTE-RESTORER-ACCOUNT-ID"},
                 {"name":"serviceName","value":"is"},
                 {"name":"resourceType","value":"volume"}]}],
         "roles": [{"role_id":"crn:v1:bluemix:public:is::::serviceRole:SnapshotRemoteAccountRestorer"}],
         "resources": [{"attributes": [
-                {"name":"accountId","value":"<Snapshot-Owner-Account-ID>"},
+                {"name":"accountId","value":"SNAPSHOT-OWNER-ACCOUNT-ID"},
                 {"name":"serviceName","value":"is"},
                 {"name":"snapshotId","value":"*"}]}]
    }
@@ -201,11 +201,11 @@ Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-manageme
      "type":"authorization",
      "description":"Reader role for the Block service to interact with the KeyProtect service.",
      "subjects": [{"attributes":[
-       {"name":"accountId","value":"<Account-ID>"},
+       {"name":"accountId","value":"ACCOUNT-ID"},
        {"name":"serviceName","value":"server-protect"}]}],
      "roles":[{"role_id":"crn:v1:bluemix:public:iam::::serviceRole:Reader"}],
      "resources":[{"attributes":[
-       {"name":"accountId","value":"<Account-ID>"},
+       {"name":"accountId","value":"ACCOUNT-ID"},
        {"name":"serviceName","value":"kms"}]}]
      }'
    ```
@@ -221,7 +221,7 @@ Make a request to the [IAM Policy Management API](/docs/apis/iam-policy-manageme
 
    ```sh
    curl -X POST "https://iam.cloud.ibm.com/v1/policies" \
-     -H "Authorization: <Auth Token>" \
+     -H "Authorization: Bearer $TOKEN" \
      -H 'Content-Type: application/json' \
      -d '{
         "type":"authorization",
@@ -255,12 +255,12 @@ curl -X POST "https://iam.cloud.ibm.com/v1/policies" \
         "type":"authorization",
         "description":"Providing the Block Storage service access to restore from a Snapshot of another account ",
         "subjects": [{"attributes": [
-                {"name":"accountId","value":"<Remote-Restorer-Account-ID>"},
+                {"name":"accountId","value":"REMOTE-RESTORER-ACCOUNT-ID"},
                 {"name":"serviceName","value":"is"},
                 {"name":"resourceType","value":"volume"}]}],
         "roles": [{"role_id":"crn:v1:bluemix:public:is::::serviceRole:SnapshotRemoteAccountRestorer"}],
         "resources": [{"attributes": [
-                {"name":"accountId","value":"<Snapshot-Owner-Account-ID>"},
+                {"name":"accountId","value":"SNAPSHOT-OWNER-ACCOUNT-ID"},
                 {"name":"serviceName","value":"is"},
                 {"name":"snapshotId","value":"*"}]}]
    }'
@@ -326,7 +326,7 @@ For more information about the arguments and attributes, see the [Terraform docu
    resource "ibm_iam_authorization_policy" "policy" {
        provider = ibm.team_account
        source_service_name = "server-protect"
-       source_service_account = "<volume-account-id>"
+       source_service_account = "VOLUME-ACCOUNT-ID"
        target_service_name = "kms"
        target_resource_instance_id = ibm_kms_key.key.instance_id
        roles               = ["Reader"]
@@ -355,7 +355,7 @@ For more information about the arguments and attributes, see the [Terraform docu
 
        subject_attributes {
            name  = "accountId"
-           value = "<volume-account-id>"
+           value = "VOLUME-ACCOUNT-ID"
        }
        subject_attributes {
            name  = "serviceName"
@@ -368,7 +368,7 @@ For more information about the arguments and attributes, see the [Terraform docu
 
        resource_attributes {
            name  = "accountId"
-           value = "<snapshot-account-id>"
+           value = "SNAPSHOT-ACCOUNT-ID"
        }
        resource_attributes {
            name  = "serviceName"
@@ -382,7 +382,8 @@ For more information about the arguments and attributes, see the [Terraform docu
    ```
    {: screen}
 
-   The `provider` argument refers to the provider alias (in our example, `ibm.team_account`). That alias must be configured with the `ibmcloud_api_key` of the account that owns the snapshot because the authorization is created in that account. The `<volume-account-id>` is the account that restores the volume.
+
+   The `provider` argument refers to the provider alias (in our example, `ibm.team_account`). That alias must be configured with the `ibmcloud_api_key` of the account that owns the snapshot because the authorization is created in that account. The `VOLUME-ACCOUNT-ID` is the account that restores the volume.
 
    For more information about the arguments and attributes, see [ibm_iam_authorization_policy](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/iam_authorization_policy#authorization-policy-between-two-specific-services){: external}.
 
