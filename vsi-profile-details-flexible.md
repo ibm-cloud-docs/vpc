@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-09"
 
 keywords: virtual server instances, flex profile, flexible profile, virtual server profile
 

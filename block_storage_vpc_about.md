@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-08"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -93,7 +93,7 @@ The following limitations apply to this release:
 
 * [Select availability]{: tag-green} Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or Terraform. Existing `sdp` volumes are not impacted.
 * The `sdp` profile is available for use with 2nd and 3rd generation Compute resources only.
-* Secure boot from `sdp` boot volume is not supported. If you want to provision a virtual server instance with either [Intel Gen 3](/docs/vpc?topic=vpc-general-purpose-vsi-profiles-gen3-intel) or [Confidential Computing](/docs/vpc?topic=vpc-confidential-computing-vsi-profiles-gen3-x86) instance profiles, and an `sdp` boot volume, make sure that you do not enable secure boot.
+* When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 * No support for use as boot volume with [Accelerated instance profiles - Gen 3](/docs/vpc?topic=vpc-accelerated-profile-family).
 * No support for the IBM Z platform (s390x architecture) or {{site.data.keyword.bm_is_short}}.
 * Importing custom encrypted images are not supported.

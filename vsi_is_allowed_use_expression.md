@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-09"
 
 keywords:
 
@@ -86,7 +86,7 @@ See the following tables for the allowed-use expression details for virtual serv
 
 | Allowed-use option | Expression variable | Type |
 |----------|---------|---------|
-| `--allowed-use-instance` |  `gpu.count`  \n Indicates the number of GPUs assigned to the virtual server instance. | Integer |
+| `--allowed-use-instance` | `gpu.count`  \n Indicates the number of GPUs assigned to the virtual server instance. | Integer |
 | - | `gpu.manufacturer`  \n Indicates the GPU manufacturer. | Case-sensitive string |
 | -| `gpu.memory`  \n Indicates the overall amount of GPU memory in GiB. | Integer |
 | -| `gpu.model`  \n Indicates the GPU model. | Case-sensitive string |

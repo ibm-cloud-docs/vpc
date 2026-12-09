@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-07-01"
+lastupdated: "2026-12-09"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, balanced, compute, memory, dedicated host, gen 3
 
@@ -137,7 +137,7 @@ attached. This limit is based on the size of the instance.
 ### Boot volume profiles
 {: #general-purpose-volume-profiles}
 
-Only first-generation volumes from the tiered and custom volume profile families can be used as boot volumes for the Intel Gen 3 instances if secure boot is needed. Second-generation boot volumes with the `sdp` profile do not support secure boot.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 
 ## Dedicated host profiles
 {: #general-purpose-dh-profiles-gen3}

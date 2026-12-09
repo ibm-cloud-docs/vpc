@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-08"
 
 keywords: Block Storage profiles, Block Storage for VPC, IOPS tiers, custom IOPS, storage performance
 
@@ -78,7 +78,7 @@ To achieve more than 48,000 IOPS, the volume must be attached to a virtual serve
 
 You can perform certain volume operations, such as increasing capacity, adjusting IOPS, and adjusting throughput, on an `sdp` volume even if the volume is not attached to a running instance. For more information about the current release of second-generation volumes, such as billing, supported features, and limitations, see [About {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-block-storage-about#block-storage-sdp-intro).
 
-Secure booting is not supported for boot volumes that use the `sdp` profile.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 {: note}
 
 ### Tiered volume profiles

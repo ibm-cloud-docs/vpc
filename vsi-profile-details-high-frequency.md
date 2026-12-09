@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-12-08"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, amd, turin, chiplet, epyc
 subcollection: vpc
@@ -129,7 +129,7 @@ The following table lists available AMD hx4da and hx4a profiles.
 {: #amd-hx4da-limits}
 
 - If you enable and then disable secure boot, the machine type and the PCI or PCIe alignment changes. For more information, see [Secure boot for Virtual Servers for VPC](/docs/vpc?topic=vpc-confidential-computing-with-secure-boot-vpc).
-- Second-generation boot volumes with the `sdp` profile do not support secure boot.
+- When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 
 #### Boot volume profiles
 {: #amd-hx4d-volume-profiles}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2018, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-08"
 
 keywords:
 
@@ -68,12 +68,12 @@ You can provision an instance from an `available`, `partially_available` (image 
    | Profile | The profile families are Balanced, Compute, Memory, Very High Memory, Ultra High Memory, GPU, Storage Optimized, Confidential Computing, Flex, and High Frequency. For more information, see [x86-64 instance profiles](/docs/vpc?topic=vpc-profiles).  \n  \n [Deprecated]{: tag-deprecated} When you create an {{site.data.keyword.cloud_notm}} {{site.data.keyword.hpvs}} for {{site.data.keyword.vpc_full}} instance, make sure that you select secure execution-enabled profiles, otherwise provisioning fails. For more information, see [s390x instance profiles](/docs/vpc?topic=vpc-vs-profiles). \n \n Some profiles might not be available because the number of network interfaces in the virtual server exceed profile limits. You can remove network interfaces to select from more profiles. For more information, see [Resizing a virtual server](/docs/vpc?topic=vpc-resizing-an-instance).  \n  \n Some profiles might not be available because the image selected contains an allowed-use expression that is not compatible with the profile. In these cases, select an image with an allowed-use expression that is compatible with the wanted profile. For more information, see [Adding allowed-use expressions to custom images](/docs/vpc?topic=vpc-custom-image-allowed-use-expressions&interface=ui).  \n  \n The s390x architecture is deprecated. You can migrate to an on-premises deployment model. For more information, see [Linux on IBM Z and LinuxONE](https://www.ibm.com/docs/en/linux-on-systems?topic=linux-z-linuxone). For more information about deprecation, see the [Service deprecation announcement](/docs/vpc?topic=vpc-ichpcs_deprecated_anmt).|
    | Threads per core | Threads per core offers you the flexibility to optimize your workload. While threads per core is displayed for all profiles, you can edit it only for the [High Frequency](/docs/vpc?topic=vpc-high-frequency-profile-family) profile family. For High Frequency profiles, the default value is 2, but it can be adjusted to 1|
    | Spot instances [Select availability]{: tag-green} | Spot instances are highly discounted versions of the standard instances. They are designed to use available compute resources for interruptible or stateless workloads.  \n To convert an instance to a Spot instance, make sure that you select a supported profile and click the **Convert to spot instance** toggle under **Deployment configurations**.|
-   | Advanced security selections |  |
-   | Secure boot | Click the toggle to enable secure boot. Secure boot is available with only compatible instance profiles. Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. For more information about secure boot, see [Secure boot for Virtual Servers for VPC](/docs/vpc?topic=vpc-confidential-computing-with-secure-boot-vpc).|
-   | Confidential computing [Select availability]{: tag-green} | Confidential computing with Intel® Software Guard Extensions (SGX) and confidential computing with Intel Trusted Domain Extension (TDX) protects your data through hardware-based server security. Your data is protected by using isolated memory regions that are known as encrypted enclaves. Both SGX and TDX are available with only compatible profiles. For more information about confidential computing, see [Confidential computing for x86 Virtual Servers for VPC](/docs/vpc?topic=vpc-about-confidential-computing-vpc). |
+   | Advanced security and start-up configurations |  |
+   | Secure boot | Click the toggle to enable secure boot. UEFI firmware is required for secure boot capability. Secure boot is available with compatible instance profiles only. When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. For more information about secure boot, see [Secure boot for Virtual Servers for VPC](/docs/vpc?topic=vpc-confidential-computing-with-secure-boot-vpc).|
+   | Confidential computing [Select availability]{: tag-green} | Confidential computing with Intel® Software Guard Extensions (SGX) and confidential computing with Intel Trusted Domain Extension (TDX) protects your data through hardware-based server security. Your data is protected by using isolated memory regions that are known as encrypted enclaves. UEFI firmware is required for SGX and TDX capabilities. Both SGX and TDX are available with only compatible profiles. For more information about confidential computing, see [Confidential computing for x86 Virtual Servers for VPC](/docs/vpc?topic=vpc-about-confidential-computing-vpc). |
    {: caption="Profile selections" caption-side="bottom"}
 
-   Secure boot and confidential computing are available with selected balanced and compute profiles. For more information, see [SGX-compatible profiles](/docs/vpc?topic=vpc-about-confidential-computing-vpc#compatible-profiles-confidential-computing-vpc).
+   Secure boot and confidential computing are available with selected balanced and compute profiles and require UEFI boot firmware. For more information, see [SGX-compatible profiles](/docs/vpc?topic=vpc-about-confidential-computing-vpc#compatible-profiles-confidential-computing-vpc).
    {: important}
 
 1. Complete SSH keys, storage, and networking details by specifying the information in Table 4.
@@ -374,7 +374,7 @@ ibmcloud is volumes --attachment-state unattached --operating-system-architectur
 ```
 {: pre}
 
-Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure boot is needed, select an available boot volume with the `general-purpose` profile.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is needed for a stock Windows image, select an available boot volume with the `general-purpose` profile.
 {: note}
 
 ##### List available snapshots
@@ -888,7 +888,7 @@ The `myvolume-attachments.json` file can include up to 12 data volumes that are 
 Confidential computing with Intel SGX for VPC and Confidential computing with Intel TDX for VPC are available in the Dallas (us-south), Washington DC (us-east), and Frankfurt (eu-de) regions.
 {: preview}
 
-Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure-boot is required, use a boot volume with a first-generation volume profile.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is required for a stock Windows image, use a boot volume with a first-generation volume profile.
 {: note}
 
 After you know the needed values, use them to run the `ibmcloud is instance-create` command. You also need to specify a unique name for the instance.
@@ -945,7 +945,7 @@ For example, the following `instance-create` command uses the sample values that
 
 [Select availability]{: tag-green}
 
-Confidential computing with Intel SGX for VPC is available only in the Dallas (us-south) and Frankfurt (eu-de) regions. Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure-boot is required, use a boot volume with a first-generation volume profile.
+Confidential computing with Intel SGX for VPC is available only in the Dallas (us-south) and Frankfurt (eu-de) regions. When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is required for a stock Windows image, use a boot volume with a first-generation volume profile.
 {: note}
 
 After you know the needed values, use them to run the `ibmcloud is instance-create` command. You also need to specify a unique name for the instance.
@@ -1223,7 +1223,7 @@ curl -X POST "$vpc_api_endpoint/v1/instances?version=2023-02-08&generation=2"
 ```
 {: pre}
 
-Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure-boot is required, use a boot volume with a first-generation volume profile.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is required for a stock Windows image, use a boot volume with a first-generation volume profile.
 {: note}
 
 For more information, see [Create an instance](/docs/apis/vpc/latest#create-instance).
@@ -1338,7 +1338,7 @@ curl -X POST "$vpc_api_endpoint/v1/instances?version=2024-07-12&generation=2" \
 Confidential computing with Intel SGX for VPC and Confidential computing with Intel TDX for VPC are available in the Dallas (us-south), Washington DC (us-east), and Frankfurt (eu-de) regions.
 {: preview}
 
-Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure-boot is required, use a boot volume with a first-generation volume profile.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is required for a stock Windows image, use a boot volume with a first-generation volume profile.
 {: note}
 
 To provision an instance with confidential compute, add the `confidential_compute_mode` property and set it to either `sgx` or `tdx`.
@@ -1405,7 +1405,7 @@ To provision an instance with secure boot, add the `enable_secure_boot` property
  ```
  {: pre}
 
- Second-generation boot volumes with the `sdp` volume profile do not support secure boot yet. If secure-boot is required, use a boot volume with a first-generation volume profile.
+ When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot. If secure boot is required for a stock Windows image, use a boot volume with a first-generation volume profile.
  {: note}
 
 ## Creating virtual server instances by using Terraform

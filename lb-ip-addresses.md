@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-12-07"
+lastupdated: "2026-12-08"
 
 keywords: network load balancer, application load balancer, public, private, reserved IP addresses, floating IP addresses, access, ports, vpc network, delete
 
@@ -12,7 +12,7 @@ subcollection: vpc
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Planning considerations and limitations for load balancer IP addresses
+# Planning considerations for load balancer IP addresses
 {: #lb-customer-provided-IP-addresses}
 
 Review the requirements, limitations, and address allocation options for customer-provided and service-provided IP addresses on Application Load Balancers (ALBs) and Network Load Balancers (NLBs).
@@ -72,7 +72,7 @@ Assigned IPv6 addresses are managed by the service and might change during maint
 
 In static address mode, you supply specific IPv6 public addresses from your own account by referencing customer-managed IPv6 public address ranges. All required IPv4 and IPv6 addresses must also be customer-provided.
 
-## Planning considerations and limitations
+## Planning considerations
 {: #lb-ip-planning-considerations}
 
 Review the following requirements and limitations before configuring customer-provided IP addresses.
@@ -80,7 +80,7 @@ Review the following requirements and limitations before configuring customer-pr
 ### Reserved IP addresses
 {: #planning-considerations-reserved-ips}
 
-* **NLB:** Requires exactly two reserved IPs in the same subnet. After creation, you cannot change the reserved IPs or switch between subnet-based and reserved IP-based addressing (limitation).
+* **NLB:** Requires exactly two reserved IPs in the same subnet. After creation, you cannot change the reserved IPs or switch between subnet-based and reserved IP-based addressing.
 * **ALB:** Requires exactly three reserved IPs, ideally distributed across availability zones. Two are actively used by load balancer appliances; the third supports maintenance and upgrade operations. Only two of the three IPs are active at any given time.
 * **Horizontal scaling (limitation):** Not supported when customer-provided reserved IPs are used.
 * **IP allocation (limitation):** You must provide all required reserved IPs. Mixing customer-provided reserved IPs with subnet-assigned IP allocation on the same load balancer is not supported.
@@ -90,7 +90,7 @@ Review the following requirements and limitations before configuring customer-pr
 ### Floating IP addresses
 {: #planning-considerations-floating-ips}
 
-* **NLB:** Requires exactly one floating IP and two reserved IPs from the same zone. After creation, you cannot change the floating IP or switch between address modes (limitation).
+* **NLB:** Requires exactly one floating IP and two reserved IPs from the same zone. After creation, you cannot change the floating IP or switch between address modes.
 * **ALB:** Requires exactly three floating IPs for public ALB configurations.
 * **Public ALB configuration:** You must provide reserved IPs and floating IPs in matching availability zones. The number of floating IPs and reserved IPs must match in each zone. For example, if you provide one floating IP in zone 1 and two in zone 2, you must provide one reserved IP in zone 1 and two reserved IPs in zone 2.
 * **Private load balancers (limitation):** Floating IPs cannot be attached to private ALBs or NLBs.

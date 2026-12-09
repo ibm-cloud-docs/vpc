@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-05-06"
+lastupdated: "2026-12-09"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, balanced, compute, gen 3, intel, confidential computing
 
@@ -152,7 +152,7 @@ attached. This limit is based on the size of the instance.
 ### Boot volume profiles
 {: #cc-volume-profiles}
 
-In the current release of {{site.data.keyword.block_storage_is_short}} offering, only first-generation volumes from the tiered and custom volume profile families can be used as boot volumes for the Confidential Computing instances if secure boot is needed. Second-generation boot volumes with the `sdp` profile do not support secure boot.
+When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 
 ## SGX limitations
 {: #cc-vsi-sgx-limitations}

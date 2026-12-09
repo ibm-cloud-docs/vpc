@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-09-03"
+lastupdated: "2026-12-09"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, gpu, accelerated, b300, blackwell, gen 4
 

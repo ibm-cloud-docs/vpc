@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-03"
+lastupdated: "2026-12-08"
 
 keywords: view instance details, restart virtual server, stop, details, delete
 
@@ -701,13 +701,13 @@ Click the name of a virtual server instance on the _Virtual server instances_ pa
 The Overview tab is divided into the following sections.
 
 Instance details
-:   Displays the instance name (editable by clicking the pencil icon), instance ID, resource group, location, created date, virtual private cloud, and the name of the provisioned SSH keys.
+:   Displays the instance name (editable by clicking the pencil icon), instance ID, resource group, location, created date, virtual private cloud, the name of the provisioned SSH keys.
 
 Image details
 :   Displays the image name, image type (stock or custom), version, image ID, architecture, and image status.
 
 Profile details
-:   Displays the profile name, processor type, number of vCPUs, memory, NUMA count, bandwidth allocation, whether spot instances and burstable instances are supported, and threads per core.
+:   Displays the profile name, processor type, number of vCPUs, memory, NUMA count, bandwidth allocation, whether spot instances and burstable instances are supported, threads per core.
 
 Reservation details
 :   Displays the attachment policy type and the associated reservation.
