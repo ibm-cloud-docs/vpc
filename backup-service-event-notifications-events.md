@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-12-11"
 
 keywords: backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, event notifications, backup job failed, backup alerts
 
@@ -59,7 +59,7 @@ Then, you can connect the services programmatically by calling the Event notific
 {: #event-notifications-enable-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Backup policies**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Backup policies**.
 1. Click a policy name.
 1. Click **Actions** ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Event notifications**.
 1. In the Connect to {{site.data.keyword.en_short}} side panel, review the source details for the connection, and provide a description.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-12-11"
 
 keywords: Backup for VPC, api migration, versioned change, IBM Cloud VPC backup service, backup policies API, 2023-12-05
 
@@ -49,7 +49,7 @@ The following example uses API version `2023-12-04` or earlier to create a backu
 
 ```sh
 curl -X POST "$vpc_api_endpoint/v1/backup_policies?version=2023-12-04&generation=2"
--H "Authorization: $iam_token"
+-H "Authorization: Bearer ${iam_token}"
  -d '{
    "match_resource_types": "array",
    "match_user_tags": ["my-daily-backup-policy"],

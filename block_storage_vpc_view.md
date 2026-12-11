@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-02"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -30,7 +30,7 @@ List all {{site.data.keyword.block_storage_is_short}} volumes and view details f
 ### Viewing information about all {{site.data.keyword.block_storage_is_short}} volumes in the console
 {: #viewvols-ui}
 
-Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 
 By default, {{site.data.keyword.block_storage_is_short}} volumes are displayed in sets of 10 for all resource groups in your region. Change this preset by clicking the Page Control down arrow and increase the list to 20 or 50 volumes. Use the Page Control arrows to go to the following page or return. In the list of all **{{site.data.keyword.block_storage_is_short}} volumes**, you see the following information.
 
@@ -82,7 +82,7 @@ The page has 4 tabs. By default, the Overview tab is selected for volume details
 | Field | Description |
 |-------|-------------|
 | **Volume details** | |
-| Name  | The name of the volume you specified when you created the volume. Click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to edit the volume name. The volume name can be up to 63 lowercase alpha-numeric characters and include the hyphen (-), and must begin with a lowercase letter. Volume names must be unique for the account and for the region. |
+| Name  | The name of the volume you specified when you created the volume. Click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to edit the volume name. The volume name can be up to 63 lowercase alphanumeric characters and include the hyphen (-), and must begin with a lowercase letter. Volume names must be unique for the account and for the region. |
 | Volume ID | System-generated volume ID. |
 | Health |  Health monitors the overall health of the volume, such as I/O performance and data consistency. Volume health statuses are `OK` or `degraded`. Volumes in a degraded state have less than OK performance and capacity, or they experience connection problems. Volumes that are being restored from a snapshot also show a degraded state. The service displays a possible reason for the degraded state so you can resolve it. For more information, see [{{site.data.keyword.block_storage_is_short}} volume health states](/docs/vpc?topic=vpc-block-storage-vpc-monitoring#block-storage-vpc-health-states). |
 | Resource group | Resource group defined when you set up your VPC. Resource groups manage access to resources but do not affect billing or monitoring.|
@@ -172,7 +172,7 @@ For more information about volume migration, see [Migrating block storage volume
 
 You can also view information about an attached {{site.data.keyword.block_storage_is_short}} volume from the **Virtual server instance details** page:
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Compute > Virtual server instances** and select an instance.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Compute > Virtual server instances** and select an instance.
 
 2. Under **Attached Block Storage volumes**, click the name of a volume to go to the volume details page.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-06-22"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage, virtual private cloud, volume, data storage, troubleshooting, troubleshoot
 
@@ -40,6 +40,6 @@ The UI prevents you from entering an invalid volume name.
 Follow these guidelines for valid volume names:
 {: tsResolve}
 
-* Volume names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters.
+* Volume names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters.
 * Volume names must begin with a lowercase letter.
 * Volume names must be unique across a VPC region.

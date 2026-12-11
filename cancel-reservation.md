@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2023, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-11"
 
 keywords:
 
@@ -26,7 +26,7 @@ You can't delete an active reservation. You can delete only an _inactive_ or _ex
 
 Use the following steps to delete an inactive or expired reservation.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Reservations**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Reservations**.
 2. In the reservation list, click the vertical ellipsis ![More Actions icon](../icons/action-menu-icon.svg) to delete the reservation. You can also select the reservation first, then delete the reservation by using the **Actions** menu.
 
 Virtual servers that are attached to a reservation are billed at the on-demand rates when the reservation is deleted.

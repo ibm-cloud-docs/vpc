@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-09-10"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, File Storage, File Storage snapshot
 
@@ -34,12 +34,12 @@ In the console, you can create a snapshot of a {{site.data.keyword.filestorage_v
 1. You can access the File Storage snapshot for VPC provisioning panel in the [{{site.data.keyword.cloud}} console](/login){: external} in multiple ways.
 
    - From the **[File storage share for VPC](/infrastructure/storage/fileShares)** list:
-      1. Click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+      1. Click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
       1. From the list of shares, locate the share that you want to snapshot.
       1. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Create snapshot**.
 
    - From the **File storage share details** screen:
-      1. Click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**. From the list of File storage shares, select the share that you want to make a snapshot of.
+      1. Click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**. From the list of File storage shares, select the share that you want to make a snapshot of.
       1. On the share details page, select **Create snapshot** from the **Actions** menu.
 
 2. Enter a unique name for the snapshot, and any user tags that you want to use to identify this resource. For suggestions about how to name your snapshots, see [Naming snapshots](/docs/vpc?topic=vpc-fs-snapshots-planning#fs-snapshots-naming). Consider keyvalue pairs for your tags (for example, `dev:test` or `costctr:124`) and do not include sensitive information because tags are visible account-wide.

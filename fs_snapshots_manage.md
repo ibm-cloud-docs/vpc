@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, File storage snapshots, manage snapshots, backup snapshot, remote copy, cross-regional copy
 
@@ -27,7 +27,7 @@ Snapshots that are replicated to a replica share can't be deleted directly from 
 
 Use the following steps to rename a snapshot in the console.
 
-1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 1. The file shares are listed for a specific region. If you want to see resources in another region, click the arrow to expand the list and select a different region. By default, the newest shares are displayed at the beginning of the list.
 1. Select the file share that you want to view, and click the **Snapshots** tab.
 1. Locate the snapshot in the list, then click the ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Rename**.
@@ -39,7 +39,7 @@ Use the following steps to rename a snapshot in the console.
 
 Use the following steps to update the user tags of a snapshot in the console.
 
-1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 1. The file shares are listed for a specific region. If you want to see resources in another region, click the arrow to expand the list and select a different region. By default, the newest shares are displayed at the beginning of the list.
 1. Select the file share that you want to view, and click the **Snapshots** tab.
 1. Click the name of a snapshot to open the Snapshot details panel.
@@ -197,7 +197,7 @@ A convenient way to determine whether you can delete a snapshot is to look in th
 
 You can delete a snapshot from the list of snapshots by using the following steps.
 
-1. Go to the list of all {{site.data.keyword.filestorage_vpc_short}} shares. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. Go to the list of all {{site.data.keyword.filestorage_vpc_short}} shares. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 1. Select a share from the list and click the share name to go to the share details page.
 1. Click the **Snapshots** tab to see a list of snapshots taken of this share.
 5. Locate the snapshot that you want to delete.

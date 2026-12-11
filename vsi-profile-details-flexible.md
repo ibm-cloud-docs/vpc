@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: virtual server instances, flex profile, flexible profile, virtual server profile
 
@@ -180,7 +180,7 @@ The new vNIC limits apply to any new virtual server instance created with a Flex
 
 You can use the following process to resize the virtual server instance.
 
-1. In [{{site.data.keyword.cloud_notm}} console](https://console.cloud.ibm.com){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Virtual server instances**.
+1. In [{{site.data.keyword.cloud_notm}} console](https://console.cloud.ibm.com){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Virtual server instances**.
 1. On the **Virtual server instances** page, click the Actions icon ![More Actions icon](../icons/action-menu-icon.svg) for the instance you want to update.
 1. Click **Stop** to stop the virtual server instance.
 1. Click **Resize**. You first resize to an interim profile. Select any compatible Flex profile different from your current one, then confirm.

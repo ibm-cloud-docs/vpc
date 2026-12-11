@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-10"
 
 keywords: public address ranges, limitations
 
@@ -55,6 +55,12 @@ As the rollout of public address ranges for VPC continues, a few known issues an
 
 ## IPv4 public address range known issues
 {: #par-known-issues-ipv4}
+
+* **Unable to add or edit tags for authorized CIDRs**
+
+   Description: In some production environments, you might be unable to add tags to an authorized CIDR. The Add tags option might not be available from the authorized CIDR details page. If you select Edit tags and attempt to save changes, an error message might be displayed and the tag update does not complete.
+ 
+   Workaround: There is currently no workaround. IBM is investigating this issue. 
 
 * **Not yet available on edge nodes in the following regions and zones**
 

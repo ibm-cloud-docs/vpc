@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-11"
 
 keywords: file share, file storage, source volume, replica share,
 
@@ -55,7 +55,7 @@ On the File share replica create page, review the source file share details, and
      | Field | Value |
      |-------|-------|
      | **Details** | |
-     | Mount target name | Specify a mount target name. The name can be up to 63 lowercase alpha-numeric characters and include the hyphen (-), and must begin with a lowercase letter. You can later edit the name if you want. |
+     | Mount target name | Specify a mount target name. The name can be up to 63 lowercase alphanumeric characters and include the hyphen (-), and must begin with a lowercase letter. You can later edit the name if you want. |
      | Zone | Zone is inherited from the file share (for example, Dallas 2). |
      | VPC | Select an available VPC. The list includes only those VPCs with a subnet in the selected zone. |
      | Subnet | Select a subnet from the list. |

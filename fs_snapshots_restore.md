@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-12-11"
 
 keywords:
 
@@ -45,7 +45,7 @@ You can create shares from various pages in the {{site.data.keyword.cloud_notm}}
 
 From the list of {{site.data.keyword.filestorage_vpc_short}} snapshots, you can create a {{site.data.keyword.filestorage_vpc_short}} share. The new shares are added to the [list of {{site.data.keyword.filestorage_vpc_short}} shares](/vpc-ext/storage/fileShares).
 
-1. Go to the list of {{site.data.keyword.filestorage_vpc_short}} snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. Go to the list of {{site.data.keyword.filestorage_vpc_short}} snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 1. Select the share that has the data that you want to use to create another share.
 1. On the snapshots tab of the Share details page, locate the snapshot that you want to use. It must be in a `stable` state.
 1. From the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions"), select **Restore**.

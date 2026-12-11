@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-28"
+lastupdated: "2026-12-11"
 
 keywords:
 
@@ -39,7 +39,7 @@ Table 1 describes the steps that are involved in accessing metadata. The informa
 {: #imd-access-md-locate-vsi-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Compute > Virtual server instances**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Compute > Virtual server instances**.
 
 1. Locate the running instance in the list. Click the name of the instance to display its details. On the Overview tab, scroll to the **Advanced configuration details**, and click the toggle to allow access to the metadata service.
 

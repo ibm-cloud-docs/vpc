@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-20"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, File Storage, shares, restore share
 
@@ -21,7 +21,7 @@ File share snapshots create point-in-time copies for data protection and recover
 ## Snapshots concepts
 {: #fs-snapshots-concepts}
 
-A snapshot is a copy of your share that you take manually in the console, or from the CLI, or create programmatically with the API, or Terraform. You can take snapshots as often as you want. However, you can't take a snapshot of a share that's in a degraded state.
+A snapshot is a copy of your share that you take manually in the console, or from the CLI, or create programmatically with the API, or with Terraform. You can take snapshots as often as you want. However, you can't take a snapshot of a share that's in a degraded state.
 
 The first time that you take a snapshot of a share, all the share's contents are copied. The snapshot has the same encryption as the share (customer-managed or provider-managed). Snapshots are stored in the same location as the file share.
 
@@ -110,7 +110,7 @@ When snapshots are added or deleted, the change in the snapshot size is reported
 ## Next steps
 {: #fs-snapshots-about-next-steps}
 
-You can [create](/docs/vpc?topic=vpc-fs-snapshots-create#fs-snapshots-create) and [manage](/docs/vpc?topic=vpc-fs-snapshots-manage) your snapshots in the console, from the CLI, with the API, and Terraform.
+You can [create](/docs/vpc?topic=vpc-fs-snapshots-create#fs-snapshots-create) and [manage](/docs/vpc?topic=vpc-fs-snapshots-manage) your snapshots in the console, from the CLI, with the API, or with Terraform.
 * To use the console, log in to the [{{site.data.keyword.cloud_notm}} console](/docs/vpc?topic=vpc-fs-snapshots-create&interface=ui).{: ui}
 * To use the [CLI](/docs/vpc?topic=vpc-fs-snapshots-create&interface=cli), download and install the required CLI plug-ins. For more information, see the [CLI reference](/docs/vpc?topic=vpc-vpc-reference&interface=cli).{: cli}
 * To use the [API](/docs/vpc?topic=vpc-fs-snapshots-create&interface=api), set up the [VPC API](/docs/apis/vpc).{: api}

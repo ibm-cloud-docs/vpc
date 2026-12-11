@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-11"
 
 keywords: file share, file storage, replication, replica, size increase, capacity, encryption, BYOK, security group
 
@@ -183,13 +183,13 @@ If you want to move your data from a zonal file share to a regional file share, 
 {: faq}
 {: #faq-fs-mgt-snapshot}
 
-You can take snapshots of your file shares on demand in the console, from the CLI, with the API, or Terraform. You can also automate the creation of your snapshots by using the Backup for VPC service. For more information, see [About File Storage for VPC snapshots](/docs/vpc?topic=vpc-fs-snapshots-about) and [About Backup for VPC](/docs/vpc?topic=vpc-backup-service-about).
+You can take snapshots of your file shares on demand in the console, from the CLI, with the API, or with Terraform. You can also automate the creation of your snapshots by using the Backup for VPC service. For more information, see [About File Storage for VPC snapshots](/docs/vpc?topic=vpc-fs-snapshots-about) and [About Backup for VPC](/docs/vpc?topic=vpc-backup-service-about).
 
 ### Can I create a file share from a snapshot?
 {: faq}
 {: #faq-fs-mgt-snapshot-restore}
 
-Yes. You can create a file share from a snapshot in the console, from the CLI, with the API, or Terraform. The new share is created in the same location as the snapshot. For more information, see [Restoring data from a file share snapshot](/docs/vpc?topic=vpc-fs-snapshots-restore).
+Yes. You can create a file share from a snapshot in the console, from the CLI, with the API, or with Terraform. The new share is created in the same location as the snapshot. For more information, see [Restoring data from a file share snapshot](/docs/vpc?topic=vpc-fs-snapshots-restore).
 
 Snapshots inherit their storage_generation property from the parent file share. When you take a snapshot of a zonal file share, you can use that snapshot to create other zonal file shares. If you take a snapshot of a regional file share, you can use that snapshot to create other regional file shares. You cannot switch to another profile when you create a file share from a snapshot.
 

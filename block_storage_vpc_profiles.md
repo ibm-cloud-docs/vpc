@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage profiles, Block Storage for VPC, IOPS tiers, custom IOPS, storage performance
 
@@ -57,7 +57,7 @@ Provisioned IOPS and throughput values represent the maximum capability of the s
 
 The SSD defined performance (`sdp`) profile is a second-generation volume profile that offers more flexibility than the previous custom profile for specifying capacity and performance. By using the `sdp` profile, you can specify the capacity and the maximum throughput limit. Volume size can range from 1 - 32,000 GB. You can specify volume performance in the range of 3000 - 64,000 IOPS. You can also specify the maximum throughput value of your volume. The available throughput range is 125-1024 MBps (1000-8192 Mbps).
 
-Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or Terraform. Existing `sdp` volumes are not affected. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not affected. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
 {: preview}
 
 The following table shows the minimum and maximum values of IOPS and throughput in relation to the volume capacity.

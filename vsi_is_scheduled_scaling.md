@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-06-11"
+lastupdated: "2026-12-11"
 
 keywords: scheduled scaling, instance scaling, virtual server instance scaling, scheduled actions, scaling actions
 
@@ -44,7 +44,7 @@ For more information about auto scale, see [Auto scale for VPC](/docs/vpc?topic=
 
 To create a one-time scheduled action, use the following steps.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **Navigation menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance groups**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **Navigation menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance groups**.
 1. Select the instance group that you want to create a scheduled action for by clicking its name.
 1. Click **Scheduled actions**.
 1. In the new screen, click **Create**
@@ -58,7 +58,7 @@ To create a one-time scheduled action, use the following steps.
 
 To create a recurring scheduled action, use the following steps.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **Navigation menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance groups**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **Navigation menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance groups**.
 1. Select the instance group that you want to create a scheduled action for by clicking its name.
 1. Click **Scheduled actions**.
 1. In the new screen, click **Create**

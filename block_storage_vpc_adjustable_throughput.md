@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-09-25"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage for VPC, boot volume, data volume, volume, data storage, virtual server instance, instance, adjustable volume, throughput, bandwidth
 
@@ -23,7 +23,7 @@ The `sdp` profile is available to allowlisted accounts in most regions, except M
 
 For {{site.data.keyword.block_storage_is_full}} volumes that are provisioned with the `sdp` profile, you can increase or decrease the throughput limit to meet your performance needs. The maximum throughput for any volume with the `sdp` profile is 1024 MBps (8192 Mbps). The minimum throughput value is 125 MBps (1000 Mbps). The adjustment causes no outage or lack of access to the storage.
 
-With this feature, you can increase or decrease your volume's throughput limit in the console, from the CLI, with the API, or Terraform. To change this attribute, the volume must be in an _available_ state. It can be attached to a running instance, but it's not a requirement. Your user authorization is verified before the bandwidth limit is adjusted.
+With this feature, you can increase or decrease your volume's throughput limit in the console, from the CLI, with the API, or with Terraform. To change this attribute, the volume must be in an _available_ state. It can be attached to a running instance, but it's not a requirement. Your user authorization is verified before the bandwidth limit is adjusted.
 
 You can check the [Activity Tracking events](/docs/vpc?topic=vpc-at_events) to verify that the throughput limit was adjusted.
 
@@ -49,7 +49,7 @@ Review the following table to make sure that the throughput limit you want is av
 {: #adjust-vpc-throughput-ui-block}
 {: ui}
 
-1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**. By default, {{site.data.keyword.block_storage_is_short}} volumes display for all resource groups in your region.
+1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**. By default, {{site.data.keyword.block_storage_is_short}} volumes display for all resource groups in your region.
 1. In the list of all **{{site.data.keyword.block_storage_is_short}} volumes**, click the name of the volume to see the volume details.
 
    Alternatively, go to the virtual server instance's details page and locate the volume that you want to update from the list of attached volumes.

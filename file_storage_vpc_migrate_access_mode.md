@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-16"
+lastupdated: "2026-12-11"
 
 keywords: file share, file storage, access control mode, vpc access mode, security group, migration
 
@@ -87,7 +87,7 @@ After the file share is unmounted from all compute hosts, delete all mount targe
 {: #fs-migrate-delete-targets-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Select the file share that you want to migrate from the list.
 3. On the File share details page, locate the mount target that you want to delete in the Mount targets section.
 4. Click the **Actions** icon ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Delete**.
@@ -162,7 +162,7 @@ If your file share does not have a replica, skip this step and proceed to [Step 
 {: #fs-migrate-delete-replica-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Click the name of the source file share to go to its details page.
 3. In the **File share replication relationship** section, click **Remove replication relationship**.
 4. In the confirmation window, click **Unlink**. The replication relationship is removed, creating two independent file shares.
@@ -294,7 +294,7 @@ After all mount targets and any replica file shares are deleted, update the file
 {: #fs-migrate-update-mode-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Select the file share that you want to migrate from the list.
 3. On the File share details page, locate the **Access control mode** field.
 4. Click the **Edit** icon ![Edit icon](../icons/edit-tagging.svg) next to the **Access control mode** field.
@@ -362,7 +362,7 @@ After the access control mode is updated, create new mount targets with security
 {: #fs-migrate-create-targets-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Select the file share from the list.
 3. On the File share details page, click **Create** in the Mount targets section.
 4. Provide a name for the mount target.
@@ -478,7 +478,7 @@ If you did not have a replica file share, skip this step and proceed to [Step 7:
 {: #fs-migrate-recreate-replica-ui}
 {: ui}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Select the source file share from the list.
 3. On the File share details page, click the **Actions** icon ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Create replica**.
 4. On the File share replica create page, provide the following information:

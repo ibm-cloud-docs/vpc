@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-06"
+lastupdated: "2026-12-11"
 
 keywords: image, virtual private cloud, boot volume, virtual server instance, instance
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Creating an image from a volume
 {: #create-ifv}
 
-You can create an image from a volume that is attached to a stopped virtual server instance as a boot volume in the console, from the CLI, with the API, or Terraform.
+You can create an image from a volume that is attached to a stopped virtual server instance as a boot volume in the console, from the CLI, with the API, or with Terraform.
 {: shortdesc}
 
 In the current release of second-generation block storage volumes, the creation of a custom image from an `sdp` boot volume with customer-managed encryption is not supported.
@@ -49,7 +49,7 @@ You can create an image from a volume that is attached to a virtual server insta
 To create an image of the boot volume, the associated virtual server instance must be stopped.
 {: requirement}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) > **Compute** > **Images**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") > **Compute** > **Images**.
 
 2. On the **Custom images** tab, click **Create**. The Custom image for VPC page is displayed.
 
@@ -99,13 +99,13 @@ To create an image of the boot volume, the associated virtual server instance mu
 
 When the image is created, it appears in the list of custom images.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu ![menu icon](../icons/icon_hamburger.svg) > VPC Infrastructure ![VPC icon](../../icons/vpc.svg) > Compute > Images**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") > VPC Infrastructure ![VPC icon](../../icons/vpc.svg) > Compute > Images**.
 2. On the **Custom images** tab, click the image name to see the volume from which it was created.
 3. Review the image details. Click the link in the **Source** section to go to the source volume.
 
 To use this image when you create an instance, select it as the operating system type.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu ![menu icon](../icons/icon_hamburger.svg) > VPC Infrastructure![VPC icon](../../icons/vpc.svg) > Compute > Virtual server instances**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") > VPC Infrastructure![VPC icon](../../icons/vpc.svg) > Compute > Virtual server instances**.
 2. Click **Create**. For more information about how to provision a new virtual server instance, see [Creating virtual server instances in the console](/docs/vpc?topic=vpc-creating-virtual-servers). For the **Operating system**, select the **Custom image** tile.
 3. Click **Select custom image** and select the image from volume that you created.
 

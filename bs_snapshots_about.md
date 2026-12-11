@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, Block Storage, volumes, cross-regional snapshot, restore volume, copy snapshot
 
@@ -27,7 +27,7 @@ In the current release of second-generation block volumes, snapshots are availab
 ### Single volume snapshots
 {: #single-volume-snapshots}
 
-A snapshot is a copy of your volume that you take manually in the console or from the CLI, or create programmatically with the API, or Terraform. You can take a snapshot of a boot or data volume that is attached to a running virtual server instance. A "bootable" snapshot is a snapshot of a boot volume. A "nonbootable" snapshot is of a data volume. You can take snapshots as often as you want. However, you can't take a snapshot of a volume that's in a degraded state.
+A snapshot is a copy of your volume that you take manually in the console or from the CLI, or create programmatically with the API, or with Terraform. You can take a snapshot of a boot or data volume that is attached to a running virtual server instance. A "bootable" snapshot is a snapshot of a boot volume. A "nonbootable" snapshot is of a data volume. You can take snapshots as often as you want. However, you can't take a snapshot of a volume that's in a degraded state.
 
 Do you want to automatically create snapshots of your {{site.data.keyword.block_storage_is_short}} volumes? With Backup for VPC, you can create backup policies to schedule regular volume backups. For more information, see [About Backup for VPC](/docs/vpc?topic=vpc-backup-service-about).
 {: tip}
@@ -50,7 +50,7 @@ The cost for snapshots is calculated based on GB capacity that is stored per mon
 
 With {{site.data.keyword.iamlong}}, you can set up resource groups in your account to provide user-access to your snapshots. Your IAM role determines whether you can create and manage snapshots. For more information, see [IAM roles for creating and managing snapshots](/docs/iam?topic=iam-iam-service-roles-actions#is.snapshot-roles).
 
-You can share a snapshot with another account and allow the other account to create volumes with that snapshot. To do so, set up [cross-account authorization](/docs/vpc?topic=vpc-block-s2s-auth&interface=ui#block-s2s-auth-xaccountrestore-ui) with the *Snapshot Remote Account Restorer* role, and share the CRN of the snapshot with the other account. The other account's user with *Snapshot Remote Account Restorer* role can use the CRN to create a volume in the console, from the CLI, with the API, or Terraform.
+You can share a snapshot with another account and allow the other account to create volumes with that snapshot. To do so, set up [cross-account authorization](/docs/vpc?topic=vpc-block-s2s-auth&interface=ui#block-s2s-auth-xaccountrestore-ui) with the *Snapshot Remote Account Restorer* role, and share the CRN of the snapshot with the other account. The other account's user with *Snapshot Remote Account Restorer* role can use the CRN to create a volume in the console, from the CLI, with the API, or with Terraform.
 
 Before you take a snapshot, make sure that all cached data is present on disk, especially when you're taking snapshots of instances with Windows and Linux&reg; operating systems. For example, on Linux operating systems, run the `sync` command to force an immediate write of all cached data to disk.
 {: note}
@@ -63,7 +63,7 @@ For customers with special access, data isolation is provided to store snapshots
 
 By using the snapshots fast restore feature, you create and keep a clone of the data in a zone within your VPC region. Your data is fully available when the volume is created because it is already in the VPC region and not in a separate regional storage repository. In contrast, when data is not restored from a fast restore snapshot clone, volume data is copied from the separate regional storage repository when the volume is attached to an instance over time. The fast restore feature can achieve a [recovery time objective](#x3167918){: term} (RTO) quicker than restoring from a regular snapshot.
 
-The fast restore feature can be enabled in the console, from the CLI, with the API, or Terraform. In the CLI, API, and Terraform, the responses show `clones`. The UI shows fast restore snapshot clones as fast restore snapshots, but they are the same thing.
+The fast restore feature can be enabled in the console, from the CLI, with the API, or with Terraform. In the CLI, API, and Terraform, the responses show `clones`. The UI shows fast restore snapshot clones as fast restore snapshots, but they are the same thing.
 
 Billing for the fast restore feature is set at a flat rate based on instance hours. The feature is billed at a separate hourly rate for each zone that it is enabled in regardless of the size of the snapshot. Maintaining fast restore clones is considerably more costly than keeping regular snapshots.
 

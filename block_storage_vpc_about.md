@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-11"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -91,7 +91,7 @@ The SSD Defined Performance (`sdp`) profile is available to select customers in 
 
 The following limitations apply to this release:
 
-* [Select availability]{: tag-green} Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or Terraform. Existing `sdp` volumes are not impacted.
+* [Select availability]{: tag-green} Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not impacted.
 * The `sdp` profile is available for use with 2nd and 3rd generation Compute resources only.
 * When a stock Windows image is selected for a virtual server, second-generation boot volumes with the `sdp` volume profile do not support secure boot.
 * No support for use as boot volume with [Accelerated instance profiles - Gen 3](/docs/vpc?topic=vpc-accelerated-profile-family).
@@ -159,7 +159,7 @@ You can use {{site.data.keyword.atracker_full}} to configure how to route auditi
 
 {{site.data.keyword.block_storage_is_short}} is enabled for Global Searching and Tagging (GhoST). You can create and apply user tags and access management tags to volumes to better control and organize your {{site.data.keyword.block_storage_is_short}} resources across the VPC.
 
-You can also apply tags to your boot and data volumes anytime in the console, from the CLI, with the API, and Terraform. Each resource can have up to 1000 user tags, and no more than 250 access tags. However, only 100 tags can be attached or detached in the same operation.
+You can also apply tags to your boot and data volumes anytime in the console, from the CLI, with the API, or with Terraform. Each resource can have up to 1000 user tags, and no more than 250 access tags. However, only 100 tags can be attached or detached in the same operation.
 
 ### User tags
 {: #storage-about-user-tags}
@@ -193,7 +193,7 @@ When you delete a {{site.data.keyword.block_storage_is_short}} volume, those blo
 
 Further, when {{site.data.keyword.IBM_notm}} decommissions a physical drive, the drive is destroyed before disposal. Decommissioned drives are unusable and any data on them is inaccessible. For more information, see [Deleting a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication).
 
-If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-sanitization).
+If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-sanitization).
 
 ## Next steps
 {: #block-storage-about-next-steps}

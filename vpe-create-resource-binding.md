@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-05-07"
+lastupdated: "2026-12-11"
 
 keywords: VPE, virtual private endpoint, endpoint gateway, resource binding
 
@@ -13,54 +13,54 @@ subcollection: vpc
 {{site.data.keyword.attribute-definition-list}}
 
 # Creating resource bindings
-{: #vpe-create-resource-binding} 
+{: #vpe-create-resource-binding}
 
 You can create a resource binding to enable granular access control to specific Object Storage buckets from a specific VPC. Creating a resource binding is optional, but it lets you define security group and Context-Based Restriction (CBR) rules that precisely control which buckets are accessible through a VPE in a DNS-sharing VPC topology.
 {: shortdesc}
 
-A resource binding associates one or more Object Storage buckets with a VPE, ensuring (together with CBR rules on the buckets) that only traffic originating from the associated VPC can access those buckets. 
+A resource binding associates one or more Object Storage buckets with a VPE, ensuring (together with CBR rules on the buckets) that only traffic originating from the associated VPC can access those buckets.
 
 ## Before you begin
 {: #resource-bindings-before-you-begin}
 
 Before you create a resource binding, review the following considerations:
 
-* Ensure that you have an existing DNS-hub and DNS-shared topology configured for your VPCs.  
+* Ensure that you have an existing DNS-hub and DNS-shared topology configured for your VPCs.
 * For Cloud Object Storage, a VPE in a DNS-shared VPC must be created using **Per-resource binding** mode before any resource bindings can be added. VPEs can be created in either hub or DNS-shared VPCs.
-* To allow access to Cloud Object Storage resources only from the DNS-shared VPC, you must create CBR rules that explicitly allow the DNS-shared VPC to access the Cloud Object Storage resources.  
+* To allow access to Cloud Object Storage resources only from the DNS-shared VPC, you must create CBR rules that explicitly allow the DNS-shared VPC to access the Cloud Object Storage resources.
 
    You must create the CBR rules before you create the resource binding and before you restrict access from the DNS hub VPC.
    {: note}
 
-## Creating resource bindings in the console 
+## Creating resource bindings in the console
 {: #creating-resource-binding-console}
 {: ui}
- 
+
 To create resource bindings for the Cloud Object Storage service in the IBM Cloud console, follow these steps:
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Network > Virtual private endpoint gateways**.  
-1. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") next to the VPE created for the **cloud-object-storage** service. 
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Network > Virtual private endpoint gateways**.
+1. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") next to the VPE created for the **cloud-object-storage** service.
 
-   Alternatively, you can click the VPE name in the list and click the **Resource bindings** tab to create or manage existing resource bindings.  
+   Alternatively, you can click the VPE name in the list and click the **Resource bindings** tab to create or manage existing resource bindings.
 
-   If DNS sharing is set to **Primary** mode for this VPE, the **Resource bindings** tab doesn't show as you can't create resource bindings in this mode. 
-   {: note} 
+   If DNS sharing is set to **Primary** mode for this VPE, the **Resource bindings** tab doesn't show as you can't create resource bindings in this mode.
+   {: note}
 
 1. Select **Create resource binding** from the menu.
-1. Enter a **resource binding name prefix**.  
+1. Enter a **resource binding name prefix**.
    - The system automatically appends a number to the prefix (for example, `vpe-gtw-resource-01`, `vpe-gtw-resource-02`).
    - You can add up to 10 buckets at one time.
 
 1. In the **Select within same account** view, select the Object Storage instance and one or more Object Storage bucket locations, or click **Enter CRN** to add them manually.
 1. Select an Object Storage bucket from the list.  Then, review your configuration and click **Save**.
 
-After the resource binding is created, Cloud Object Storage traffic for the specified buckets will egress through the corresponding tenant-isolated VPE in the DNS-shared VPC.  
+After the resource binding is created, Cloud Object Storage traffic for the specified buckets will egress through the corresponding tenant-isolated VPE in the DNS-shared VPC.
 
 You can modify or remove bindings at any time to adjust access.
 
 ## Creating resource bindings from the CLI
 {: #creating-resource-binding-cli}
-{: cli} 
+{: cli}
 
 To create resource bindings for the Cloud Object Storage service from the CLI, follow these steps:
 
@@ -70,18 +70,18 @@ To create resource bindings for the Cloud Object Storage service from the CLI, f
     ```sh
     ibmcloud login --sso
     ```
-    {: pre} 
+    {: pre}
 
-To create a DNS resource binding, enter the following command: 
+To create a DNS resource binding, enter the following command:
 
 ```bash
 ibmcloud is endpoint-gateway-resource-binding-create ENDPOINT_GATEWAY --name NAME --target CRN
 ```
-   
+
 Where:
 
 `ENDPOINT_GATEWAY`
-:    Is the name of the VPE where you plan to bind this resource to. 
+:    Is the name of the VPE where you plan to bind this resource to.
 
 `-name NAME`
 :    Is the name of this DNS resource binding.
@@ -95,15 +95,15 @@ Where:
 To create resource binding `my-resource-binding` to the endpoint gateway `cli-egw-1`:
 
 ```sh
-ibmcloud is endpoint-gateway-resource-binding-create cli-egw-1 --name my-resource-binding --target crn:v1:bluemix:public:cloud-object-storage:global:a/a1234567:504bde7e-28c0-447f-8f75-484c55b5f222:bucket:test-cli 
+ibmcloud is endpoint-gateway-resource-binding-create cli-egw-1 --name my-resource-binding --target crn:v1:bluemix:public:cloud-object-storage:global:a/a1234567:504bde7e-28c0-447f-8f75-484c55b5f222:bucket:test-cli
 ```
 
-## Creating resource bindings with the API 
+## Creating resource bindings with the API
 {: #creating-resource-binding-api}
 {: api}
- 
+
 To create resource bindings for the Cloud Object Storage with the API, follow these steps:
- 
+
 1. Set up your [API environment](/docs/vpc?topic=vpc-set-up-environment#api-prerequisites-setup).
 
 1. To create a DNS resource binding:

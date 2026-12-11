@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-11"
 
 keywords: faqs, Block Storage for vpc, fast restore, multizone, instance, instance provisioning, volume management, volume deletion.
 
@@ -31,7 +31,7 @@ To request access, submit an [allowlisting request](https://forms.monday.com/for
 {: faq}
 {: #faq-sdp-allowlist}
 
-The `sdp` profile is available to allowlisted accounts only. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or Terraform. Existing `sdp` volumes are not impacted. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The `sdp` profile is available to allowlisted accounts only. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not impacted. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
 
 ## What functions are supported in this release of the `sdp` profile?
 {: faq}
@@ -299,7 +299,7 @@ When you delete a {{site.data.keyword.block_storage_is_short}} volume, your data
 {: faq}
 {: #faq-block-storage-nist}
 
-IBM guarantees that your data is inaccessible on the physical disk and is eventually [eradicated](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication). If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your volumes. For more information, see the [NIST 800-88 Guidelines for Media Sanitation](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
+IBM guarantees that your data is inaccessible on the physical disk and is eventually [eradicated](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication). If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see the [NIST 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
 
 ## What rules apply to volume names and can I rename a volume later on?
 {: faq}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, gpu, accelerated, b300, blackwell, gen 4
 
@@ -44,7 +44,7 @@ The Blackwell-based Accelerated virtual server profiles are built atop the NVIDI
 ### Availability
 {: #nvidia-b300-availability}
 
-Status: Select Availability
+Status: Select availability
 
 The following table lists the available regions and universal zones for the NVIDIA B300 accelerated virtual server profiles.
 

@@ -1,8 +1,8 @@
 ---
 
 copyright:
-  years: 2020, 2025
-lastupdated: "2025-03-11"
+  years: 2020, 2026
+lastupdated: "2026-12-11"
 
 keywords: Veeam license, order license, virtual private cloud, instance backup
 
@@ -21,7 +21,7 @@ You can order a Veeam license for the use of Veeam Agent and Veeam Backup and Re
 ## Ordering Veeam stand-alone licenses from the IBM Cloud console
 {: #ordering-veeam-license-procedure}
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> VMware > Licenses**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> VMware > Licenses**.
 1. On the **Licenses** page, scroll to the **Veeam licenses** section, and click **Create new**.
 1. Complete the fields with the required information.
 1. Apply your promo code if you have one.

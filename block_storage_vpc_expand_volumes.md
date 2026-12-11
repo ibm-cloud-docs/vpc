@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage, boot volume, data volume, volume, data storage, virtual server instance, instance, expandable volume
 
@@ -136,7 +136,7 @@ Limitations for resizing boot and data volumes apply in this release.
 ## Expanding data volumes
 {: #expanding-data-volumes}
 
-You can increase the capacity of data volumes after you provisioned them in the console, from the CLI, with the API, or Terraform. First-generation data volumes must be attached to a running virtual server instance before you increase the capacity. Capacity of second-generation block volumes can be increased even when they are unattached.
+You can increase the capacity of data volumes after you provisioned them in the console, from the CLI, with the API, or with Terraform. First-generation data volumes must be attached to a running virtual server instance before you increase the capacity. Capacity of second-generation block volumes can be increased even when they are unattached.
 
 You can't decrease volume capacity. However, if your requirements change, you can expand the same volume again up to the maximum capacity that's available for its profile.
 
@@ -148,7 +148,7 @@ The maximum size that you can expand to is based on the selected profile. You ca
 
 Follow these steps to expand volume capacity:
 
-1. Go to the list of Block Storage volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**. By default, Block Storage volumes display for all resource groups in your region.
+1. Go to the list of Block Storage volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**. By default, Block Storage volumes display for all resource groups in your region.
 
 1. In the list of all **Block Storage for VPC volumes**, click the name of the volume you want to expand to see the volume details.
 
@@ -271,7 +271,7 @@ For more information about the arguments and attributes, see [ibm_is_volume](htt
 ## Expanding boot volumes
 {: #resize-boot-volumes}
 
-By default, boot volumes are generated with 100 GB capacity. The maximum capacity of a boot volume is 250 GB when you're using a first-generation volume profile, or up to 2,000 GB for allowlisted accounts. When you're using the `sdp` profile, the boot capacity can be increased up to 32,000 GB. You can increase the capacity of your boot volumes during and after instance provisioning in the console, from the CLI, with the API, or Terraform. For first-generation boot volumes, you can increase the capacity when the volumes are attached to a running virtual server instance. The capacity of second-generation boot volumes can be increased even if the volumes are not attached to a running instance. The steps for increasing the capacity are the same for all volume profiles.
+By default, boot volumes are generated with 100 GB capacity. The maximum capacity of a boot volume is 250 GB when you're using a first-generation volume profile, or up to 2,000 GB for allowlisted accounts. When you're using the `sdp` profile, the boot capacity can be increased up to 32,000 GB. You can increase the capacity of your boot volumes during and after instance provisioning in the console, from the CLI, with the API, or with Terraform. For first-generation boot volumes, you can increase the capacity when the volumes are attached to a running virtual server instance. The capacity of second-generation boot volumes can be increased even if the volumes are not attached to a running instance. The steps for increasing the capacity are the same for all volume profiles.
 
 ### Expand boot volume capacity in the console
 {: #resize-vpc-boot-volumes-ui}
@@ -291,7 +291,7 @@ You can also specify a larger boot volume capacity when you create an instance t
 
 For an existing instance, you can increase its boot volume capacity by selecting it from the list of Block Storage volumes.
 
-1. Go to the list of Block Storage volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+1. Go to the list of Block Storage volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 
 2. Select a boot volume from the list of volumes. The attachment type is _boot_.
 

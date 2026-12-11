@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-11"
 
 keywords: vsi, virtual server, virtual server instances, profile, profiles, gpu, accelerated, h100, h200, l4, l40s
 
@@ -41,7 +41,7 @@ The Intel Gaudi 3 accelerated virtual server profiles are built atop 128 GB OAM-
 ### Availability
 {: #gaudi-3-availability}
 
-Status: Select Availability
+Status: Select availability
 
 The following table lists the available regions and universal zones for the Intel Gaudi 3 accelerated virtual server profiles.
 
@@ -143,7 +143,7 @@ cluster throughput of 3.2 Tbps. The solution also provides RoCEv2 to support RDM
 #### NVIDIA H100 SXM5 (80 GB)
 {: #hopper-hgx-availability-H100}
 
-Status: Select Availability
+Status: Select availability
 
 The following table lists the available regions and universal zones for the Hopper-based Accelerated virtual server profiles are built atop NVIDIA H100 accelerators.
 
@@ -166,7 +166,7 @@ For more information about regions and universal zones, see [Regions](/docs/over
 #### NVIDIA H200 SXM5 (141 GB)
 {: #hopper-hgx-availability-H200}
 
-Status: Select Availability
+Status: Select availability
 
 The following table lists the available regions and universal zones for the Hopper-based Accelerated virtual server profiles are built atop NVIDIA H200 accelerators.
 
@@ -462,7 +462,7 @@ Scalable processors.
 ### Availability
 {: #a100-availability}
 
-Status: Select Availability
+Status: Select availability
 
 The following list is the available regions for the A100 profiles are built atop NVIDIA A100 80 GB accelerators.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-04-16"
+lastupdated: "2026-12-11"
 
 keywords: VPN server, faq, faqs, frequently asked questions, vpn, VPN
 
@@ -149,7 +149,7 @@ You cannot delete a security group if any VPN servers are present.
 
 Follow the steps:
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> **Network** > VPNs**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> **Network** > VPNs**.
 1. Click **Client-to-site servers**, and click the name of the VPN server that you want to update.
 1. In VPN server details, click **Edit** and select **Split Tunnel** in the Tunnel mode menu.
 1. Enter the specific IP addresses or address ranges of the networks that you want to access through the VPN.

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-08"
+lastupdated: "2026-12-11"
 
 keywords: block storage for VPC, File Storage for VPC, Snapshots for VPC, Backup for VPC, block storage, file storage, snapshots, backup
 
@@ -62,7 +62,7 @@ You can create, list, view details, and manage snapshots in the console, from th
 
 You can copy the snapshot to another region and use it to provision new volumes in that region, as a BCDR measure or geographic expansion.
 
-You can also share a snapshot with another account and allow the other account to create volumes with the snapshot. To do so, set up cross-account authorization in {{site.data.keyword.iamshort}}, and share the CRN of the snapshot with the other account. The other account's authorized storage administrator can use the CRN to create a volume in the console, from the CLI, with the API, or Terraform.
+You can also share a snapshot with another account and allow the other account to create volumes with the snapshot. To do so, set up cross-account authorization in {{site.data.keyword.iamshort}}, and share the CRN of the snapshot with the other account. The other account's authorized storage administrator can use the CRN to create a volume in the console, from the CLI, with the API, or with Terraform.
 
 Snapshots are independent of the source block storage volumes. You can delete the original volume and the snapshot persists. However, you cannot delete a snapshot that is being used to hydrate a newly restored storage volume.
 
@@ -139,7 +139,7 @@ For more information, see [About {{site.data.keyword.filestorage_vpc_short}}](/d
 ## {{site.data.keyword.filestorage_vpc_short}} snapshots
 {: #vpc-fs-snapshots-overview}
 
-{{site.data.keyword.filestorage_vpc_short}} snapshot is a point-in-time copy of your file share that you create manually in the console, from the CLI, with the API, or Terraform. The initial snapshot is a full copy of the share. Subsequent snapshots of the same share are incremental; only those changes are captured that occurred since the last snapshot was taken. Snapshots inherit encryption from the source share.
+{{site.data.keyword.filestorage_vpc_short}} snapshot is a point-in-time copy of your file share that you create manually in the console, from the CLI, with the API, or with Terraform. The initial snapshot is a full copy of the share. Subsequent snapshots of the same share are incremental; only those changes are captured that occurred since the last snapshot was taken. Snapshots inherit encryption from the source share.
 
 You can create, list, view details, and manage snapshots in the console, from the CLI, and with the API or Terraform. You can use the snapshot to create another file share or to retrieve previous versions of files that are stored in the share.
 
@@ -163,7 +163,7 @@ The {{site.data.keyword.cloud}} provides the means to create backup copies of yo
 
 The user-defined tags can be added to block storage volumes, file shares, and virtual server instances. When tags match, the backup policy is applied to the resources, and backup snapshots of the data are created based on the backup plan. You can set your own retention schedule to automatically delete older backups. This way, you can control how much space is used and how long backup snapshots are retained. By using Backup for VPC service, you can prevent data loss, manage risk, and improve data compliance.
 
-Backup jobs that create or delete backup snapshots run according to the backup plan and the retention policy. You can view the status of the backup jobs in the console, from the CLI, with the API, or Terraform. If a job fails, the health status code shows the reason for the failure. You can also set up a connection to {{site.data.keyword.en_short}} and receive notifications to your preferred destinations.
+Backup jobs that create or delete backup snapshots run according to the backup plan and the retention policy. You can view the status of the backup jobs in the console, from the CLI, with the API, or with Terraform. If a job fails, the health status code shows the reason for the failure. You can also set up a connection to {{site.data.keyword.en_short}} and receive notifications to your preferred destinations.
 
 For more information, see [About Backup for VPC](/docs/vpc?topic=vpc-backup-service-about).
 

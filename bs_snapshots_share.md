@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, Block Storage snapshots, share snapshots, cross-account, service-to-service authorization
 
@@ -24,7 +24,7 @@ You can share snapshots with other {{site.data.keyword.cloud_notm}} accounts by 
 
 You can share a snapshot with another account in the console.
 
-1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Snapshots**.
+1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Snapshots**.
 2. From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions"), select **Share snapshot**.
 3. Enter the account ID of the account that you want to share the snapshot with.
 4. Click **Create a custom IAM authorization**.
@@ -35,7 +35,7 @@ Alternatively, you can create a service-to-service authorization through the **M
 {: #snapshots-vpc-s2s-update-ui}
 {: ui}
 
-1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Snapshots**.
+1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Snapshots**.
 2. From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions"), select **Manage share permission**.
 3. The side-panel displays the list of accounts that you shared your snapshot with.
 

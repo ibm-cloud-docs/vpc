@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-08-27"
+lastupdated: "2026-12-11"
 
 keywords: consistency group, snapshots, backups, instance snapshot, instance backup, rename consistency group, delete member snapshots
 
@@ -31,7 +31,7 @@ Consider [migrating](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration) you
 {: #update-consistencygroup-ui}
 {: ui}
 
-1. Go to the list of snapshot consistency groups. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage Snapshots**.
+1. Go to the list of snapshot consistency groups. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage Snapshots**.
 1. On the Consistency groups tab, click the name of a group on the list to display the consistency group details.
 1. You can change the following attributes:
    * To change the name on the group, click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") and enter the new name.

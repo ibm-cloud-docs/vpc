@@ -2,7 +2,7 @@
 
 copyright:
  years: 2022, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-11"
 
 keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, backup snapshots, block storage volumes, file shares, data protection
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Use {{site.data.keyword.cloud}} Backup for VPC to automate backup creation and retention for block storage volumes and file shares, and improve data compliance.
 {: shortdesc}
 
-By using this service, you can make sure that your data is backed up regularly, and you can retain the backups while you need them. You can create and manage backup policies and plans in the console, from the CLI, with the API, or Terraform.
+By using this service, you can make sure that your data is backed up regularly, and you can retain the backups while you need them. You can create and manage backup policies and plans in the console, from the CLI, with the API, or with Terraform.
 
 Backups and snapshot services are different than a [disaster recovery (DR)](#x2113280){: term} solution, where your data is continually backed up with automatic failover. Restoring a volume or a share from a backup or a snapshot is a manual operation that takes time. If you require a higher level of service for disaster recovery, see IBM's [Cloud disaster recovery solutions](https://www.ibm.com/solutions/disaster-recovery).
 {: important}
@@ -52,7 +52,7 @@ You must set a retention period for your backups. It can be based on the number 
 
 When the backup is triggered at the scheduled interval, a backup copy is created of your volume by the [Snapshot for VPC](/docs/vpc?topic=vpc-snapshots-vpc-about) service. When the first backup snapshot is taken, the entire contents of the volume are copied and retained in a regional storage repository. Subsequent backups of the same volume capture the changes that occurred since the previous backup. You can take up to 750 backups of a first-generation volume. Second-generation volumes have a backup snapshot limit of 512.
 
-Backup jobs that create or delete backup snapshots run according to the backup plan and the retention policy. You can [view the status of the backup jobs](/docs/vpc?topic=vpc-backup-view-policy-jobs) in the console, from the CLI, with the API, or Terraform. If a job fails, the health status code shows the reason for the failure. You can also set up a connection to {{site.data.keyword.en_short}} and receive notifications to your preferred destinations.
+Backup jobs that create or delete backup snapshots run according to the backup plan and the retention policy. You can [view the status of the backup jobs](/docs/vpc?topic=vpc-backup-view-policy-jobs) in the console, from the CLI, with the API, or with Terraform. If a job fails, the health status code shows the reason for the failure. You can also set up a connection to {{site.data.keyword.en_short}} and receive notifications to your preferred destinations.
 
 Block storage backups, like block storage snapshots, have a lifecycle that is independent from the source {{site.data.keyword.block_storage_is_short}} volume. File storage backups, like file share snapshots, coexist with their parent file shares and their lifecycles are tied together. If a file share is deleted, its snapshots and backups are automatically deleted, too.
 

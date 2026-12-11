@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-11"
 
 keywords:
 
@@ -25,7 +25,7 @@ The instance template defines the details of the virtual server instances that a
 
 To create an instance template, complete the following steps.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click **Navigation menu** icon![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance templates**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click **Navigation menu** icon![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../../icons/vpc.svg) **> Compute > Instance templates**.
 2. Click **New instance template** and enter the information that is in Table 1.
 3. Click **Create instance template** when the information is complete.
 

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-11"
 
 keywords: file share, file storage, rename share, increase size, adjust IOPS, mount target
 
@@ -55,7 +55,7 @@ Snapshots are supported only for shares that have *security group* as their acce
 
 2. Provide a new name for the file share.
 
-Valid file share names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
+Valid file share names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
 
 ### Renaming a mount target of a file share in the console
 {: #rename-mount-target-ui}
@@ -65,7 +65,7 @@ Valid file share names can include a combination of lowercase alpha-numeric char
 3. Select **Rename**.
 4. Enter a new name and click **Rename**.
 
-Valid mount target names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
+Valid mount target names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
 
 ### Updating a file share profile in the console
 {: #fs-update-profile-ui}
@@ -180,7 +180,7 @@ Snapshots are supported only for shares that have *security group* as their acce
    ```
    {: screen}
 
-Valid file share names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
+Valid file share names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
 {: important}
 
 For more information about the command options, see [`ibmcloud is share-update`](/docs/vpc?topic=vpc-vpc-reference#share-update).
@@ -210,7 +210,7 @@ For more information about the command options, see [`ibmcloud is share-update`]
    ```
    {: screen}
 
-Valid mount target names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
+Valid mount target names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
 
 For more information about the command options, see [`ibmcloud is share-mount-target-update`](/docs/vpc?topic=vpc-vpc-reference#share-mount-target-update).
 
@@ -405,7 +405,7 @@ A successful response looks like the following example.
 ```
 {: codeblock}
 
-Valid file share names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
+Valid file share names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
 
 ### Renaming a mount target of a file share with the API
 {: #rename-mount-target-api}
@@ -444,7 +444,7 @@ A successful response looks like the following example.
 ```
 {: codeblock}
 
-Valid mount target names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
+Valid mount target names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Mount target names must begin with a lowercase letter.
 
 ### Updating a file share profile with the API
 {: #fs-update-profile-api}
@@ -506,7 +506,7 @@ resource "ibm_is_share" "example" {
 ```
 {: codeblock}
 
-Valid named for file share and mount target can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
+Valid names for file share and mount target can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. File share names must begin with a lowercase letter.
 {: important}
 
 Some attributes, such as profile, allowed transit encryption modes, and encryption at rest, are not editable for accessor shares.
@@ -556,7 +556,7 @@ You can manage your tags in the {{site.data.keyword.cloud_notm}} with the [Globa
 
 You can add user tags to a file share in the console.
 
-1. Go to the list of file shares. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > File storage shares**.
+1. Go to the list of file shares. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > File storage shares**.
 2. Select a file share to view its details.
 3. On the file share details page, user tags appear next to the file share name. Click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to edit tags.
 4. In the **Edit tags** window, type a tag in the User tags text box.
@@ -1009,7 +1009,7 @@ Before you delete a file share, make sure that it is [unmounted](#fs-mount-unmou
 ### Sanitizing your data before you delete a file share
 {: #file-storage-sanitization}
 
-When you delete a file share, IBM guarantees that your data is inaccessible on the physical disk and is eventually eradicated. If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitation procedures before you delete your file shares. For more information, see the [NIST 800-88 Guidelines for Media Sanitation](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
+When you delete a file share, IBM guarantees that your data is inaccessible on the physical disk and is eventually eradicated. If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your file shares. For more information, see the [NIST 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
 
 Sanitizing the file share before deletion ensures that residual data on the physical disk cannot be discovered or reconstructed, even if the media were to be obtained outside of IBM's control.
 

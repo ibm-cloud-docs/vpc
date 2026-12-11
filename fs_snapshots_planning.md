@@ -2,7 +2,7 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-09-10"
+lastupdated: "2026-12-11"
 
 keywords:
 
@@ -36,7 +36,7 @@ Consider the following topics and prerequisites before you create snapshots.
 ## Naming snapshots
 {: #fs-snapshots-naming}
 
-Share snapshot names must be unique at the share level. Snapshot names adhere to the same requirements as share names. Valid names can include a combination of lowercase alpha-numeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Snapshot names must begin with a lowercase letter and must be unique across the VPC. The UI provides name checking as a convenience. For example, if you end a snapshot name with a hyphen (-), the console notifies you of the error.
+Share snapshot names must be unique at the share level. Snapshot names adhere to the same requirements as share names. Valid names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Snapshot names must begin with a lowercase letter and must be unique across the VPC. The UI provides name checking as a convenience. For example, if you end a snapshot name with a hyphen (-), the console notifies you of the error.
 
 ## Next Steps
 {: #fs-snapshots-planning-next-steps}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-24"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, Block Storage snapshots, rename snapshots, update snapshots
 
@@ -26,7 +26,7 @@ For information about snapshot naming conventions, see [Naming snapshots](/docs/
 
 Use the following steps to rename a snapshot in the console.
 
-1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Snapshots**.
+1. Go to the list of snapshots. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Snapshots**.
 2. Click the name of a snapshot from the list.
 3. Click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit").
 4. Provide a [new name](/docs/vpc?topic=vpc-snapshots-vpc-planning#snapshots-vpc-naming) for the snapshot, save, and confirm your changes.

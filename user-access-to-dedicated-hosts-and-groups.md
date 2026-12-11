@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-08-14"
+lastupdated: "2026-12-11"
 
 keywords: dedicated host, dedicated hosts, dedicated host group, access, user access,
 
@@ -81,7 +81,7 @@ When you create a dedicated host, you assign it to a resource group. As part of 
 
 Complete the following steps to create a dedicated host and dedicated host group in their respective resource groups: *Admin resources* and *Users resources*.
 
-1. Click the **menu icon** ![menu icon](../icons/icon_hamburger.svg) > **Infrastructure**.
+1. Click the **menu icon** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") > **Infrastructure**.
 1. From the *VPC Infrastructure* page, click **Dedicated hosts** > **Create**.
 1. Give the dedicated host a unique name such as *Example Dedicated Host*.
 1. Change the selected resource group from *Default* to *Admin resources*.

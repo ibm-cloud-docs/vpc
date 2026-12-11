@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-10"
 
 keywords: Block Storage for VPC, cross-account authorization, shared snapshot, shared encryption key
 
@@ -381,7 +381,6 @@ For more information about the arguments and attributes, see the [Terraform docu
    }
    ```
    {: screen}
-
 
    The `provider` argument refers to the provider alias (in our example, `ibm.team_account`). That alias must be configured with the `ibmcloud_api_key` of the account that owns the snapshot because the authorization is created in that account. The `VOLUME-ACCOUNT-ID` is the account that restores the volume.
 

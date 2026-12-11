@@ -2,7 +2,7 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-10-06"
+lastupdated: "2026-12-11"
 
 keywords: Block Storage, volume migration, volume jobs, storage generations, volume conversion
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Migrate {{site.data.keyword.block_storage_is_short}} volumes from first-generation profiles ([tiered](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#tiers) or [custom](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#custom)) to the [second-generation `sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles&interface=ui#defined-performance-profile). Customize IOPS and bandwidth during migration while maintaining data integrity and minimizing downtime.
 {: shortdesc}
 
-[Select availability]{: tag-green} The `sdp` profile is available to allowlisted accounts only. Customers not on the allowlist cannot initiate a migration to `sdp` in the console, from the CLI, with the API, or Terraform. Existing `sdp` volumes are not impacted. For more information, see [About {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-block-storage-about#block-storage-sdp-intro).
+[Select availability]{: tag-green} The `sdp` profile is available to allowlisted accounts only. Customers not on the allowlist cannot initiate a migration to `sdp` in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not impacted. For more information, see [About {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-block-storage-about#block-storage-sdp-intro).
 
 When you create a migration job, you can customize the IOPS and bandwidth limits. If you don’t specify these values, the system applies the default values of the profile.
 
@@ -54,7 +54,7 @@ If you are not satisfied with the migrated volume’s performance or features, c
 
 You can migrate your storage volume to the [`sdp` profile](/docs/vpc?topic=vpc-block-storage-profiles#defined-performance-profile) by selecting **Migrate volume** from the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") in the Block storage volumes for VPC list.
 
-1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 1. Select the volume that you want to migrate from the list. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") and click **Migrate volume**.
 
    Volume migration is only generally available for first-generation volumes. For second‑generation volumes, the **Migrate volume** option is visible only to accounts with special access.
@@ -188,7 +188,7 @@ The volume job starts in `queued` status, then moves into `running` state, then 
 
 You can check the status and progress of the volume migration in the console.
 
-1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 1. From the list, click the name of the volume that you started to migrate.
 1. Click the Volume jobs tab to display the list of jobs that are associated with the volume.
 1. Click the migration job that is in progress to see the status and estimated completion time.
@@ -419,7 +419,7 @@ Import the list of volume jobs that belong to a volume as a read-only data sourc
 
 While the migration job is running, you can also update the volume job's name if you want to.
 
-1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 1. From the list, click the name of the volume that you started to migrate.
 1. Click the Volume jobs tab to display the list of jobs that are associated with the volume.
 1. Select the job that you want to update. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Rename**.
@@ -519,7 +519,7 @@ While the migration job is running, you can also update the volume job's name if
 
 You can cancel a migration job if it’s still within the migrating phase in the `queued` or `running`.
 
-1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage volumes**.
+1. Go to the list of {{site.data.keyword.block_storage_is_short}} volumes. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage volumes**.
 1. From the list, click the name of the volume that you started to migrate.
 1. Click the Volume jobs tab to display the list of jobs that are associated with the volume.
 1. Select the job that you want to update. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Cancel migration**.

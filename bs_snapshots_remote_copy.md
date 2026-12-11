@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-10-14"
+lastupdated: "2026-12-11"
 
 keywords: snapshots, Block Storage snapshots, remote copy, cross-regional copy, regional copy
 
@@ -24,7 +24,7 @@ You can create cross-regional copies of your snapshots to store them in differen
 
 Use the following steps to create cross-regional copies of snapshots from the Snapshots for VPC list or from the snapshot details page.
 
-1. In the console, click the **Navigation menu** icon ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Block Storage snapshots**.
+1. In the console, click the **Navigation menu** icon ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Block Storage snapshots**.
 2. In the list of snapshots, find the snapshot that you want to duplicate in another region. Make sure that the snapshot is in Stable status.
 3. Click the Actions menu ![Actions icon](../icons/action-menu-icon.svg "Actions") and select **Copy snapshot**.
 4. Select the region where you want to create the copy.
@@ -44,7 +44,7 @@ Snapshot copies in a remote region are independent from the parent snapshot and 
 
 Use the following steps to delete a remote region copy in the console.
 
-1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![menu icon](../icons/icon_hamburger.svg) **> Infrastructure** ![VPC icon](../icons/vpc.svg) **> Storage > Snapshots**.
+1. In the [{{site.data.keyword.cloud_notm}} console](/login){: external}, go to the **menu** ![Navigation menu icon](../icons/icon_hamburger.svg "Menu") **> Infrastructure** ![VPC icon](../icons/vpc.svg "Infrastructure") **> Storage > Snapshots**.
 2. Click the **Actions** icon ![Actions icon](../icons/action-menu-icon.svg "Actions") in the row of the snapshot that you want to delete.
 3. Select **Delete**.
 4. Confirm the deletion and click **Delete**.
