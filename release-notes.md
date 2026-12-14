@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-14"
 
 keywords:
 
@@ -24,6 +24,21 @@ For more information about changes to the {{site.data.keyword.vpc_short}} API, s
 
 For more information about changes to the {{site.data.keyword.vpc_short}} command-line interface (CLI), see [{{site.data.keyword.vpc_short}} CLI release notes](/docs/vpc?topic=vpc-vpc-cli-rn).
 
+## December 2026
+{: #vpc-dec26}
+
+### 14 December 2026
+{: #vpc-dec1426}
+{: release-note}
+
+Security and bug fixes for IBM Hyper Protect Virtual Servers
+:   This release includes important security fixes and bug fixes that improve system stability.
+
+IBM Hyper Protect Container Runtime image `ibm-hyper-protect-container-runtime-1-0-s390x-31` updates
+:   For the IBM Hyper Protect Container Runtime image version `ibm-hyper-protect-container-runtime-1-0-s390x-31`, new certificates are available.
+   - [Attestation certificate](/docs/vpc?topic=vpc-about-attestation)
+   - [Encryption certificate](/docs/vpc?topic=vpc-about-contract_se#hpcr_contract_encrypt)
+   - [Intermediate certificate](/docs/vpc?topic=vpc-cert_validate#download_cert)
 
 ### 08 December 2026
 {: #vpc-dec0826}
@@ -31,6 +46,7 @@ For more information about changes to the {{site.data.keyword.vpc_short}} comman
 
 Flex profile reservations available for large profiles
 :   You can now provision reservations for general purpose Flex profiles that support 96 vCPU and 128 vCPU in all regions. For more information, see [About Reservations for VPC](/docs/vpc?topic=vpc-about-reserved-virtual-servers-vpc#reserved-virtual-servers-vpc-supported-profiles).
+
 
 ## November 2026
 {: #vpc-nov26}
