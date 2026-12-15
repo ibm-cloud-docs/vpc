@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-15"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -68,7 +68,7 @@ By default, boot volumes are deleted when you delete an instance. You can change
 
 You can create data volumes as stand-alone volumes or when you provision an instance. Stand-alone volumes exist in an unattached state until you attach the volume to an instance. When you create a data volume as part of instance provisioning, the volume is automatically attached to the instance.
 
-Data volumes are encrypted by default with IBM-managed encryption. You can also encrypt data volumes by using your own root keys. You can use {{site.data.keyword.hpvs}} or {{site.data.keyword.keymanagementservicefull_notm}} as your key management service.
+Data volumes are encrypted by default with IBM-managed encryption. You can also encrypt data volumes by using your own root keys. You can use {{site.data.keyword.keymanagementservicefull_notm}} or the deprecated {{site.data.keyword.hscrypto}} as your key management service.
 
 {{site.data.keyword.block_storage_is_short}} data volumes can be attached to any available instance in your zone, based on your customer account and permissions, and within [certain limits](/docs/vpc?topic=vpc-attaching-block-storage#vol-attach-limits).
 
