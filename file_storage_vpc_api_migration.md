@@ -4,7 +4,7 @@ copyright:
     years: 2025, 2026
 lastupdated: "2025-07-22"
 
-keywords: storage, File Storage, VPC, API, virtual private cloud, support
+keywords: storage, File Storage, VPC, API, virtual private cloud, support, API version 2025-07-22, transit encryption, IPsec, regional file share
 
 subcollection: vpc
 

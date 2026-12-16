@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
 keywords: file share, file storage, replication, replica, size increase, capacity, encryption, BYOK, security group
 
@@ -203,7 +203,7 @@ Yes. When you create a file share, the access control mode defaults to Security 
 {: faq}
 {: #faq-fs-sec-5}
 
-Yes. You can use IAM authorization policies to allow another account to mount your file share and access its contents. For more information, see [Sharing file share data between accounts and services](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=cli#fs-cross-account-mount).
+Yes. You can use {{site.data.keyword.iamshort}} (IAM) authorization policies to allow another account to mount your file share and access its contents. For more information, see [Sharing file share data between accounts and services](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=cli#fs-cross-account-mount).
 
 ### What is an accessor share?
 {: faq}

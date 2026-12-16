@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, sysdig, platform metrics
+keywords: file share, file storage, sysdig, platform metrics, monitoring, IOPS, throughput, capacity
 
 subcollection: vpc
 

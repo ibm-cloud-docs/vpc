@@ -2,9 +2,9 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-12-01"
+lastupdated: "2026-12-16"
 
-keywords: share, capacity, Block Storage
+keywords: file share, file storage, share count limit, capacity limit, increase limit, support case, dp2 profile, rfs profile
 
 subcollection: vpc
 

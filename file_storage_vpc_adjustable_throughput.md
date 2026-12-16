@@ -2,9 +2,9 @@
 
 copyright:
   years: 2025, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, regional, file storage, bandwidth, bandwidth
+keywords: file share, regional, file storage, bandwidth, bandwidth limit, adjust bandwidth, throughput, rfs profile
 
 subcollection: vpc
 

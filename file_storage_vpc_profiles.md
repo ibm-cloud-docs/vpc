@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-16"
 
-keywords: file storage, file share, performance, IOPS, block size, capacity, range
+keywords: file storage, file share, performance, IOPS, block size, capacity, range, dp2 profile, rfs profile, zonal, regional
 
 subcollection: vpc
 
@@ -23,7 +23,7 @@ subcollection: vpc
 
 When you [create a file share](/docs/vpc?topic=vpc-file-storage-create), you select the share size and IOPS performance that is available, based on a file storage profile. Currently, all file shares are created based on the high-performance [dp2](#dp2-profile) profile.
 
-[Select availability]{: tag-green} Customers with special access to preview the new regional file share offering can use the **rfs** profile to create file shares with regional availability and adjustable bandwidth values.
+[Select availability]{: tag-green} Customers with special access to preview the new regional file share offering can use the `rfs` profile to create file shares with regional availability and adjustable bandwidth values.
 
 File shares that were created during the beta and limited availability phases of zonal file shares, with either [tiered](#fs-tiers) profiles or the [custom](#fs-custom) profile can continue to operate based on those profiles until 06 May 2027. You can also update these file shares to use the `dp2` profile or switch to another previous generation profile. However, previous profiles are not supported for creating new file shares. These profiles do not support newer features such as encryption-in-transit, cross-zone mounting, cross-account sharing, and snapshots.
 

@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: VPC File Storage, file for VPC, NSF, replica, file share, replication, schedule
+keywords: VPC File Storage, file for VPC, NFS, replica, file share, replication, schedule, replication sync, remove replication, delete replica
 
 subcollection: vpc
 

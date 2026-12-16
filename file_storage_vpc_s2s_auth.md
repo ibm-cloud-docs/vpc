@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-16"
 
-keywords: Backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data
+keywords: file share, file storage, service-to-service authorization, IAM, authorization policy, customer-managed encryption, Key Protect, cross-region replication, cross-account access
 
 subcollection: vpc
 
@@ -20,7 +20,7 @@ Establish IAM service-to-service authorizations for {{site.data.keyword.filestor
 
 You can use the {{site.data.keyword.iamshort}} (IAM) to create or remove an authorization that grants one service access to another service.
 
-## Overview
+## How service-to-service authorizations work for {{site.data.keyword.filestorage_vpc_short}}
 {: #file-s2s-auth-overview}
 
 In an authorization, the source service is the service that is granted access to the target service. The roles that you select define the level of access for the source service. The target service is the service that you are granting permission to be accessed by the source service based on the roles that you assign. Generally, a source service can be in the same account where the authorization is created or in another account. The target service is always in the account where the authorization is created.

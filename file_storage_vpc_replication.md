@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-09-17"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, replication, replica,
+keywords: file share, file storage, replication, replica, disaster recovery, cross-zone replication, cross-region replication, replication schedule, read-only replica
 
 subcollection: vpc
 
@@ -102,7 +102,7 @@ You can use replication to address disaster recovery concerns. The replication a
    If you want to set up replication between different regions, you need to [establish service-to-service authorizations](/docs/vpc?topic=vpc-file-s2s-auth) between the file services of the two VPCs first. 
    {: requirement}
 
-   If you want to create a replica share in a different region where you use a different KMS solution, [establish service-to-service authorizations](/docs/vpc?topic=vpc-file-s2s-auth) between the file service and the target KMS.
+   If you want to create a replica share in a different region where you use a different key management service (KMS) solution, [establish service-to-service authorizations](/docs/vpc?topic=vpc-file-s2s-auth) between the file service and the target KMS.
    {: requirement}
 
 2. Verify that the replication is working by checking the replication status and the [replication sync information](/docs/vpc?topic=vpc-file-storage-manage-replication#fs-repl-syncinfo). The system queries the last sync status every 15 minutes.

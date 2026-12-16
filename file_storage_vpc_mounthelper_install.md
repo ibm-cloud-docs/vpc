@@ -2,7 +2,7 @@
 
 copyright:
   years: 2023, 2026
-lastupdated: "2026-08-27"
+lastupdated: "2026-12-16"
 
 keywords: file share, Mount Helper, install, installation, download, build, update, uninstall
 
@@ -28,7 +28,7 @@ You must connect to your compute host:
 - [Connect to your bare metal server](/docs/vpc?topic=vpc-connect-to-ESXi-bare-metal-servers).
 - If you want to access the file shares from IBM {{site.data.keyword.powerSys_notm}} instances, you must use a network path through a load balancer. For more information, see the following tutorial: [Accessing File Storage for VPC shares from IBM Power Virtual Server instances](/docs/sap?topic=sap-ha-nlb-rt-rfs-intro).
 
-If you want to mount a regional file share on an IBM Power VSI, download the installation package, and follow the steps of [Installing the Mount Helper to mount regional file shares](#install-MH-for-regional).
+If you want to mount a regional file share on an IBM {{site.data.keyword.powerSys_notm}} instance, download the installation package, and follow the steps of [Installing the Mount Helper to mount regional file shares](#install-MH-for-regional).
 {: note}
 
 ## Downloading the installation package
