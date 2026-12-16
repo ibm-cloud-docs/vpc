@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
 keywords: faqs, Block Storage for vpc, fast restore, multizone, instance, instance provisioning, volume management, volume deletion.
 
@@ -307,7 +307,7 @@ IBM guarantees that your data is inaccessible on the physical disk and is eventu
 
 Valid volume names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Volume names must begin with a lowercase letter and be unique across the entire VPC infrastructure.
 
-You can change the name of an existing volume in the console. For more information, see [Managing {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-managing-block-storage#rename).
+You can change the name of an existing volume in the console, from the CLI, with the API, or with Terraform. For more information, see [Managing {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-managing-block-storage#rename).
 
 ## Does the volume need to be pre-warmed to achieve the expected throughput?
 {: faq}

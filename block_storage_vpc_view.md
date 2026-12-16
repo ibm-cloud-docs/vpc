@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -15,7 +15,7 @@ subcollection: vpc
 # Viewing {{site.data.keyword.block_storage_is_short}} volumes
 {: #viewing-block-storage}
 
-View {{site.data.keyword.cloud_notm}} block storage volume details including capacity, IOPS, encryption status, and attachment information. List all volumes or view individual volume properties.
+View {{site.data.keyword.cloud_notm}} block storage volume details such as capacity, IOPS, encryption status, and attachment information. List all volumes or view individual volume properties.
 {: shortdesc}
 
 The `sdp` profile is available to select customers. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
@@ -47,7 +47,7 @@ Some columns are hidden by default. To show or hide columns, click the **Setting
 | Size | Size of the volume you specified, in GBs.|
 | Max IOPS | The maximum IOPS value for a predefined IOPS tier or the value you specified for custom IOPS. This column is hidden by default. |
 | Throughput | The allocated bandwidth of the volume, in Mbps. |
-| Attachment type | Data, for a secondary volume attached to an instance, boot when attached as a boot volume, or a dash (-) for an unattached volume.|
+| Attachment type | Data, for a volume that is attached to an instance, boot when it is attached as a boot volume, or a dash (-) for an unattached volume.|
 | Generation | The storage generation of the volume, either 1 or 2. This column is hidden by default. |
 | Encryption | Encryption with IBM-managed keys is enabled by default on all volumes. You can also use your own root keys in a {{site.data.keyword.keymanagementserviceshort}} instance to protect your data. For more information, see [Creating {{site.data.keyword.block_storage_is_short}} volumes with customer-managed encryption](/docs/vpc?topic=vpc-block-storage-vpc-encryption). |
 | Tags | Number of user tags that are applied to the volume. Click the number in this column to view or edit the tags in the new window. If no tags were applied to the volume, click **Add tags** and add them in the new window. User tags can associate the volume with a [backup policy](/docs/vpc?topic=vpc-backup-service-about) for creating backups of the volume. For more information, see [Adding user tags that are associated with a backup policy to a volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#add-user-tags-volumes-ui).
@@ -61,10 +61,10 @@ From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions
 - **Rename** - rename this volume.
 - **Attach to server** - attach an unattached volume to a virtual server instance. This action is available only when the volume is unattached. For more information, see [Attaching a volume to an instance](/docs/vpc?topic=vpc-attaching-block-storage).
 - **Detach from instance** - detach an attached volume from its virtual server instance. This action is available only when the volume is attached. For more information, see [Detaching a volume from a virtual server instance](/docs/vpc?topic=vpc-managing-block-storage#detach).
-- **Create snapshot** - create a snapshot of this volume. This action might be greyed out when unavailable. For more information, see [Creating a snapshot in the console](/docs/vpc?topic=vpc-snapshots-vpc-create&interface=ui#snapshots-vpc-create-ui).
-- **Create image** - create a custom image from a boot volume. This action might be greyed out when unavailable. For more information, see [Creating an image from a volume in the console](/docs/vpc?topic=vpc-create-ifv&interface=ui#create-image-from-volume-vpc-ui).
+- **Create snapshot** - create a snapshot of this volume. This action might be grayed out when unavailable. For more information, see [Creating a snapshot in the console](/docs/vpc?topic=vpc-snapshots-vpc-create&interface=ui#snapshots-vpc-create-ui).
+- **Create image** - create a custom image from a boot volume. This action might be grayed out when unavailable. For more information, see [Creating an image from a volume in the console](/docs/vpc?topic=vpc-create-ifv&interface=ui#create-image-from-volume-vpc-ui).
 - **Add tags** or **Edit tags** - add or edit user tags and access management tags on this volume. For more information, see [Working with tags](/docs/account?topic=account-tag).
-- **Delete** - delete this volume. This action is greyed out when the volume is attached to an instance. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#delete).
+- **Delete** - delete this volume. This action is grayed out when the volume is attached to an instance. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#delete).
 - **Migrate volume** - migrate this volume to a different profile or configuration. For more information, see [Migrating block storage volumes](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration).
 
 ### Viewing details of a {{site.data.keyword.block_storage_is_short}} volume
@@ -98,6 +98,7 @@ The page has 4 tabs. By default, the Overview tab is selected for volume details
 | Key | _Optional._ The name and copiable ID of the root key that is used to encrypt the passphrase, which secures a customer-managed encryption volume. |
 | Backup policies | The number of backup policies that are associated with the volume. Click the number link to go to the backup policies tab. |
 | Snapshots | The number of snapshots that were created of the volume. Click the number link to go to the Snapshots and Backups tab. |
+| Virtual server expression | _Boot volumes only._ The allowed-use expression that is evaluated when you provision a virtual server instance with the boot volume or with an image that is created from the boot volume. The default expression is `true`. Click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to edit the expression. You can edit the expression only when the volume is unattached. For more information, see [Updating allowed-use properties of boot volumes](/docs/vpc?topic=vpc-volumes-vpc-allowed-use&interface=ui#volume-update-allowed-use-ui). |
 | **Attached virtual server** | Volumes attached to a virtual server instance are listed here. Click **Attach** to select an instance to attach this volume. For more information, see [Attaching a volume to an instance](/docs/vpc?topic=vpc-attaching-block-storage). |
 | Status | This field tracks the overall lifecycle state of the volume, which ranges from volume creation to volume deletion. Attachment status, for example, is _attached_ when the volume is attached to an instance and _attaching_ when in progress. |
 | Name | Click the name of the virtual server instance to see instance details. |
@@ -108,7 +109,7 @@ The page has 4 tabs. By default, the Overview tab is selected for volume details
 From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions") on the volume details page, the following actions are available:
 - **View activity tracking** - view the activity tracking log for this volume.
 - **Create snapshot** - create a snapshot from an attached data volume or a boot volume. For more information, see [Creating a snapshot in the console](/docs/vpc?topic=vpc-snapshots-vpc-create&interface=ui#snapshots-vpc-create-ui).
-- **Create image** - create a custom image from a boot volume. This action is greyed out when unavailable. For more information, see [Creating an image from a volume in the console](/docs/vpc?topic=vpc-create-ifv&interface=ui#create-image-from-volume-vpc-ui).
+- **Create image** - create a custom image from a boot volume. This action is grayed out when unavailable. For more information, see [Creating an image from a volume in the console](/docs/vpc?topic=vpc-create-ifv&interface=ui#create-image-from-volume-vpc-ui).
 - **Expand volume** - increase the size of an attached volume in increments of 1 GB. For more information, see [Expanding block storage volume capacity](/docs/vpc?topic=vpc-expanding-block-storage-volumes).
 - **Edit IOPS profile** - change the performance characteristics of an attached data volume by increasing or decreasing IOPS by [editing the IOPS profile](/docs/vpc?topic=vpc-adjusting-volume-iops).
 - **Apply backup policy** - apply a backup policy to this volume. For more information, see [Applying backup policies to resources](/docs/vpc?topic=vpc-backup-use-policies&interface=ui).
@@ -141,7 +142,7 @@ Click the **Backup policies** tab. All policies that have the user tag that is a
    |-------|-------------|
    | Policy name | Click the policy name to go to that backup policy. |
    | Status | [Status of the backup policy](/docs/vpc?topic=vpc-backup-vpc-monitoring&interface=ui). |
-   | Last run time (Local) | The last scheduled run of the backup policy that created a backup, shown in local time. |
+   | Last run time (Local) | The last scheduled run of the backup policy that created a backup, it is shown in local time. |
    {: caption="Backup policies associated with a {{site.data.keyword.block_storage_is_short}} volume." caption-side="bottom"}
 
 You can click **Attach** to apply a new backup policy to this volume. In the side panel, select a backup policy from the menu, and select the policy tags to apply to the volume. You can also view the plan details that can help you decide whether to use that policy. If satisfied, click **Apply policy and tags**.
@@ -158,7 +159,7 @@ The **Volume jobs** tab on the volume details page lists the migration jobs that
    | Field | Description |
    |-------|-------------|
    | Job ID | The system-generated ID of the migration job. |
-   | Job status | The current status of the migration job. |
+   | Job status | The status of the migration job. |
    | Job started | The date and time when the migration job started. |
    | Job completed | The date and time when the migration job completed. |
    {: caption="Volume jobs associated with a {{site.data.keyword.block_storage_is_short}} volume." caption-side="bottom"}
@@ -272,11 +273,11 @@ In the example, the volume is attached to a virtual server instance, so the name
 
 For more information about available command options, see [`ibmcloud is volume`](/docs/cli?topic=cli-vpc-reference#volume-view).
 
-## Viewing software attachments of a volume with the CLI
+## Viewing software attachments of a volume from the CLI
 {: #ifv-view-volume-software-attachments-cli}
 {: cli}
 
-You can view the software attachments of a volume using the CLI.
+You can view the software attachments of a volume by using the CLI.
 
 - To list all software attachments for a volume, use [`ibmcloud is volume-software-attachments`](/docs/vpc?topic=vpc-vpc-reference#volume-software-attachments-list). The variable `VOLUME` is the ID or name of the volume.
 
@@ -638,7 +639,7 @@ A successful response provides details of the volume, including capacity and IOP
 {: #list-volume-software-attachments-api}
 {: api}
 
-You can programmatically view software attachments associated with a volume by calling the VPC API.
+You can programmatically view software attachments that are associated with a volume by calling the VPC API.
 
 - To list all software attachments for a volume, make a `GET /volumes/{volume_id}/software_attachments` request and specify the volume ID.
 
@@ -650,7 +651,7 @@ You can programmatically view software attachments associated with a volume by c
    {: pre}
 
 
-   For more information, see [List volume software attachments associated with a volume](/docs/apis/vpc/latest#list-volume-software-attachments) in the VPC API.
+   For more information, see [List volume software attachments that are associated with a volume](/docs/apis/vpc/latest#list-volume-software-attachments) in the VPC API.
 
 - To view the details of a specific software attachment for a volume, make a `GET /volumes/{volume_id}/software_attachments/{id}` request and specify the volume ID and the software attachment ID.
 

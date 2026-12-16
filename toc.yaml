@@ -795,8 +795,8 @@ toc:
               id: managing-block-volumes
               label: Managing block storage volumes
               topics:
-              - block_storage_vpc_view.md
               - block_storage_vpc_manage.md
+              - block_storage_vpc_view.md
               - block_storage_vpc_expand_volumes.md
               - block_storage_vpc_adjustable_iops.md
               - block_storage_vpc_adjustable_throughput.md

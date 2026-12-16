@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
 keywords: vpc, Block Storage, Block Storage for vpc, mounting storing, attaching Block Storage, vpc instance, data volumes
 
@@ -299,6 +299,47 @@ A successful response indicates that the volume is attached.
 {: screen}
 
 
+
+## Attaching a {{site.data.keyword.block_storage_is_short}} volume to a virtual server instance with Terraform
+{: #attaching-block-storage-terraform}
+{: terraform}
+
+To use Terraform, download the Terraform CLI and configure the {{site.data.keyword.cloud_notm}} Provider plug-in. For more information, see [Getting started with Terraform](/docs/ibm-cloud-provider-for-terraform?topic=ibm-cloud-provider-for-terraform-getting-started).
+{: requirement}
+
+VPC infrastructure services use a specific regional endpoint, which targets `us-south` by default. If your VPC is created in another region, make sure to target the appropriate region in the provider block in the `provider.tf` file.
+
+See the following example of targeting a region other than the default `us-south`.
+
+```terraform
+provider "ibm" {
+  region = "eu-de"
+}
+```
+{: screen}
+
+### Attaching a stand-alone volume with Terraform
+{: #attach-block-storage-terraform}
+
+To attach an existing volume to an instance, use the `ibm_is_instance_volume_attachment` resource and specify the instance and the volume. The following example attaches the volume `ibm_is_volume.example` to the instance `ibm_is_instance.example`. When applied, the volume is attached.
+
+```terraform
+resource "ibm_is_instance_volume_attachment" "example" {
+  instance = ibm_is_instance.example.id
+
+  name   = "example-vol-att"
+  volume = ibm_is_volume.example.id
+
+  delete_volume_on_attachment_delete = false
+  delete_volume_on_instance_delete   = false
+}
+```
+{: codeblock}
+
+If you want to detach and transfer the volume to another server in the future, keep `delete_volume_on_attachment_delete = false` as it is. Otherwise the volume is deleted when the attachment is deleted.
+{: tip}
+
+For more information about the arguments and attributes, see [ibm_is_instance_volume_attachment](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/is_instance_volume_attachment){: external}.
 
 ## Next steps
 {: #next-step-attaching-block-storage}
