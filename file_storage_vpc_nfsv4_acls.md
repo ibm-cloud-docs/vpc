@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-30"
+lastupdated: "2026-12-16"
 
 keywords: file storage, file share, NFSv4 ACL, access control lists, POSIX ACL, rfs profile, dp2 profile, permissions, ACE, access control
 
@@ -72,7 +72,7 @@ NFSv4 ACL construct support applies to the `rfs` profile only. The `dp2` profile
 Simple use cases (such as owner read and write, group read, and other none) that use named user and group ALLOW ACEs in canonical order map cleanly and work as expected on `rfs` file shares. Complex multi-principal or deny-based policies are affected by these limitations.
 {: note}
 
-## Details of POSIX-mapped NFSv4 ACL limitations
+## Limitations of POSIX-mapped NFSv4 ACLs on `rfs` file shares
 {: #fs-acl-posix-mapping-limitations}
 
 ### Loss of fine-grained permission bits

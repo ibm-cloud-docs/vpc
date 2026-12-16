@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file storage, file share, replication, replica, source share, failover,
+keywords: file storage, file share, replication, replica, source share, failover, disaster recovery, switch replication roles, read-only replica
 
 subcollection: vpc
 

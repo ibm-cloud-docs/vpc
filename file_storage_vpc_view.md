@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file storage, file share, view share details, mount targets, view targets, view share
+keywords: file storage, file share, view share details, mount targets, view targets, view share, share bindings, accessor share, replication status, lifecycle state
 
 subcollection: vpc
 
@@ -47,7 +47,6 @@ View {{site.data.keyword.filestorage_vpc_short}} shares, accessor share bindings
 {: caption="File shares list page." caption-side="bottom"}
 
 You can access the Actions menu by clicking ![Actions icon](../icons/action-menu-icon.svg "Actions"). The Actions menu has options for managing the file share, depending on its state.
-
    - For a zonal file share in a _stable_ state, you can choose to rename the share, edit IOPS, copy the share's CRN, create a replica, or delete the file share. **Delete** and **Create replica** actions are disabled if you set up replication to a replica file share already. For more information, see [Creating replica file shares](/docs/vpc?topic=vpc-file-storage-create-replication&interface=ui).
    - For a regional file share, the Actions menu contains Rename, Edit size and bandwidth, Copy CRN, Create Snapshot, and Delete actions.
 

@@ -2,9 +2,9 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, source volume, replica share,
+keywords: file share, file storage, source share, replica share, replication, create replica, cross-zone replication, cross-region replication, disaster recovery
 
 subcollection: vpc
 
@@ -175,7 +175,7 @@ You can create a replica for an existing file share in the same region or in ano
    ```
    {: screen}
 
-1. View the details of the file share that you want to use as your source with the `ibmcloud is share` command. You can use the share's name or ID when you create a replica in the same region. If you create the replica in another region, take note of the CRN of the source file share.
+1. View the details of the file share that you want to use as your source with the `ibmcloud is share` command. You can use the share's name or ID when you create a replica in the same region. If you create the replica in another region, take note of the Cloud Resource Name (CRN) of the source file share.
 
    ```sh
    ibmcloud is share my-file-share

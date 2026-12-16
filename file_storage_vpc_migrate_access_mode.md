@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
 keywords: file share, file storage, access control mode, vpc access mode, security group, migration
 
@@ -25,7 +25,7 @@ The VPC access control mode allows all virtual server instances and bare metal s
 
 Before you migrate your file shares from VPC access control mode to security group access control mode, review the following requirements:
 
-* Verify that you have the necessary [IAM permissions](/docs/vpc?topic=vpc-iam-getting-started) to manage file shares and mount targets.
+* Verify that you have the necessary {{site.data.keyword.iamshort}} (IAM) access to manage file shares and mount targets. For more information, see [IAM permissions](/docs/vpc?topic=vpc-iam-getting-started).
 * Identify all file shares in your account that use VPC access control mode.
 * Plan your security group configuration to make sure that authorized compute resources can access the file share after migration.
 * Schedule a maintenance window for the migration because the file share is temporarily inaccessible during the process.

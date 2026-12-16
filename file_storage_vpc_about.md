@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, mount target, virtual network interface, customer-managed encryption, encryption at rest, encryption in transit, file storage, share,
+keywords: file share, file storage, zonal file share, regional file share, NFS, mount target, virtual network interface, customer-managed encryption, encryption at rest, encryption in transit, replication, cross-account sharing, dp2 profile, rfs profile
 
 subcollection: vpc
 
@@ -100,7 +100,7 @@ The `vpc` access mode reaches End of Support on 06 May 2027. Follow the [migrati
 ### Cross-zone mount targets
 {: #fs-cross-zone-mount}
 
-When you create a mount target for a zonal share with security access group mode, you can attach a VNI with a specific reserved IP in the zone of your file share. By using a mount target with a reserved IP, you can mount a file share from zone 1 to a compute host in zone 2. When the server and the file share are in different zones, the performance can be impacted as traffic passes through between zones.
+When you create a mount target for a zonal share with security access group mode, you can attach a virtual network interface (VNI) with a specific reserved IP in the zone of your file share. By using a mount target with a reserved IP, you can mount a file share from zone 1 to a compute host in zone 2. When the server and the file share are in different zones, the performance can be impacted as traffic passes through between zones.
 
 ![Zonal File shares can be accessed by multiple compute hosts within the region.](images/ZonalFile.svg "A zonal file share can be accessed by multiple hosts within the region by using the same mount target. Security groups provide granular access control."){: caption="Zonal file shares" caption-side="bottom"}
 
@@ -122,7 +122,7 @@ The storage platform uses shared IP range across multiple zones that allows your
 
 Security-specific tools and features are available to help you securely manage your data when you use {{site.data.keyword.vpc_full}}. The following topics cover access control, data encryption, configuration management, auditing and logging options that are available for your file shares.
 
-### IAM roles for managing various file storage-related activities
+### Identity and Access Management (IAM) roles for managing file storage activities
 {: #fs-vpc-iam}
 
 {{site.data.keyword.filestorage_vpc_short}} requires IAM permissions for role-based access control. Depending on your assigned role, you can create and manage file shares, snapshots, encryption, and view service configuration.
@@ -168,7 +168,7 @@ You can [establish an encrypted mount connection](/docs/vpc?topic=vpc-file-stora
 If you want to connect a file share to instances that are running in different VPCs in a zone, you can create multiple mount targets. You can create one mount target for each VPC.
 {: important}
 
-If you choose to use Encryption-in-transit (EIT), you need to balance your requirements between performance and enhanced security. Encrypting data in transit can have some performance impact due to the processing that is needed to encrypt and decrypt the data at the endpoints. The impact depends on the workload characteristics. Workloads that perform synchronous writes or bypass VSI caching, such as databases, might have a substantial performance impact when EIT is enabled. To determine EIT's performance impact, benchmark your workload with and without EIT.
+If you choose to use Encryption-in-transit (EIT), you need to balance your requirements between performance and enhanced security. Encrypting data in transit can have some performance impact due to the processing that is needed to encrypt and decrypt the data at the endpoints. The impact depends on the workload characteristics. Workloads that perform synchronous writes or bypass virtual server instance caching, such as databases, might have a substantial performance impact when EIT is enabled. To determine EIT's performance impact, benchmark your workload with and without EIT.
 
 Even without EIT, the data moves through a secure data center network. For more information about network security, see [Security in your VPC](/docs/vpc?topic=vpc-security-in-your-vpc) and [Protecting Virtual Private Cloud (VPC) Infrastructure Services with context-based restrictions](/docs/vpc?topic=vpc-cbr).
 
@@ -177,7 +177,7 @@ Even without EIT, the data moves through a secure data center network. For more 
 
 {{site.data.keyword.cloud}} provides the following transit encryption types for file shares.
 - IPsec - You can establish an encrypted mount connection between the compute host and a **zonal** file share by using the Internet Security Protocol (IPsec) security profile, and an instance identity certificate. For more information, see [Encryption in transit - IPsec encryption](/docs/vpc?topic=vpc-file-storage-vpc-eit-ipsec).
-- Stunnel - You can establish an encrypted mount connection between the compute host and a **regional** file share by creating a TLS 1.2+ connection between the client virtual server instance and NFS server with stunnel. For more information, see [Encryption in transit - TLS encryption](/docs/vpc?topic=vpc-file-storage-vpc-eit-tls).
+- Stunnel - You can establish an encrypted mount connection between the compute host and a **regional** file share by creating a Transport Layer Security (TLS) 1.2+ connection between the client virtual server instance and NFS server with stunnel. For more information, see [Encryption in transit - TLS encryption](/docs/vpc?topic=vpc-file-storage-vpc-eit-tls).
 
 For information about a known issue with IPsec-configured mounts, see [Potential mount disruption for IPsec-configured zonal file shares during maintenance](/docs/vpc?topic=vpc-storage-known-issues#ipsec-connection-delays).
 

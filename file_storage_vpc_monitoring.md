@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-06-26"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, rename share, increase size, adjust IOPS, mount target
+keywords: file share, file storage, monitoring, health state, lifecycle status, replication status, activity tracking events, logging, metrics
 
 subcollection: vpc
 

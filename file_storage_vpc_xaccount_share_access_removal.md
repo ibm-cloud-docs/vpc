@@ -2,9 +2,9 @@
 
 copyright:
   years: 2024, 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, virtual network interface, accessor share, de-auth
+keywords: file share, file storage, virtual network interface, accessor share, de-auth, revoke access, remove authorization, cross-account share
 
 subcollection: vpc
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Revoke cross-account access to file shares by removing IAM authorizations and deleting accessor share bindings to sever mount target connections.
 {: shortdesc}
 
-When you no longer want to allow another account or service to have access to your file share data, you can revoke their access at any time. To revoke access, first remove the IAM authorization. Removal of the IAM authorization prevents the other account or service from creating another accessor share and mount target. Then, delete the binding that connects the origin file share to the accessor shares. This action severs the network path, and puts the accessor share and the mount target that is attached to the accessor share in a failed state.
+When you no longer want to allow another account or service to have access to your file share data, you can revoke their access at any time. To revoke access, first remove the {{site.data.keyword.iamshort}} (IAM) authorization. Removal of the IAM authorization prevents the other account or service from creating another accessor share and mount target. Then, delete the binding that connects the origin file share to the accessor shares. This action severs the network path, and puts the accessor share and the mount target that is attached to the accessor share in a failed state.
 
 A failed accessor share and its associated mount targets can't become stable again and can't be reused. The accessor account can and must delete these resources.
 {: note}

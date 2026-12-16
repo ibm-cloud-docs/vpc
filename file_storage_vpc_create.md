@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, virtual network interface, encryption in transit, profiles,
+keywords: file share, file storage, create file share, zonal file share, regional file share, mount target, virtual network interface, encryption in transit, customer-managed encryption, profiles
 
 subcollection: vpc
 
@@ -56,7 +56,7 @@ In the {{site.data.keyword.cloud_notm}} console, you can create a file share wit
    | Name  | Specify a meaningful name for your file share. The file share name can be up to 63 lowercase alphanumeric characters and include the hyphen (-), and must begin with a lowercase letter. You can later edit the name if you want.
    | Resource Group | Use the default resource group or specify a [Resource group](/docs/vpc?topic=vpc-iam-getting-started&interface=ui#iam-resource-groups). Resource groups help organize your account resources for access control and billing purposes. |
    | Tags (optional) | Enter any user tags to apply to this file share. As you type, existing tags appear that you can select. For more information about tags, see [Add user tags to a file share](/docs/vpc?topic=vpc-file-storage-managing&interface=ui#fs-add-user-tags). |
-   | Access Management Tags (optional) | Enter access management tags that you created in IAM to apply them to this file share. For more information about access management tags, see [Access management tags for file shares](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=ui#fs-about-mgt-tags). |
+   | Access Management Tags (optional) | Enter access management tags that you created in {{site.data.keyword.iamshort}} (IAM) to apply them to this file share. For more information about access management tags, see [Access management tags for file shares](/docs/vpc?topic=vpc-file-storage-vpc-about&interface=ui#fs-about-mgt-tags). |
    | Profile | The profile is auto-populated based on your data availability selection. For more information, see [file Storage profiles](/docs/vpc?topic=vpc-file-storage-profiles). \n - If you chose Single zone availability, your file share uses the `dp2` profile. Select the size and IOPS for your file share. You can increase the capacity later, and you can also adjust the IOPS as needed. \n - [Select availability]{: tag-green} If you chose regional availability, your file share uses the `rfs` profile. Select the size and bandwidth for your file share. 800 Mbps is the default bandwidth allocation for all file shares at no extra cost. You can increase the capacity later, and you can also adjust the bandwidth as needed.|
    {: caption="Values for creating a file share" caption-side="bottom"}
 
@@ -72,12 +72,12 @@ In the {{site.data.keyword.cloud_notm}} console, you can create a file share wit
    6. Then, click **Next**.
    7. Review your selection, and either click **Back** to return and update your choices or click **Create**.
 
-1. In the **Encryption at rest** section, all file shares are encrypted by IBM-managed keys by default. To use [your own encryption key](/docs/vpc?topic=vpc-file-storage-byok-encryption), click the toggle to enable customer-managed encryption. If you already have a KMS instance and root key, the system autoselects it for you. To change the key or instance, click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to open the **Configure encryption** side panel. Select one of the following options to locate your encryption key:
+1. In the **Encryption at rest** section, all file shares are encrypted by IBM-managed keys by default. To use [your own encryption key](/docs/vpc?topic=vpc-file-storage-byok-encryption), click the toggle to enable customer-managed encryption. If you already have a key management service (KMS) instance and root key, the system autoselects it for you. To change the key or instance, click the **Edit icon** ![Edit icon](../icons/edit-tagging.svg "Edit") to open the **Configure encryption** side panel. Select one of the following options to locate your encryption key:
    - **Locate by Instance**: The panel has three steps:
       1. **Select KMS instance**: The list shows the name, ID, type (Standard or Dedicated), and location of each available {{site.data.keyword.keymanagementserviceshort}} instance. Select an instance and click **Select**. If you don't have an instance yet, click **Create** to provision one.
       1. **Associate key**: The list shows the name, ID, last updated date, aliases, and key ring of each available root key. Select a key and click **Select**. If you don't have a key yet, click **Create new key**.
       1. **Review**: Confirm your selections, including the key management service, instance type, instance name, and key name. The **Service authorization** section shows whether the required authorization between {{site.data.keyword.filestorage_vpc_short}} and the KMS instance is already in place. If it is not, you can allow {{site.data.keyword.keymanagementserviceshort}} to create the authorization automatically, or create one manually. For more information, see [Establishing service-to-service authorizations for {{site.data.keyword.filestorage_vpc_short}}](/docs/vpc?topic=vpc-file-s2s-auth&interface=ui#file-s2s-auth-encryption-ui). Click **Confirm** to apply your selection and return to the file share provisioning page.
-   - **Locate by CRN**: Enter the CRN of the customer root key to be used for encrypting the share. Choose this option if you're using the CRK of another account. Click **Select** to proceed to the **Review** step described in the **Locate by Instance** option.
+   - **Locate by CRN**: Enter the Cloud Resource Name (CRN) of the customer root key (CRK) to be used for encrypting the share. Choose this option if you're using the CRK of another account. Click **Select** to proceed to the **Review** step described in the **Locate by Instance** option.
 
 1. If you chose single-zone availability, the **Disaster recovery** section appears after the Encryption card. This step is optional. Use it to configure same-region asynchronous replication at provisioning time. Cross-regional replication, must be set up separately after the share is provisioned and in a stable status. For more information, see [Adding replication to a file share](/docs/vpc?topic=vpc-file-storage-create-replication&interface=ui#fs-create-replica-ui).
 

@@ -2,9 +2,9 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-16"
 
-keywords: file share, file storage, rename share, increase size, adjust IOPS, mount target
+keywords: file share, file storage, rename share, increase size, adjust IOPS, adjust bandwidth, mount target, accessor share binding
 
 subcollection: vpc
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Manage {{site.data.keyword.filestorage_vpc_short}} shares by renaming, expanding capacity, adjusting IOPS and bandwidth, adding mount targets, and managing accessor share bindings.
 {: shortdesc}
 
-{{site.data.keyword.filestorage_vpc_short}} service requires IAM permissions for role-based access control. For example, to create a file share, you need to have at least editor permissions. For more information, see [Managing IAM access for VPC Infrastructure Services](/docs/vpc?topic=vpc-iam-getting-started&interface=ui) for file shares.
+{{site.data.keyword.filestorage_vpc_short}} service requires {{site.data.keyword.iamshort}} (IAM) permissions for role-based access control. For example, to create a file share, you need to have at least editor permissions. For more information, see [Managing IAM access for VPC Infrastructure Services](/docs/vpc?topic=vpc-iam-getting-started&interface=ui) for file shares.
 {: requirement}
 
 ## Differences in handling normal file shares and accessor shares
