@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-14"
+lastupdated: "2026-12-17"
 
 keywords:
 
@@ -142,8 +142,8 @@ Third-party license and entitlement service for volumes and snapshots (GA)
 
    - Volume software attachments
       - [Viewing a volume software attachment](/docs/vpc?topic=vpc-viewing-block-storage&interface=cli#ifv-view-volume-software-attachments-cli)
-      - [Updating a volume software attachment](/docs/vpc?topic=vpc-managing-block-storage&interface=cli#ifv-update-volume-software-attachment-cli)
-      - [Retrieving a volume software attachment](/docs/vpc?topic=vpc-managing-block-storage&interface=cli#ifv-retrieve-volume-software-attachment-manage-cli)
+      - [Updating a volume software attachment](/docs/vpc?topic=vpc-managing-volume-software-attachments&interface=cli#update-software-attachment-cli)
+      - [Retrieving a volume software attachment](/docs/vpc?topic=vpc-managing-volume-software-attachments&interface=cli#retrieve-software-attachment-cli)
 
    - Snapshot software attachments
       - [Viewing snapshot software attachment](/docs/vpc?topic=vpc-snapshots-vpc-view&interface=cli#snapshots-vpc-view-software-attachments-cli)

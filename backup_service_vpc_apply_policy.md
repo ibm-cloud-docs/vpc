@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-11-29"
+lastupdated: "2026-12-17"
 
 keywords: backup for VPC, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, user tags, tag-based backup, backup policy tags
 
@@ -24,22 +24,22 @@ Up to 100 tags can be attached or detached in the same operation. Maintaining a 
 
 1. [Create a backup policy and plan](/docs/vpc?topic=vpc-create-backup-policy-and-plan), and specify the tags for the target resources.
 1. Find the resources that you want to back up.
-1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#add-user-tags-volumes-ui), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=ui#creating-virtual-servers-ui), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=ui#fs-add-user-tags) in the console.{: ui}
+1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-volume-tags&interface=ui#add-user-tags-block-storage-vol-ui), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=ui#creating-virtual-servers-ui), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=ui#fs-add-user-tags) in the console.{: ui}
 
    Backup schedules for file shares can be set up only on the source side of a replication pair. Scheduling snapshots of a replica share is not supported. When you fail over operations to the replica share, the source and replica shares switch roles. After a failover, remove backup policies from what was previously the source share and apply them to the current source share. Update the tags on the affected shares.
    {: important}
 
-1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-block-storage&interface=cli#add-user-tags-volumes-cli), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=cli#creating-virtual-servers-cli), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=cli#fs-add-user-tags) from the CLI.{: cli}
+1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-volume-tags&interface=cli#add-user-tags-block-storage-vol-cli), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=cli#creating-virtual-servers-cli), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=cli#fs-add-user-tags) from the CLI.{: cli}
 
    Backup schedules for file shares can be set up only on the source side of a replication pair. Scheduling snapshots of a replica share is not supported. When you fail over operations to the replica share, the source and replica shares switch roles. After a failover, remove backup policies from what was previously the source share and apply them to the current source share. Update the tags on the affected shares.
    {: important}
 
-1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-block-storage&interface=api#add-user-tags-volumes-api), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=api#create-instance-api), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=api#fs-add-user-tags) with the API.{: api}
+1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-volume-tags&interface=api#add-user-tags-block-storage-vol-api), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=api#create-instance-api), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=api#fs-add-user-tags) with the API.{: api}
 
    Backup schedules for file shares can be set up only on the source side of a replication pair. Scheduling snapshots of a replica share is not supported. When you fail over operations to the replica share, the source and replica shares switch roles. After a failover, remove backup policies from what was previously the source share and apply them to the current source share. Update the tags on the affected shares.
    {: important}
 
-1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-block-storage&interface=terraform#block-storage-add-tags-terraform), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=terraform#create-instance-terraform), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=terraform#file-storage-manage-terraform) with Terraform.{: terraform}
+1. Apply backup policy tags to your target [volumes](/docs/vpc?topic=vpc-managing-volume-tags&interface=terraform#add-user-tags-block-storage-vol-terraform), or [virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=terraform#create-instance-terraform), or [file shares](/docs/vpc?topic=vpc-file-storage-managing&interface=terraform#file-storage-manage-terraform) with Terraform.{: terraform}
 
    Backup schedules for file shares can be set up only on the source side of a replication pair. Scheduling snapshots of a replica share is not supported. When you fail over operations to the replica share, the source and replica shares switch roles. After a failover, remove backup policies from what was previously the source share and apply them to the current source share. Update the tags on the affected shares.
    {: important}

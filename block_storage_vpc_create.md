@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: vpc Block Storage, provision Block Storage for vpc, bootable snapshots, create volume from snapshot, fast restore
 
@@ -1178,5 +1178,5 @@ For a full list of input variables and outputs, see the [terraform-ibm-vpc modul
 You can continue creating more {{site.data.keyword.block_storage_is_short}} volumes or manage existing volumes.
 
 * [View details about a {{site.data.keyword.block_storage_is_short}} volume.](/docs/vpc?topic=vpc-viewing-block-storage)
-* [Detach a volume from a virtual server instance.](/docs/vpc?topic=vpc-managing-block-storage#detach)
-* [Delete a {{site.data.keyword.block_storage_is_short}} volume.](/docs/vpc?topic=vpc-managing-block-storage#delete)
+* [Detach a volume from a virtual server instance.](/docs/vpc?topic=vpc-detaching-transferring-volumes#detach-block-storage-vol-ui)
+* [Delete a {{site.data.keyword.block_storage_is_short}} volume.](/docs/vpc?topic=vpc-deleting-block-storage-volumes#delete-block-storage-vol-ui)

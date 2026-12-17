@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-16"
+lastupdated: "2026-12-17"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -50,7 +50,7 @@ Some columns are hidden by default. To show or hide columns, click the **Setting
 | Attachment type | Data, for a volume that is attached to an instance, boot when it is attached as a boot volume, or a dash (-) for an unattached volume.|
 | Generation | The storage generation of the volume, either 1 or 2. This column is hidden by default. |
 | Encryption | Encryption with IBM-managed keys is enabled by default on all volumes. You can also use your own root keys in a {{site.data.keyword.keymanagementserviceshort}} instance to protect your data. For more information, see [Creating {{site.data.keyword.block_storage_is_short}} volumes with customer-managed encryption](/docs/vpc?topic=vpc-block-storage-vpc-encryption). |
-| Tags | Number of user tags that are applied to the volume. Click the number in this column to view or edit the tags in the new window. If no tags were applied to the volume, click **Add tags** and add them in the new window. User tags can associate the volume with a [backup policy](/docs/vpc?topic=vpc-backup-service-about) for creating backups of the volume. For more information, see [Adding user tags that are associated with a backup policy to a volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#add-user-tags-volumes-ui).
+| Tags | Number of user tags that are applied to the volume. Click the number in this column to view or edit the tags in the new window. If no tags were applied to the volume, click **Add tags** and add them in the new window. User tags can associate the volume with a [backup policy](/docs/vpc?topic=vpc-backup-service-about) for creating backups of the volume. For more information, see [Adding user tags that are associated with a backup policy to a volume in the console](/docs/vpc?topic=vpc-managing-volume-tags&interface=ui#add-user-tags-block-storage-vol-ui).
 | Actions | Click **Actions** ![Actions icon](../icons/action-menu-icon.svg "Actions") to display a menu of context-specific actions you can take.|
 {: caption="Details about all volumes" caption-side="bottom"}
 
@@ -60,11 +60,11 @@ From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions
 
 - **Rename** - rename this volume.
 - **Attach to server** - attach an unattached volume to a virtual server instance. This action is available only when the volume is unattached. For more information, see [Attaching a volume to an instance](/docs/vpc?topic=vpc-attaching-block-storage).
-- **Detach from instance** - detach an attached volume from its virtual server instance. This action is available only when the volume is attached. For more information, see [Detaching a volume from a virtual server instance](/docs/vpc?topic=vpc-managing-block-storage#detach).
+- **Detach from instance** - detach an attached volume from its virtual server instance. This action is available only when the volume is attached. For more information, see [Detaching a volume from a virtual server instance](/docs/vpc?topic=vpc-detaching-transferring-volumes#detach-block-storage-vol-ui).
 - **Create snapshot** - create a snapshot of this volume. This action might be grayed out when unavailable. For more information, see [Creating a snapshot in the console](/docs/vpc?topic=vpc-snapshots-vpc-create&interface=ui#snapshots-vpc-create-ui).
 - **Create image** - create a custom image from a boot volume. This action might be grayed out when unavailable. For more information, see [Creating an image from a volume in the console](/docs/vpc?topic=vpc-create-ifv&interface=ui#create-image-from-volume-vpc-ui).
 - **Add tags** or **Edit tags** - add or edit user tags and access management tags on this volume. For more information, see [Working with tags](/docs/account?topic=account-tag).
-- **Delete** - delete this volume. This action is grayed out when the volume is attached to an instance. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#delete).
+- **Delete** - delete this volume. This action is grayed out when the volume is attached to an instance. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-deleting-block-storage-volumes&interface=ui#delete-block-storage-vol-ui).
 - **Migrate volume** - migrate this volume to a different profile or configuration. For more information, see [Migrating block storage volumes](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration).
 
 ### Viewing details of a {{site.data.keyword.block_storage_is_short}} volume
@@ -114,7 +114,7 @@ From the **Actions** menu ![Actions icon](../icons/action-menu-icon.svg "Actions
 - **Edit IOPS profile** - change the performance characteristics of an attached data volume by increasing or decreasing IOPS by [editing the IOPS profile](/docs/vpc?topic=vpc-adjusting-volume-iops).
 - **Apply backup policy** - apply a backup policy to this volume. For more information, see [Applying backup policies to resources](/docs/vpc?topic=vpc-backup-use-policies&interface=ui).
 - **Migrate volume** - migrate this volume to a different profile. For more information, see [Migrating block storage volumes](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration).
-- **Delete** - delete an unattached volume. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#delete).
+- **Delete** - delete an unattached volume. For more information, see [Deleting a data volume in the console](/docs/vpc?topic=vpc-deleting-block-storage-volumes&interface=ui#delete-block-storage-vol-ui).
 
 To view a list of snapshots of this volume that were created manually or by a backup policy, click the **Snapshots and backups** tab.
 
@@ -147,7 +147,7 @@ Click the **Backup policies** tab. All policies that have the user tag that is a
 
 You can click **Attach** to apply a new backup policy to this volume. In the side panel, select a backup policy from the menu, and select the policy tags to apply to the volume. You can also view the plan details that can help you decide whether to use that policy. If satisfied, click **Apply policy and tags**.
 
-When you want to add volumes to a policy, [add user tags to the volume](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#add-user-tags-volumes-ui) that are in the backup policy's tags for target resources. When you remove tags from a volume that are in a backup policy, the volume is no longer backed up by that policy.
+When you want to add volumes to a policy, [add user tags to the volume](/docs/vpc?topic=vpc-managing-volume-tags&interface=ui#add-user-tags-block-storage-vol-ui) that are in the backup policy's tags for target resources. When you remove tags from a volume that are in a backup policy, the volume is no longer backed up by that policy.
 
 For more information, see [Applying backup policies to resources](/docs/vpc?topic=vpc-backup-use-policies&interface=ui).
 

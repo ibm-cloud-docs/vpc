@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-16"
+lastupdated: "2026-12-17"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -59,7 +59,7 @@ Boot volumes that are larger than 250 GB can't be used to create a custom image.
 
 By default, boot volumes are encrypted by IBM-managed encryption. Optionally, you can use your own root keys (CRKs) by choosing customer-managed encryption during instance creation (see [Customer-managed encryption](/docs/vpc?topic=vpc-vpc-encryption-about#vpc-customer-managed-encryption)).
 
-By default, boot volumes are deleted when you delete an instance. You can change the Auto-delete setting in the console, from the CLI, and with the API. A boot volume can be unattached only by deleting the instance that it is attached to. A boot volume cannot be detached from an instance while the instance exists. For more information, see [Managing Block Storage for VPC volumes](/docs/vpc?topic=vpc-managing-block-storage).
+By default, boot volumes are deleted when you delete an instance. You can change the Auto-delete setting in the console, from the CLI, and with the API. A boot volume can be unattached only by deleting the instance that it is attached to. A boot volume cannot be detached from an instance while the instance exists. For more information, see [Updating {{site.data.keyword.block_storage_is_short}} volume attachments and the auto-delete setting](/docs/vpc?topic=vpc-updating-volume-attachments).
 
 ### Data volumes
 {: #secondary-data-volumes}
@@ -166,7 +166,7 @@ You can also apply tags to your boot and data volumes anytime in the console, fr
 
 User tags are uniquely identified by a Cloud Resource Name (CRN) identifier. When you create a user tag, you provide a unique name within your billing account. You can define user tags in label or key-value format.
 
-You can [add user tags](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#add-user-tags-volumes-ui) when you create a {{site.data.keyword.block_storage_is_short}} volume or when you update an existing volume. You can also add tags to a boot or data volume during [instance creation](/docs/vpc?topic=vpc-creating-block-storage&interface=ui#create-from-vsi).
+You can [add user tags](/docs/vpc?topic=vpc-managing-volume-tags&interface=ui#add-user-tags-block-storage-vol-ui) when you create a {{site.data.keyword.block_storage_is_short}} volume or when you update an existing volume. You can also add tags to a boot or data volume during [instance creation](/docs/vpc?topic=vpc-creating-block-storage&interface=ui#create-from-vsi).
 
 Volume user tags are also used by [backup policies](/docs/vpc?topic=vpc-backup-service-about) to create automatic backup snapshots of the volume. Create, view, and manage user tags from the UI, CLI, API, or Terraform, and remove them at any time.
 
@@ -175,7 +175,7 @@ Volume user tags are also used by [backup policies](/docs/vpc?topic=vpc-backup-s
 
 [Access management tags](/docs/vpc?topic=vpc-iam-getting-started&interface=ui) help organize access control by creating flexible resource groupings, enabling your {{site.data.keyword.block_storage_is_short}} resources to grow without requiring updates to IAM policies.
 
-You can create access management tags and then apply them to new or existing volumes. Use the IAM UI or the Global Search and Tagging API to create the access management tag. Then, from the VPC UI or API, add access management when you create a volume or modify an existing volume. You can't add these tags to volumes during provisioning. After you add the access management tags, you can manage access to them by using the IAM policies. For more information, see [Apply access management tags to a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#storage-add-access-mgt-tags).
+You can create access management tags and then apply them to new or existing volumes. Use the IAM UI or the Global Search and Tagging API to create the access management tag. Then, from the VPC UI or API, add access management when you create a volume or modify an existing volume. You can't add these tags to volumes during provisioning. After you add the access management tags, you can manage access to them by using the IAM policies. For more information, see [Managing tags for {{site.data.keyword.block_storage_is_short}} volumes](/docs/vpc?topic=vpc-managing-volume-tags&interface=ui).
 
 For more information about managing tags for your account, see [Working with tags](/docs/account?topic=account-tag&interface=ui).
 
@@ -191,9 +191,9 @@ If you no longer need a volume, you can delete it at any time. {{site.data.keywo
 
 When you delete a {{site.data.keyword.block_storage_is_short}} volume, those blocks must be overwritten before that {{site.data.keyword.block_storage_is_short}} is made available again, either to you or to another customer.
 
-Further, when {{site.data.keyword.IBM_notm}} decommissions a physical drive, the drive is destroyed before disposal. Decommissioned drives are unusable and any data on them is inaccessible. For more information, see [Deleting a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication).
+Further, when {{site.data.keyword.IBM_notm}} decommissions a physical drive, the drive is destroyed before disposal. Decommissioned drives are unusable and any data on them is inaccessible. For more information, see [Deleting a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-deleting-block-storage-volumes#block-storage-data-eradication).
 
-If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-managing-block-storage#block-storage-sanitization).
+If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see [Sanitize your data before you delete a volume](/docs/vpc?topic=vpc-deleting-block-storage-volumes#sanitize-block-storage-data-before-delete).
 
 ## Next steps
 {: #block-storage-about-next-steps}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2021, 2026
-lastupdated: "2026-12-09"
+lastupdated: "2026-12-17"
 
 keywords: Terraform, VPC, infrastructure as code, IaC, HashiCorp
 
@@ -159,6 +159,6 @@ Now that you successfully created your first {{site.data.keyword.vpc_short}} ser
 
 - [Managing virtual server instances](/docs/vpc?topic=vpc-managing-virtual-server-instances#viewing-virtual-server-instances-terraform)
 - [Creating {{site.data.keyword.block_storage_is_short}} volumes](/docs/vpc?topic=vpc-creating-block-storage#creating-vol-terraform)
-- [Managing {{site.data.keyword.block_storage_is_short}} volumes](/docs/vpc?topic=vpc-managing-block-storage#managing-block-storage-terraform)
+- [Managing {{site.data.keyword.block_storage_is_short}} volumes](/docs/vpc?group=managing-block-volumes)
 - [Creating file shares and mount targets](/docs/vpc?topic=vpc-file-storage-create#file-storage-create-terraform)
 - [Managing file shares, accessor share bindings, and mount targets](/docs/vpc?topic=vpc-file-storage-managing#file-storage-manage-terraform)

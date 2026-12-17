@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-16"
+lastupdated: "2026-12-17"
 
 keywords: faqs, Block Storage for vpc, fast restore, multizone, instance, instance provisioning, volume management, volume deletion.
 
@@ -285,21 +285,21 @@ The boot volume is created when you provision a virtual server instance. The boo
 
 You can delete a {{site.data.keyword.block_storage_is_short}} volume only when it isn't attached to a virtual server instance.
 
-You must [detach the data volume](/docs/vpc?topic=vpc-managing-block-storage#detach) before you can delete it. You can also enable the **Auto-delete** feature in the console, from the CLI, or with the API. When **Auto-delete** is enabled, the data volume is deleted along with the instance.
+You must [detach the data volume](/docs/vpc?topic=vpc-detaching-transferring-volumes#detach-block-storage-vol-ui) before you can delete it. You can also enable the **Auto-delete** feature in the console, from the CLI, or with the API. When **Auto-delete** is enabled, the data volume is deleted along with the instance.
 
-By default, boot volumes are detached and deleted when the instance is deleted. If you want to retain your boot volume, disable the **Auto-delete** feature. For more information, see [Managing Block Storage for VPC volumes](/docs/vpc?topic=vpc-managing-block-storage).
+By default, boot volumes are detached and deleted when the instance is deleted. If you want to retain your boot volume, disable the **Auto-delete** feature. For more information, see [Updating the auto-delete setting of a volume](/docs/vpc?topic=vpc-updating-volume-attachments).
 
 ## What happens to my data when I delete a {{site.data.keyword.block_storage_is_short}} data volume?
 {: faq}
 {: #faq-block-storage-16}
 
-When you delete a {{site.data.keyword.block_storage_is_short}} volume, your data immediately becomes inaccessible. All pointers to the data on that volume are removed. The inaccessible data is eventually overwritten as new data is written to the data block. IBM guarantees that data deleted cannot be accessed and that deleted data is eventually overwritten. For more information, see [{{site.data.keyword.block_storage_is_short}} data eradication](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication).
+When you delete a {{site.data.keyword.block_storage_is_short}} volume, your data immediately becomes inaccessible. All pointers to the data on that volume are removed. The inaccessible data is eventually overwritten as new data is written to the data block. IBM guarantees that data deleted cannot be accessed and that deleted data is eventually overwritten. For more information, see [{{site.data.keyword.block_storage_is_short}} data eradication](/docs/vpc?topic=vpc-deleting-block-storage-volumes#block-storage-data-eradication).
 
 ## I have compliance requirements for data deletion. What can I do to ensure that my data is inaccessible?
 {: faq}
 {: #faq-block-storage-nist}
 
-IBM guarantees that your data is inaccessible on the physical disk and is eventually [eradicated](/docs/vpc?topic=vpc-managing-block-storage#block-storage-data-eradication). If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see the [NIST 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
+IBM guarantees that your data is inaccessible on the physical disk and is eventually [eradicated](/docs/vpc?topic=vpc-deleting-block-storage-volumes#block-storage-data-eradication). If you have other compliance requirements such as NIST 800-88 Guidelines for Media Sanitization, you must perform data sanitization procedures before you delete your volumes. For more information, see the [NIST 800-88 Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r1/final){: external}.
 
 ## What rules apply to volume names and can I rename a volume later on?
 {: faq}
@@ -307,7 +307,7 @@ IBM guarantees that your data is inaccessible on the physical disk and is eventu
 
 Valid volume names can include a combination of lowercase alphanumeric characters (a-z, 0-9) and the hyphen (-), up to 63 characters. Volume names must begin with a lowercase letter and be unique across the entire VPC infrastructure.
 
-You can change the name of an existing volume in the console, from the CLI, with the API, or with Terraform. For more information, see [Managing {{site.data.keyword.block_storage_is_short}}](/docs/vpc?topic=vpc-managing-block-storage#rename).
+You can change the name of an existing volume in the console, from the CLI, with the API, or with Terraform. For more information, see [Renaming a {{site.data.keyword.block_storage_is_short}} volume](/docs/vpc?topic=vpc-renaming-volumes#rename-block-storage-vol-ui).
 
 ## Does the volume need to be pre-warmed to achieve the expected throughput?
 {: faq}

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-17"
 
 keywords: view instance details, restart virtual server, stop, details, delete
 
@@ -758,7 +758,7 @@ During instance provisioning, a boot volume is created with the auto-delete opti
 
 The opposite is true for data volumes that are created during instance provisioning, the auto-delete feature is disabled for them. Data volumes are meant to be detached but not deleted by default so your data can persist beyond the virtual server instance lifecycle.
 
-You can change this setting on the Edit boot volume panel when you create an instance, or later in the instance details page. For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=ui) and [Updating the auto-delete setting of a volume](/docs/vpc?topic=vpc-managing-block-storage&interface=ui#auto-delete-ui).
+You can change this setting on the Edit boot volume panel when you create an instance, or later in the instance details page. For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=ui) and [Updating the auto-delete setting of a volume](/docs/vpc?topic=vpc-updating-volume-attachments&interface=ui#update-auto-delete-block-storage-vol-ui).
 
 ## Changing the auto-deletion setting of volumes that are attached to an instance from the CLI
 {: #auto-delete-toggle-cli}
@@ -768,7 +768,7 @@ During instance provisioning, a boot volume is created with the auto-delete opti
 
 The opposite is true for data volumes that are created during instance provisioning, the auto-delete feature is disabled for them. Data volumes are meant to be detached but not deleted by default so your data can persist beyond the virtual server instance lifecycle.
 
-You can change this setting by specifying the `auto_delete` property when you create the instance or update the boot volume attachment. For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=cli) and [Updating a volume attachment from the CLI](/docs/vpc?topic=vpc-managing-block-storage&interface=cli#update-vol-attachment-cli).
+You can change this setting by specifying the `auto_delete` property when you create the instance or update the boot volume attachment. For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=cli) and [Updating a volume attachment from the CLI](/docs/vpc?topic=vpc-updating-volume-attachments&interface=cli#update-attachment-block-storage-cli).
 
 ## Changing the auto-deletion setting of volumes that are attached to an instance with the API
 {: #auto-delete-toggle-api}
@@ -778,7 +778,7 @@ During instance provisioning, a boot volume is created with the auto-delete opti
 
 The opposite is true for data volumes that are created during instance provisioning, the auto-delete feature is disabled for them. Data volumes are meant to be detached but not deleted by default so your data can persist beyond the virtual server instance lifecycle.
 
-You can change this setting by specifying the `delete_volume_on_instance_delete` property when you [create the instance](/docs/apis/vpc/latest#create-instance) or update the [volume attachment](/docs/apis/vpc/latest#update-instance-volume-attachment). For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=api) and [Updating a volume attachment with the API](/docs/vpc?topic=vpc-managing-block-storage&interface=api#update-vol-attachment-api).
+You can change this setting by specifying the `delete_volume_on_instance_delete` property when you [create the instance](/docs/apis/vpc/latest#create-instance) or update the [volume attachment](/docs/apis/vpc/latest#update-instance-volume-attachment). For more information, see [Creating virtual server instances](/docs/vpc?topic=vpc-creating-virtual-servers&interface=api) and [Updating a volume attachment with the API](/docs/vpc?topic=vpc-updating-volume-attachments&interface=api#update-attachment-block-storage-api).
 
 ## Changing the auto-deletion setting of volumes that are attached to an instance by using Terraform
 {: #auto-delete-toggle-terraform}

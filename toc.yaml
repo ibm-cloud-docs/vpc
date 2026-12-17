@@ -795,13 +795,20 @@ toc:
               id: managing-block-volumes
               label: Managing block storage volumes
               topics:
-              - block_storage_vpc_manage.md
               - block_storage_vpc_view.md
+              - block_storage_vpc_manage_volumes.md
+              - block_storage_vpc_detach_transfer.md
+              - block_storage_vpc_rename.md
+              - block_storage_vpc_manage_tags.md
+              - block_storage_vpc_update_attachments.md
+              - block_storage_vpc_allowed_use.md
+              - block_storage_vpc_manage_software_attachments.md
               - block_storage_vpc_expand_volumes.md
               - block_storage_vpc_adjustable_iops.md
               - block_storage_vpc_adjustable_throughput.md
               - block_storage_vpc_volume_migration.md
               - block_storage_vpc_monitoring.md
+              - block_storage_vpc_delete.md
       - topicgroup:
           id: block-volume-snapshots
           label: Block storage snapshots
