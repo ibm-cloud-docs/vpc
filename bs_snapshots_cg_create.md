@@ -31,9 +31,6 @@ Before you start, gather the following information:
 
 Creating a consistency group with snapshots of different generations is not supported.
 
-Consider [migrating](/docs/vpc?topic=vpc-block-storage-vpc-volume-migration) your first-generation volumes to the allowlisted `sdp` profile. The `sdp` profile provides better value and more flexibility than the first-generation profiles. For more information, see [{{site.data.keyword.block_storage_is_short}} profiles](/docs/vpc?topic=vpc-block-storage-profiles).
-{: preview}
-
 ## Creating a consistency group snapshot in the console
 {: #mvsnapshot-create-ui}
 {: ui}
