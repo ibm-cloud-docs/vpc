@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-11-06"
+lastupdated: "2026-12-18"
 
 keywords: Block Storage, virtual private cloud, IOPS, throughput, capacity, SSD, volume performance, sdp profile, storage profile, bandwidth, I/O size, tiered profile, custom profile
 
@@ -19,7 +19,7 @@ Choose the optimal {{site.data.keyword.block_storage_is_short}} volume capacity 
 {: shortdesc}
 
 
-The `sdp` profile is available to select customers. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The `sdp` profile is available to select customers. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 

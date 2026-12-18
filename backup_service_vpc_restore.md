@@ -2,7 +2,7 @@
 
 copyright:
   years: 2022, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-18"
 
 keywords: Backup, backup service, backup plan, backup policy, restore, restore volume, restore data, IBM Cloud VPC backup service, restore from backup snapshot, boot volume, disaster recovery
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Restore boot or data volumes from backup snapshots to create fully provisioned storage, during instance creation, by adding storage to existing instances, or across regions for disaster recovery.
 {: shortdesc}
 
-The `sdp` profile is available to select customers. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The `sdp` profile is available to select customers. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 

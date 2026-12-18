@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-12-17"
+lastupdated: "2026-12-18"
 
 keywords: Block storage for VPC, change IOPS, change autodelete, increase volume, change name, rename volume, delete volume, renaming volume, updating volume
 
@@ -18,7 +18,7 @@ subcollection: vpc
 Manage {{site.data.keyword.block_storage_is_short}} volumes in {{site.data.keyword.cloud_notm}} by detaching, transferring, renaming, tagging, expanding, adjusting IOPS, and deleting.
 {: shortdesc}
 
-The `sdp` profile is available to select customers. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The `sdp` profile is available to select customers. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 ## Before you begin

@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-17"
+lastupdated: "2026-12-18"
 
 keywords: block storage, VPC, boot volume, data volume, IOPS, NVMe, encryption, SSD, sdp profile, volume profiles
 
@@ -86,7 +86,7 @@ Volume profiles define the capacity and performance characteristics of storage v
 ### SSD Defined Performance profile
 {: #block-storage-sdp-intro}
 
-The SSD Defined Performance (`sdp`) profile is available to select customers in most regions. You can specify custom capacity, custom throughput limit, and custom IOPS for your second-generation volumes. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The SSD Defined Performance (`sdp`) profile is available to select customers in most regions. You can specify custom capacity, custom throughput limit, and custom IOPS for your second-generation volumes. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 The following limitations apply to this release:

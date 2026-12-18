@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-11"
+lastupdated: "2026-12-18"
 
 keywords: Block Storage profiles, Block Storage for VPC, IOPS tiers, custom IOPS, storage performance
 
@@ -57,7 +57,7 @@ Provisioned IOPS and throughput values represent the maximum capability of the s
 
 The SSD defined performance (`sdp`) profile is a second-generation volume profile that offers more flexibility than the previous custom profile for specifying capacity and performance. By using the `sdp` profile, you can specify the capacity and the maximum throughput limit. Volume size can range from 1 - 32,000 GB. You can specify volume performance in the range of 3000 - 64,000 IOPS. You can also specify the maximum throughput value of your volume. The available throughput range is 125-1024 MBps (1000-8192 Mbps).
 
-Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not affected. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+Access to the `sdp` profile is restricted to allowlisted accounts. Customers not on the allowlist cannot view or provision `sdp` volumes in the console, from the CLI, with the API, or with Terraform. Existing `sdp` volumes are not affected. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 The following table shows the minimum and maximum values of IOPS and throughput in relation to the volume capacity.
@@ -121,7 +121,9 @@ If your application needs more IOPS and throughput, you can increase the volume 
 ## Profiles for boot volumes
 {: #vsi-profiles-boot}
 
-During instance provisioning, boot volumes are created with the `general-purpose` volume profile with 100 GB capacity by default when you use the CLI or the API. When you provision an instance in the console, the default profile selection is also `general-purpose` unless your account is allowlisted for the `sdp` profile, in which case the console defaults to `sdp` unless you specify a first-generation snapshot to create your volume. Boot volume capacity must be the same or more than the minimum provisioned size of the image or snapshot that you plan to use. [Boot volume capacity](/docs/vpc?topic=vpc-expanding-block-storage-volumes#resize-boot-volumes) can be increased up to 250 GB when you're using first-generation volume profiles, or up to 2,000 GB for allowlisted accounts, and up to 32,000 GB when you're using the `sdp` profile. Boot volume IOPS and bandwidth are never reduced to be less than 3000 IOPS or 393 Mbps.
+During instance provisioning, boot volumes are created with the `general-purpose` volume profile with 100 GB capacity by default when you use the CLI or the API. When you provision an instance in the console, the default profile selection is also `general-purpose` unless your account is allowlisted for the `sdp` profile, in which case the console defaults to `sdp` unless you specify a first-generation snapshot to create your volume.
+
+Boot volume capacity must be the same or more than the minimum provisioned size of the image or snapshot that you plan to use. [Boot volume capacity](/docs/vpc?topic=vpc-expanding-block-storage-volumes#resize-boot-volumes) can be increased up to 250 GB when you're using first-generation volume profiles, or up to 2,000 GB for allowlisted accounts. Boot volume capacity can be increased up to 32,000 GB when you're using the allowlisted `sdp` profile. Boot volume IOPS and bandwidth are never reduced to be less than 3000 IOPS or 393 Mbps.
 
 ## How virtual server profiles relate to volume profiles
 {: #vsi-profiles-relate-to-storage}

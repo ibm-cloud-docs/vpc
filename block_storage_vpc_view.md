@@ -2,7 +2,7 @@
 
 copyright:
   years: 2019, 2026
-lastupdated: "2026-12-17"
+lastupdated: "2026-12-18"
 
 keywords: Block Storage, virtual private cloud, view volumes, volume details, volume status, volume health, encryption, IOPS, boot volume, data volume, snapshots, backup policy, volume jobs, software attachments
 
@@ -18,7 +18,7 @@ subcollection: vpc
 View {{site.data.keyword.cloud_notm}} block storage volume details such as capacity, IOPS, encryption status, and attachment information. List all volumes or view individual volume properties.
 {: shortdesc}
 
-The `sdp` profile is available to select customers. To request access, submit an [allowlisting request](https://forms.monday.com/forms/6f855ea28400d75ef31e540e39c1d31a?r=use1&SDSallowlist=){: external}.
+The `sdp` profile is available to select customers. To request access, contact your IBM representative or Customer Success Manager.
 {: preview}
 
 ## Viewing information about {{site.data.keyword.block_storage_is_short}} volumes in the console
